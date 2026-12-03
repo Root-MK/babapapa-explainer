@@ -69,6 +69,9 @@ scener:
         m3: {vis: 1, y: 330, r: 26}
       - tekst: Metan er en kraftig drivhusgas. Men den kan også brænde. Gæt med, før vi kigger ned i gyllen.
         kamera: {x: 800, y: 450, zoom: 1}
+        m1: {y: 480}
+        m2: {y: 450}
+        m3: {y: 470}
         bo: {positur: taenk, udtryk: taenksom, siger: "Hvem laver egentlig den gas?"}
         widget:
           type: quiz

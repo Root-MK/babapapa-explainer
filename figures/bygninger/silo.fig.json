@@ -3,6 +3,7 @@
  "kategori": "bygninger",
  "rig": "ingen",
  "beskrivelse": "Høj kornsilo med kuppel.",
+ "description_en": "Tall grain silo with a dome.",
  "hoejde": 260,
  "ankre": {
   "top": [

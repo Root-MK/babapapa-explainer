@@ -1,0 +1,261 @@
+{
+ "navn": "gpu",
+ "kategori": "it",
+ "rig": "maskine",
+ "beskrivelse": "Grafikkort (GPU) til AI-træning og beregninger: kort med to blæsere (snurrer i positur koer) og guldkontakter.",
+ "description_en": "Graphics card (GPU) for AI training and computation: a card with two fans (spin in pose koer) and gold contacts.",
+ "hoejde": 84,
+ "ankre": {
+  "top": [
+   0,
+   -84
+  ],
+  "venstre": [
+   -95.0,
+   -42.0
+  ],
+  "hoejre": [
+   95.0,
+   -42.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -95,
+    -80,
+    190,
+    70,
+    10
+   ],
+   "c": "skaerm"
+  },
+  {
+   "id": "rotor",
+   "o": [
+    -44,
+    -44
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      24
+     ],
+     "c": "metal2"
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      72,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      144,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      216,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      288,
+      0,
+      0
+     ]
+    },
+    {
+     "circle": [
+      0,
+      0,
+      6
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "id": "rotor2",
+   "o": [
+    44,
+    -44
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      24
+     ],
+     "c": "metal2"
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      72,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      144,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      216,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -12,
+      7,
+      12
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      288,
+      0,
+      0
+     ]
+    },
+    {
+     "circle": [
+      0,
+      0,
+      6
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "rect": [
+    -70,
+    -10,
+    120,
+    8,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    66,
+    -76,
+    22,
+    8,
+    3
+   ],
+   "c": "data4",
+   "ns": true
+  }
+ ]
+}

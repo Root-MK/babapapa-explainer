@@ -1,0 +1,339 @@
+# Demo og visuelt opslagsværk for IT-figurerne. Se docs/it-figurer.md for brugen.
+maalgruppe: fagfolk
+tema: software
+titel: IT-byggeklodser
+undertitel: Alle figurer og elementer til at forklare IT, arkitektur og systemdesign, kategori for kategori, og hvordan de sættes sammen.
+intro: Hver figur har et navn under sig. Det er det navn, du skriver i story.yaml. Alle har ankrene venstre, hoejre, top og bund, så de kan forbindes uden koordinater.
+afslutning: "**Brug dem sådan her:** læs docs/it-figurer.md, tegn systemet med zone, figurer og flow, og lad en ting ske pr. trin. Se explaineren systemdesign for et helt eksempel."
+kilder: ["docs/it-figurer.md", "figures/KATALOG.md"]
+
+scener:
+  - id: data
+    titel: 1 · Data
+    baggrund: flad
+    tekstplads: top
+    figurer:
+      - {id: db, figur: database, x: 190, y: 450, skala: 1.1, alpha: 0}
+      - {id: n_db, element: tekst, tekst: "database", x: 190, y: 484, str: 22, vis: 0}
+      - {id: ca, figur: cache, x: 500, y: 450, skala: 1.2, alpha: 0}
+      - {id: n_ca, element: tekst, tekst: "cache", x: 500, y: 484, str: 22, vis: 0}
+      - {id: ns, figur: nosql, x: 800, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_ns, element: tekst, tekst: "nosql", x: 800, y: 484, str: 22, vis: 0}
+      - {id: bl, figur: lager, x: 1100, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_bl, element: tekst, tekst: "lager", x: 1100, y: 484, str: 22, vis: 0}
+      - {id: dw, figur: datavarehus, x: 1410, y: 450, skala: 0.9, alpha: 0}
+      - {id: n_dw, element: tekst, tekst: "datavarehus", x: 1410, y: 484, str: 22, vis: 0}
+      - {id: q, figur: koe, x: 190, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_q, element: tekst, tekst: "koe", x: 190, y: 794, str: 22, vis: 0}
+      - {id: ev, figur: eventbus, x: 500, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_ev, element: tekst, tekst: "eventbus", x: 500, y: 794, str: 22, vis: 0}
+      - {id: se, figur: soeg, x: 800, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_se, element: tekst, tekst: "soeg", x: 800, y: 794, str: 22, vis: 0}
+      - {id: bk, figur: backup, x: 1100, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_bk, element: tekst, tekst: "backup", x: 1100, y: 794, str: 22, vis: 0}
+      - {id: fi, figur: fil, x: 1410, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_fi, element: tekst, tekst: "fil", x: 1410, y: 794, str: 22, vis: 0}
+      - {id: msg, figur: besked, x: 150, y: 720, skala: 0.6, alpha: 0}
+    trin:
+      - tekst: "Databaser med ansigt: **database** (SQL), **cache** (Redis og lignende), **nosql** (dokumenter), **lager** (blob/S3) og **datavarehus** til analyse."
+        n_db: {vis: 1}
+        ca: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.06}
+        n_ca: {vis: 1}
+        ns: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.12}
+        n_ns: {vis: 1}
+        bl: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.18}
+        n_bl: {vis: 1}
+        dw: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.24}
+        n_dw: {vis: 1}
+        db: {alpha: 1, ind: skala, blid: spring, udtryk: glad}
+      - tekst: "Til det, der flytter sig: **koe**, **eventbus** (ankrene ud1-ud3 til abonnenter), **soeg**, **backup** og **fil**. En **besked** kan glide gennem køen."
+        q: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.0}
+        n_q: {vis: 1}
+        ev: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.06}
+        n_ev: {vis: 1}
+        se: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.12}
+        n_se: {vis: 1}
+        bk: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.18}
+        n_bk: {vis: 1}
+        fi: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.24}
+        n_fi: {vis: 1}
+        msg: {alpha: 1, x: 230}
+      - tekst: Figurer med ansigt kan vise, hvordan systemet har det. En database under pres er bekymret, en kold cache overrasket.
+        db: {udtryk: bekymret, effekt: ryst}
+        ca: {udtryk: overrasket}
+        msg: {x: 330}
+  - id: compute
+    titel: 2 · Klienter og compute
+    baggrund: flad
+    ind: panorer
+    tekstplads: top
+    figurer:
+      - {id: br, figur: browser, x: 190, y: 450, skala: 0.9, alpha: 0}
+      - {id: n_br, element: tekst, tekst: "browser", x: 190, y: 484, str: 22, vis: 0}
+      - {id: dt, figur: desktop, x: 500, y: 450, skala: 0.9, alpha: 0}
+      - {id: n_dt, element: tekst, tekst: "desktop", x: 500, y: 484, str: 22, vis: 0}
+      - {id: wa, figur: webapp, x: 800, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_wa, element: tekst, tekst: "webapp", x: 800, y: 484, str: 22, vis: 0}
+      - {id: ms, figur: mikrotjeneste, x: 1100, y: 450, skala: 1.1, alpha: 0}
+      - {id: n_ms, element: tekst, tekst: "mikrotjeneste", x: 1100, y: 484, str: 22, vis: 0}
+      - {id: ap, figur: api, x: 1410, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_ap, element: tekst, tekst: "api", x: 1410, y: 484, str: 22, vis: 0}
+      - {id: co, figur: container, x: 190, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_co, element: tekst, tekst: "container", x: 190, y: 794, str: 22, vis: 0}
+      - {id: po, figur: pod, x: 500, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_po, element: tekst, tekst: "pod", x: 500, y: 794, str: 22, vis: 0}
+      - {id: kl, figur: klynge, x: 800, y: 760, skala: 0.8, alpha: 0}
+      - {id: n_kl, element: tekst, tekst: "klynge", x: 800, y: 794, str: 22, vis: 0}
+      - {id: vm, figur: vm, x: 1100, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_vm, element: tekst, tekst: "vm", x: 1100, y: 794, str: 22, vis: 0}
+      - {id: fn, figur: funktion, x: 1410, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_fn, element: tekst, tekst: "funktion", x: 1410, y: 794, str: 22, vis: 0}
+    trin:
+      - tekst: "Klienter og apps: **browser** (frontend), **desktop**, **webapp** (App Service), **mikrotjeneste** (tandhjulet drejer i positur koer) og **api**."
+        br: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.0}
+        n_br: {vis: 1}
+        dt: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.06}
+        n_dt: {vis: 1}
+        wa: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.12}
+        n_wa: {vis: 1}
+        n_ms: {vis: 1}
+        ap: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.24}
+        n_ap: {vis: 1}
+        ms: {alpha: 1, ind: skala, blid: spring, positur: koer}
+      - tekst: "Hvor koden kører: **container**, **pod**, **klynge** (Kubernetes/AKS), **vm** og **funktion** (serverless)."
+        co: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.0}
+        n_co: {vis: 1}
+        po: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.06}
+        n_po: {vis: 1}
+        kl: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.12}
+        n_kl: {vis: 1}
+        vm: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.18}
+        n_vm: {vis: 1}
+        fn: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.24}
+        n_fn: {vis: 1}
+      - tekst: Containere og funktioner har ansigter. En funktion, der vågner, kan være begejstret, og en container, der genstarter, ligeglad.
+        fn: {udtryk: begejstret, effekt: hop}
+        co: {udtryk: ligeglad}
+  - id: ai
+    titel: 3 · AI, enheder og værktøj
+    baggrund: flad
+    ind: fade
+    tekstplads: top
+    figurer:
+      - {id: ai, figur: ai_model, x: 190, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_ai, element: tekst, tekst: "ai_model", x: 190, y: 484, str: 22, vis: 0}
+      - {id: gp, figur: gpu, x: 500, y: 450, skala: 0.9, alpha: 0}
+      - {id: n_gp, element: tekst, tekst: "gpu", x: 500, y: 484, str: 22, vis: 0}
+      - {id: io, figur: iot, x: 800, y: 450, skala: 1.1, alpha: 0}
+      - {id: n_io, element: tekst, tekst: "iot", x: 800, y: 484, str: 22, vis: 0}
+      - {id: bo, figur: bot, x: 1100, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_bo, element: tekst, tekst: "bot", x: 1100, y: 484, str: 22, vis: 0}
+      - {id: tg, figur: tandhjul, x: 1410, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_tg, element: tekst, tekst: "tandhjul", x: 1410, y: 484, str: 22, vis: 0}
+      - {id: tm, figur: terminal, x: 190, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_tm, element: tekst, tekst: "terminal", x: 190, y: 794, str: 22, vis: 0}
+      - {id: ur, figur: ur, x: 500, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_ur, element: tekst, tekst: "ur", x: 500, y: 794, str: 22, vis: 0}
+      - {id: ff, figur: featureflag, x: 800, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_ff, element: tekst, tekst: "featureflag", x: 800, y: 794, str: 22, vis: 0}
+      - {id: pk, figur: pakke, x: 1100, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_pk, element: tekst, tekst: "pakke", x: 1100, y: 794, str: 22, vis: 0}
+      - {id: bg, figur: bog, x: 1410, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_bg, element: tekst, tekst: "bog", x: 1410, y: 794, str: 22, vis: 0}
+    trin:
+      - tekst: "**ai_model** (LLM), **gpu** (blæserne drejer i koer), **iot**-enhed, **bot** (chatbot/agent) og **tandhjul** (konfiguration, proces)."
+        ai: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.0}
+        n_ai: {vis: 1}
+        n_gp: {vis: 1}
+        io: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.12}
+        n_io: {vis: 1}
+        bo: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.18}
+        n_bo: {vis: 1}
+        n_tg: {vis: 1}
+        gp: {alpha: 1, ind: skala, blid: spring, positur: koer}
+        tg: {alpha: 1, ind: skala, blid: spring, positur: arbejd}
+      - tekst: "Små hjælpere: **terminal**, **ur** (latens, cron; viserne drejer i koer), **featureflag**, **pakke** (build-artefakt) og **bog** (dokumentation)."
+        tm: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.0}
+        n_tm: {vis: 1}
+        n_ur: {vis: 1}
+        ff: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.12}
+        n_ff: {vis: 1}
+        pk: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.18}
+        n_pk: {vis: 1}
+        bg: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.24}
+        n_bg: {vis: 1}
+        ur: {alpha: 1, ind: skala, blid: spring, positur: koer}
+      - tekst: Botten taler, som alle figurer med ansigt kan. Talebobler forklarer en figur uden ekstra tekst.
+        bo: {udtryk: begejstret, siger: "Jeg kalder modellen!"}
+        ai: {effekt: pulser}
+  - id: netvaerk
+    titel: 4 · Netværk og kant
+    baggrund: flad
+    ind: panorer
+    tekstplads: top
+    figurer:
+      - {id: ws, figur: internetsky, x: 190, y: 450, skala: 0.8, alpha: 0}
+      - {id: n_ws, element: tekst, tekst: "internetsky", x: 190, y: 484, str: 22, vis: 0}
+      - {id: dn, figur: dns, x: 500, y: 450, skala: 0.8, alpha: 0}
+      - {id: n_dn, element: tekst, tekst: "dns", x: 500, y: 484, str: 22, vis: 0}
+      - {id: fd, figur: frontdoor, x: 800, y: 450, skala: 0.9, alpha: 0}
+      - {id: n_fd, element: tekst, tekst: "frontdoor", x: 800, y: 484, str: 22, vis: 0}
+      - {id: cd, figur: cdn, x: 1100, y: 450, skala: 0.9, alpha: 0}
+      - {id: n_cd, element: tekst, tekst: "cdn", x: 1100, y: 484, str: 22, vis: 0}
+      - {id: lb, figur: loadbalancer, x: 1410, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_lb, element: tekst, tekst: "loadbalancer", x: 1410, y: 484, str: 22, vis: 0}
+      - {id: ag, figur: api_gateway, x: 190, y: 760, skala: 0.8, alpha: 0}
+      - {id: n_ag, element: tekst, tekst: "api_gateway", x: 190, y: 794, str: 22, vis: 0}
+      - {id: ro, figur: router, x: 500, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_ro, element: tekst, tekst: "router", x: 500, y: 794, str: 22, vis: 0}
+      - {id: sw, figur: netswitch, x: 800, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_sw, element: tekst, tekst: "netswitch", x: 800, y: 794, str: 22, vis: 0}
+      - {id: vp, figur: vpn, x: 1100, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_vp, element: tekst, tekst: "vpn", x: 1100, y: 794, str: 22, vis: 0}
+      - {id: wh, figur: webhook, x: 1410, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_wh, element: tekst, tekst: "webhook", x: 1410, y: 794, str: 22, vis: 0}
+    trin:
+      - tekst: "Vejen ind: **internetsky**, **dns**, **frontdoor** (global indgang), **cdn** og **loadbalancer** (ankrene ud1, ud2 og ud3)."
+        ws: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.0}
+        n_ws: {vis: 1}
+        dn: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.06}
+        n_dn: {vis: 1}
+        fd: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.12}
+        n_fd: {vis: 1}
+        cd: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.18}
+        n_cd: {vis: 1}
+        lb: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.24}
+        n_lb: {vis: 1}
+      - tekst: "**api_gateway** (bommen går op med positur foldet), **router**, **netswitch**, **vpn** (privat forbindelse) og **webhook**."
+        ag: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.0}
+        n_ag: {vis: 1}
+        ro: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.06}
+        n_ro: {vis: 1}
+        sw: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.12}
+        n_sw: {vis: 1}
+        vp: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.18}
+        n_vp: {vis: 1}
+        wh: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.24}
+        n_wh: {vis: 1}
+      - tekst: Bommen i API-gatewayen går op, når kaldet har en gyldig nøgle. Det er positur foldet; stille lukker den igen.
+        ag: {positur: foldet}
+        cd: {effekt: pulser}
+  - id: sikkerhed
+    titel: 5 · Sikkerhed og fejl
+    baggrund: flad
+    ind: fade
+    tekstplads: top
+    figurer:
+      - {id: fw, figur: firewall, x: 190, y: 450, skala: 0.9, alpha: 0}
+      - {id: n_fw, element: tekst, tekst: "firewall", x: 190, y: 484, str: 22, vis: 0}
+      - {id: wf, figur: waf, x: 500, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_wf, element: tekst, tekst: "waf", x: 500, y: 484, str: 22, vis: 0}
+      - {id: kv, figur: noegleboks, x: 800, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_kv, element: tekst, tekst: "noegleboks", x: 800, y: 484, str: 22, vis: 0}
+      - {id: ke, figur: noegle, x: 1100, y: 450, skala: 1.2, alpha: 0}
+      - {id: n_ke, element: tekst, tekst: "noegle", x: 1100, y: 484, str: 22, vis: 0}
+      - {id: lo, figur: laas, x: 1410, y: 450, skala: 1.0, alpha: 0}
+      - {id: n_lo, element: tekst, tekst: "laas", x: 1410, y: 484, str: 22, vis: 0}
+      - {id: id, figur: identitet, x: 190, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_id, element: tekst, tekst: "identitet", x: 190, y: 794, str: 22, vis: 0}
+      - {id: to, figur: token, x: 500, y: 760, skala: 0.9, alpha: 0}
+      - {id: n_to, element: tekst, tekst: "token", x: 500, y: 794, str: 22, vis: 0}
+      - {id: ce, figur: certifikat, x: 800, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_ce, element: tekst, tekst: "certifikat", x: 800, y: 794, str: 22, vis: 0}
+      - {id: bu, figur: bug, x: 1100, y: 760, skala: 1.1, alpha: 0}
+      - {id: n_bu, element: tekst, tekst: "bug", x: 1100, y: 794, str: 22, vis: 0}
+      - {id: al, figur: alarm, x: 1410, y: 760, skala: 1.0, alpha: 0}
+      - {id: n_al, element: tekst, tekst: "alarm", x: 1410, y: 794, str: 22, vis: 0}
+    trin:
+      - tekst: "**firewall** (med ansigt), **waf**, **noegleboks** (Key Vault; skiven drejer i arbejd), **noegle** og **laas**."
+        fw: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.0}
+        n_fw: {vis: 1}
+        wf: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.06}
+        n_wf: {vis: 1}
+        n_kv: {vis: 1}
+        ke: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.18}
+        n_ke: {vis: 1}
+        lo: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.24}
+        n_lo: {vis: 1}
+        kv: {alpha: 1, ind: skala, blid: spring, positur: arbejd}
+      - tekst: "**identitet** (Entra ID, OAuth), **token** (JWT), **certifikat** (TLS), **bug** og **alarm**."
+        id: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.0}
+        n_id: {vis: 1}
+        to: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.06}
+        n_to: {vis: 1}
+        ce: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.12}
+        n_ce: {vis: 1}
+        bu: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.18}
+        n_bu: {vis: 1}
+        al: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.24}
+        n_al: {vis: 1}
+      - tekst: Giv fejlen et ansigt og alarmen en effekt. Så kan seeren se, at noget er galt, før teksten siger det.
+        bu: {udtryk: sur, effekt: ryst}
+        al: {effekt: ryst}
+        fw: {udtryk: sur}
+  - id: drift
+    titel: 6 · Fra kode til drift
+    baggrund: flad
+    ind: panorer
+    tekstplads: top
+    figurer:
+      - {id: git, figur: git, x: 150, y: 560, skala: 0.9, alpha: 0}
+      - {id: n_git, element: tekst, tekst: "git", x: 150, y: 594, str: 22, vis: 0}
+      - {id: pipe, figur: pipeline, x: 520, y: 560, skala: 1, alpha: 0}
+      - {id: n_pipe, element: tekst, tekst: "pipeline", x: 520, y: 594, str: 22, vis: 0}
+      - {id: dc, figur: datacenter, x: 1250, y: 600, skala: 0.9, alpha: 0}
+      - {id: n_dc, element: tekst, tekst: "datacenter", x: 1250, y: 634, str: 22, vis: 0}
+      - {id: mon, figur: dashboard, x: 880, y: 860, skala: 0.9, alpha: 0}
+      - {id: n_mon, element: tekst, tekst: "dashboard", x: 880, y: 894, str: 22, vis: 0}
+      - {id: f1, element: flow, punkter: [git.hoejre, pipe.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: f2, element: flow, punkter: [pipe.hoejre, dc.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+    trin:
+      - tekst: "**git** og **pipeline**: rullerne kører i positur koer, og flowet viser koden, der rejser videre."
+        git: {alpha: 1, ind: venstre}
+        n_git: {vis: 1}
+        pipe: {alpha: 1, ind: op, positur: koer}
+        n_pipe: {vis: 1}
+        f1: {flyd: 1, vis: 1}
+      - tekst: "Ud i et **datacenter** (en region; blæserne drejer i koer), og et **dashboard** holder øje bagefter."
+        dc: {alpha: 1, ind: hoejre, positur: koer}
+        n_dc: {vis: 1}
+        f2: {flyd: 1, vis: 1}
+        mon: {alpha: 1, ind: op}
+        n_mon: {vis: 1}
+
+  - id: saml
+    titel: 7 · Sæt det sammen med zone og kode
+    baggrund: flad
+    ind: zoom
+    tekstplads: top
+    figurer:
+      - {id: region, element: zone, x: 860, y: 590, w: 1320, h: 520, titel: "Region · Vesteuropa", farve: metal2, fyld: 0.06, vis: 0}
+      - {id: vnet, element: zone, x: 960, y: 610, w: 1060, h: 420, titel: "VNet", farve: kemi, vis: 0}
+      - {id: sub, element: zone, x: 760, y: 640, w: 440, h: 300, titel: "subnet: app", farve: data4, vis: 0}
+      - {id: fd, figur: frontdoor, x: 120, y: 700, skala: 0.7}
+      - {id: c, figur: container, x: 760, y: 590, skala: 0.7, gentag: {antal: 2, dy: 110}, alpha: 0}
+      - {id: db, figur: database, x: 1300, y: 720, skala: 0.9, alpha: 0}
+      - {id: ind, element: flow, punkter: [fd.hoejre, c0.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: til, element: flow, punkter: [c1.hoejre, db.venstre], rute: vandret, form: prik, flyd: 0, vis: 0}
+      - id: cfg
+        element: kode
+        x: 1230
+        y: 250
+        w: 620
+        str: 20
+        titel: main.bicep
+        vis: 0
+        linjer: ["resource vnet 'Microsoft.Network/virtualNetworks'", "  name: 'vnet-shop'", "resource app 'Microsoft.App/containerApps'", "  minReplicas: 2"]
+    trin:
+      - tekst: Zoner viser grænser. Læg dem først i figurlisten og byg indefra og ud. Her ligger et subnet i et VNet i en region.
+        region: {vis: 1}
+        vnet: {vis: 1}
+        sub: {vis: 1}
+      - tekst: Figurerne placeres i zonerne, og flows forbinder dem via ankre som fd.hoejre og c0.venstre. Flows får vis 0, til de tændes.
+        c*: {alpha: 1, ind: venstre}
+        db: {alpha: 1, ind: op}
+        ind: {flyd: 1, vis: 1}
+        til: {flyd: 1, vis: 1}
+      - tekst: Elementet kode skriver konfigurationen frem linje for linje og kan fremhæve det, teksten taler om.
+        cfg: {vis: 1, fremhaev: [3]}
+        c1: {udtryk: glad}

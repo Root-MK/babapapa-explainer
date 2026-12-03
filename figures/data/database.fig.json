@@ -1,0 +1,78 @@
+{
+ "navn": "database",
+ "kategori": "data",
+ "rig": "ingen",
+ "beskrivelse": "Database (SQL), fx Azure SQL, PostgreSQL eller SQL Server: blå cylinder med skiver og ansigt. Ankre: venstre, hoejre, top, bund til forbindelser.",
+ "description_en": "Database (SQL), such as Azure SQL, PostgreSQL or SQL Server: a blue cylinder with platters and a face. Anchors: venstre, hoejre, top, bund for connections.",
+ "hoejde": 140,
+ "ankre": {
+  "top": [
+   0,
+   -140
+  ],
+  "venstre": [
+   -62.0,
+   -70.0
+  ],
+  "hoejre": [
+   62.0,
+   -70.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "mund": [
+   0,
+   -50
+  ]
+ },
+ "dele": [
+  {
+   "path": "M-62,-122 L-62,-18 A62,16 0 0 0 62,-18 L62,-122 Z",
+   "c": "vand2"
+  },
+  {
+   "path": "M-62,-88 A62,16 0 0 0 62,-88",
+   "c": "kulde",
+   "kontur": 4,
+   "ns": true,
+   "o": 0.8
+  },
+  {
+   "path": "M-62,-54 A62,16 0 0 0 62,-54",
+   "c": "kulde",
+   "kontur": 4,
+   "ns": true,
+   "o": 0.8
+  },
+  {
+   "ellipse": [
+    0,
+    -122,
+    62,
+    16
+   ],
+   "c": "kulde"
+  },
+  {
+   "ellipse": [
+    0,
+    -122,
+    44.64,
+    9.6
+   ],
+   "c": "vand2",
+   "ns": true,
+   "o": 0.35
+  },
+  {
+   "ansigt": [
+    0,
+    -66,
+    1.45
+   ],
+   "oejne": 13
+  }
+ ]
+}

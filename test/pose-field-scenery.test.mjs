@@ -76,6 +76,9 @@ test('alle baggrunde tegnes i begge skind', () => {
   }
   const noBarn = renderBackground({ type: 'mark', lade: false }, skin, 'x');
   assert.ok(!toStr(noBarn.layers[3].node).includes('M-54,-56'));
+  // Uden sol: lag 1 er tomt.
+  assert.match(toStr(renderBackground({ type: 'mark' }, skin, 'x').layers[1].node), /circle/);
+  assert.doesNotMatch(toStr(renderBackground({ type: 'mark', sol: false }, skin, 'x').layers[1].node), /circle/);
   const noBarn2 = renderBackground({ type: 'kort', lade: false }, skin, 'x');
   assert.ok(toStr(noBarn2.layers[0].node).length > 100);
 });

@@ -9,7 +9,9 @@ import { prepareScene, sceneState, stepTarget, progress } from './timeline.js';
 import { computeVars, evaluate, template } from './expr.js';
 import { placeBubble, md } from './bubble.js';
 import { buildWidget } from './widgets.js';
-import { esc } from './util.js';
+import { esc, clamp, r2, setLang } from './util.js';
+import { ui, skinTitle } from './i18n.js';
+import { dwell, loadTempo, saveTempo, nextTempo } from './autoscroll.js';
 
 const PREF = 'babapapa-skin';
 
@@ -17,9 +19,14 @@ export function mount(env, data) {
   const { doc, win } = env;
   const story = data.story;
   const app = doc.getElementById('app');
+  // Sproget styrer sidens faste tekster, talformatet og <html lang>.
+  const T = ui(story.sprog);
+  setLang(story.sprog);
+  doc.documentElement.setAttribute('lang', story.sprog);
   const mq = win.matchMedia ? win.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const reduced = !!(mq && mq.matches);
   const S = { skin: story.skin, base: { ...story.variabler }, vars: {}, recs: [], detail: null, running: true };
+  S.auto = { state: 'fra', tempo: loadTempo(win), nextAt: 0, cur: null, btns: [] };
   try {
     const saved = win.localStorage.getItem(PREF);
     if (saved && data.skins[saved]) S.skin = saved;
@@ -93,8 +100,12 @@ export function mount(env, data) {
     sc.trin.forEach((st, k) => {
       if (!st.widget) return;
       const w = buildWidget(doc, st.widget, {
+        lang: story.sprog,
         get: (n) => S.vars[n],
-        set: setVar,
+        set: (n, v) => {
+          setVar(n, v);
+          answered(st);
+        },
         react: (fig, ex) => {
           rec.overrides[fig] = ex;
           S.dirty = true;
@@ -105,6 +116,7 @@ export function mount(env, data) {
       widgetBox.appendChild(w);
     });
     const box = hel(doc, 'div', { class: 'box' }, [rec.frame, hel(doc, 'div', { class: 'caption' }, [rec.card]), widgetBox]);
+    rec.box = box;
     const stage = hel(doc, 'div', { class: 'stage', style: `background:${bg.fill}` }, [box]);
     rec.el = hel(doc, 'section', { class: `scene tp-${sc.tekstplads}`, id: sc.id, style: `height:${sc.laengde * 100}vh;height:${sc.laengde * 100}svh` }, [stage]);
     for (const inst of insts) {
@@ -142,25 +154,27 @@ export function mount(env, data) {
     for (const k in vars) app.style.setProperty(k, vars[k]);
     app.className = `app skin-${skin.navn}`;
     app.textContent = '';
+    S.auto.btns = [];
     closeDetail();
     const ordered = Object.values(data.skins).sort((a, b) => (b.navn === story.skin) - (a.navn === story.skin));
-    const skinButtons = ordered.map((s) => hel(doc, 'button', { type: 'button', 'aria-pressed': s.navn === S.skin ? 'true' : 'false', text: s.titel, onclick: () => setSkin(s.navn) }));
+    const skinButtons = ordered.map((s) => hel(doc, 'button', { type: 'button', 'aria-pressed': s.navn === S.skin ? 'true' : 'false', text: skinTitle(T, s), onclick: () => setSkin(s.navn) }));
     app.appendChild(
       hel(doc, 'header', { class: 'wrap' }, [
-        hel(doc, 'span', { class: 'eyebrow', text: 'Interaktiv explainer' }),
+        hel(doc, 'span', { class: 'eyebrow', text: T.eyebrow }),
         hel(doc, 'h1', { text: story.titel }),
         story.undertitel ? hel(doc, 'p', { class: 'under', text: story.undertitel }) : null,
         story.intro ? hel(doc, 'div', { class: 'intro', html: md(story.intro) }) : null,
         hel(doc, 'div', { class: 'vejledning' }, [
-          hel(doc, 'span', { html: 'Scroll, eller brug <span class="kbd">↓</span> <span class="kbd">↑</span> for at gå et trin ad gangen.' }),
-          hel(doc, 'div', { class: 'skind', role: 'group', 'aria-label': 'Grafisk stil' }, skinButtons),
+          autoButton('auto stor'),
+          hel(doc, 'span', { html: T.guide }),
+          hel(doc, 'div', { class: 'skind', role: 'group', 'aria-label': T.style }, skinButtons),
         ]),
       ])
     );
-    const nav = hel(doc, 'nav', { class: 'nav', 'aria-label': 'Scener' });
+    const nav = hel(doc, 'nav', { class: 'nav', 'aria-label': T.scenes });
     S.recs = story.scener.map((sc, i) => {
       const rec = buildScene(sc, i, skin);
-      rec.dot = hel(doc, 'button', { type: 'button', class: 'dot', 'aria-label': sc.titel || `Scene ${i + 1}`, title: sc.titel || `Scene ${i + 1}`, onclick: () => jumpTo(rec) });
+      rec.dot = hel(doc, 'button', { type: 'button', class: 'dot', 'aria-label': sc.titel || `${T.scene} ${i + 1}`, title: sc.titel || `${T.scene} ${i + 1}`, onclick: () => manual(() => jumpTo(rec)) });
       nav.appendChild(rec.dot);
       app.appendChild(rec.el);
       return rec;
@@ -170,14 +184,115 @@ export function mount(env, data) {
     if (story.kilder.length) end.push(hel(doc, 'ul', { class: 'kilder' }, story.kilder.map((k) => hel(doc, 'li', { text: k }))));
     if (end.length) app.appendChild(hel(doc, 'footer', { class: 'wrap slut' }, end));
     app.appendChild(nav);
+    S.auto.tempoBtn = hel(doc, 'button', { type: 'button', class: 'tempo', 'aria-label': T.tempo, text: `${S.auto.tempo}×`, onclick: cycleTempo });
     app.appendChild(
       hel(doc, 'div', { class: 'knapper' }, [
-        hel(doc, 'button', { type: 'button', 'aria-label': 'Forrige trin', text: '↑', onclick: () => go(-1) }),
-        hel(doc, 'button', { type: 'button', 'aria-label': 'Næste trin', text: '↓', onclick: () => go(1) }),
+        autoButton('auto'),
+        S.auto.tempoBtn,
+        hel(doc, 'button', { type: 'button', 'aria-label': T.prev, text: '↑', onclick: () => manual(() => go(-1)) }),
+        hel(doc, 'button', { type: 'button', 'aria-label': T.next, text: '↓', onclick: () => manual(() => go(1)) }),
       ])
     );
+    S.auto.live = hel(doc, 'div', { class: 'sr', 'aria-live': 'polite' });
+    app.appendChild(S.auto.live);
+    showAuto();
     visibility();
     S.skinObj = skin;
+  }
+
+  // ---------- autoscroll ----------
+  function autoButton(cls) {
+    const b = hel(doc, 'button', { type: 'button', class: cls, 'aria-pressed': 'false', onclick: toggleAuto });
+    S.auto.btns.push(b);
+    return b;
+  }
+
+  function showAuto() {
+    const A = S.auto;
+    for (const b of A.btns) {
+      b.textContent = T.auto[A.state];
+      setA(b, 'aria-pressed', A.state === 'spiller' ? 'true' : 'false');
+    }
+    if (A.said !== A.state) {
+      A.said = A.state;
+      A.live.textContent = A.state === 'fra' && !A.started ? '' : T.say[A.state];
+    }
+  }
+
+  function setAuto(state) {
+    S.auto.state = state;
+    showAuto();
+  }
+
+  function cycleTempo() {
+    const A = S.auto;
+    A.tempo = nextTempo(A.tempo);
+    saveTempo(win, A.tempo);
+    A.tempoBtn.textContent = `${A.tempo}×`;
+  }
+
+  // Alle stop (trin) i rækkefølge med deres scroll-position.
+  function stops() {
+    const vh = win.innerHeight;
+    const out = [];
+    for (const rec of visible()) {
+      const r = rec.el.getBoundingClientRect();
+      const top = r.top + win.scrollY;
+      const span = Math.max(0, r.height - vh);
+      rec.sc.trin.forEach((st, k) => out.push({ y: Math.round(top + stepTarget(rec.prep, rec.sc, k) * span), rec, st }));
+    }
+    return out.sort((a, b) => a.y - b.y);
+  }
+
+  function readTime(st) {
+    const texts = [st.tekst, ...Object.values(st.siger).filter(Boolean)].map((x) => template(x, S.vars));
+    return dwell(texts, story.maalgruppe, { tempo: S.auto.tempo, skyder: !!(st.widget && st.widget.type === 'skyder') }) * 1000;
+  }
+
+  // Næste trin: scroll dertil og vent læsetiden. Ved quiz og spor venter vi på et svar.
+  function advance(now) {
+    const y = win.scrollY;
+    const next = stops().find((s) => s.y > y + 2);
+    if (!next) return setAuto('fra');
+    scrollToY(next.y);
+    S.auto.cur = next;
+    const w = next.st.widget;
+    if (w && (w.type === 'quiz' || w.type === 'spor')) return setAuto('venter');
+    S.auto.nextAt = now + readTime(next.st);
+  }
+
+  function toggleAuto() {
+    const A = S.auto;
+    const now = S.lastNow ?? 0;
+    if (A.state === 'spiller') return setAuto('pause');
+    A.started = true;
+    setAuto('spiller');
+    // Står vi allerede på et trin (og venter ikke på et svar), læses det først færdigt.
+    const here = stops().find((s) => Math.abs(s.y - win.scrollY) <= 2);
+    if (here && !(here.st.widget && (here.st.widget.type === 'quiz' || here.st.widget.type === 'spor'))) A.nextAt = now + readTime(here.st);
+    else advance(now);
+  }
+
+  function answered(st) {
+    const A = S.auto;
+    if (A.state !== 'venter' || A.cur.st !== st) return;
+    setAuto('spiller');
+    // Tid til at læse forklaringen, før vi går videre.
+    A.nextAt = (S.lastNow ?? 0) + dwell([st.widget.forklaring || ''], story.maalgruppe, { tempo: A.tempo }) * 1000;
+  }
+
+  function autoTick(now) {
+    if (S.auto.state === 'spiller' && now >= S.auto.nextAt) advance(now);
+  }
+
+  // Seeren tager selv over: hjul, touch, taster, prikker og knapper sætter på pause.
+  function pauseAuto() {
+    if (S.auto.state === 'spiller' || S.auto.state === 'venter') setAuto('pause');
+  }
+
+  function manual(fn) {
+    pauseAuto();
+    fn();
   }
 
   function setSkin(name) {
@@ -194,6 +309,7 @@ export function mount(env, data) {
 
   function renderScene(rec, p, t) {
     const st = sceneState(rec.prep, rec.sc, p, S.vars);
+    rec.st = st;
     if (st.k !== rec.lastK) {
       rec.overrides = {};
       rec.lastK = st.k;
@@ -290,6 +406,7 @@ export function mount(env, data) {
     const dt = Math.min(0.1, Math.max(0, (now - (S.lastNow ?? now)) / 1000));
     S.lastNow = now;
     S.frameNo = (S.frameNo || 0) + 1;
+    autoTick(now);
     const vh = win.innerHeight;
     let active = null;
     let moving = snap || S.dirty;
@@ -318,6 +435,7 @@ export function mount(env, data) {
       }
       if (rec.seen !== S.frameNo - 1) moving = true;
       rec.seen = S.frameNo;
+      rec.r = r;
       jobs.push(rec);
     }
     for (const rec of S.recs) setA(rec.dot, 'aria-current', rec === active ? 'true' : 'false');
@@ -325,7 +443,33 @@ export function mount(env, data) {
     S.lastRender = now;
     S.dirty = false;
     // 2) Skriv.
-    for (const rec of jobs) renderScene(rec, rec.pShow, t);
+    for (const rec of jobs) {
+      sceneFx(rec, vh);
+      renderScene(rec, rec.pShow, t);
+    }
+  }
+
+  // Sceneskift: en scene, der kommer ind nedefra, toner frem (og zoomer/panorerer), og en
+  // scene, der forlader billedet, toner ud. Kun opacity og transform, så det er billigt.
+  function sceneFx(rec, vh) {
+    const list = visible();
+    const i = list.indexOf(rec);
+    const ein = i === 0 ? 1 : clamp(1 - rec.r.top / vh);
+    const eout = i === list.length - 1 ? 1 : clamp(rec.r.bottom / vh);
+    const e = r2(Math.min(ein, eout));
+    const mode = rec.sc.ind;
+    const key = mode === 'ingen' || e >= 1 ? '' : `${e}${ein < eout ? 'i' : 'o'}`;
+    if (key === rec.fxKey) return;
+    rec.fxKey = key;
+    const st = rec.box.style;
+    if (!key) {
+      st.opacity = '';
+      st.transform = '';
+      return;
+    }
+    st.opacity = String(e);
+    const dir = ein < eout ? 1 : -1;
+    st.transform = mode === 'zoom' ? `scale(${r2(0.9 + 0.1 * e)})` : mode === 'panorer' ? `translateX(${r2(dir * (1 - e) * 12)}%)` : '';
   }
 
   function targets() {
@@ -362,14 +506,18 @@ export function mount(env, data) {
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (e.key === 'Escape') return closeDetail();
     if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+    if (e.key === ' ' && S.auto.state !== 'fra') {
+      e.preventDefault();
+      return toggleAuto();
+    }
     const fwd = ['ArrowDown', 'PageDown', 'ArrowRight', ' '];
     const back = ['ArrowUp', 'PageUp', 'ArrowLeft'];
     if (fwd.includes(e.key)) {
       e.preventDefault();
-      go(1);
+      manual(() => go(1));
     } else if (back.includes(e.key)) {
       e.preventDefault();
-      go(-1);
+      manual(() => go(-1));
     }
   }
 
@@ -381,6 +529,8 @@ export function mount(env, data) {
 
   build();
   win.addEventListener('keydown', onKey);
+  win.addEventListener('wheel', pauseAuto, { passive: true });
+  win.addEventListener('touchstart', pauseAuto, { passive: true });
   win.requestAnimationFrame(loop);
   // Tilgængelig fra konsollen (fx __explainer.go(1)) og for værktøjer, der tager skærmbilleder.
   return (win.__explainer = {
@@ -388,12 +538,17 @@ export function mount(env, data) {
     // Udefra (værktøjer, tests, konsollen) tegnes straks uden fjeder og uden hvilemodus.
     frame: (now) => frame(now, true),
     go,
+    toggleAuto,
+    pauseAuto,
+    stops,
     setSkin,
     setVar,
     targets,
     stop() {
       S.running = false;
       win.removeEventListener('keydown', onKey);
+      win.removeEventListener('wheel', pauseAuto);
+      win.removeEventListener('touchstart', pauseAuto);
     },
   });
 }

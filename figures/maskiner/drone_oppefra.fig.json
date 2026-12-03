@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "flyver",
  "beskrivelse": "Drone set oppefra med fire snurrende rotorer. Til scener på kort.",
+ "description_en": "Drone seen from above with four spinning rotors. For scenes on a map.",
  "hoejde": 160,
  "ankre": {
   "top": [

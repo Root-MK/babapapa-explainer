@@ -3,6 +3,7 @@
   "kategori": "bygninger",
   "rig": "ingen",
   "beskrivelse": "Åben, rund gyllebeholder af beton set lidt oppefra, fyldt med brun gylle. Gyllelageret ved stalden. Ankre: overflade (midt på gyllen, hvor gas bobler op).",
+  "description_en": "Open, round concrete slurry tank seen slightly from above, filled with brown slurry. The slurry store by the cowshed. Anchors: overflade (middle of the slurry, where gas bubbles up).",
   "hoejde": 120,
   "ankre": {
     "top": [0, -120],

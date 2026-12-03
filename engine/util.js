@@ -3,6 +3,14 @@
 export const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// blid: hvordan en bevægelse accelererer. inud er standard; spring skyder lidt over og falder på plads.
+export const EASE = {
+  inud: ease,
+  ind: (t) => t * t * t,
+  ud: (t) => 1 - Math.pow(1 - t, 3),
+  lineaer: (t) => t,
+  spring: (t) => 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2),
+};
 export const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const r2 = (n) => Math.round(n * 100) / 100;
 
@@ -21,12 +29,20 @@ export function rng(seed) {
   };
 }
 
-// Dansk talformat: 12.345,6
+// Talformat efter sproget: dansk 12.345,6 og engelsk 12,345.6. Runtime og build sætter sproget.
+const SEP = { da: ['.', ','], en: [',', '.'] };
+let LANG = 'da';
+export function setLang(l) {
+  LANG = SEP[l] ? l : 'da';
+}
+export const getLang = () => LANG;
+
 export function fmt(n, dec = 0) {
+  const [t, c] = SEP[LANG];
   const neg = n < 0;
   const [i, d] = Math.abs(n).toFixed(dec).split('.');
-  const int = i.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return (neg ? '-' : '') + int + (d ? ',' + d : '');
+  const int = i.replace(/\B(?=(\d{3})+(?!\d))/g, t);
+  return (neg ? '-' : '') + int + (d ? c + d : '');
 }
 
 export function levenshtein(a, b) {
@@ -57,9 +73,15 @@ export function suggest(name, list) {
   return bestD <= Math.max(2, Math.floor(String(name).length / 3)) ? best : '';
 }
 
+// På engelsk foreslås de engelske navne (aliases.js registrerer tabellen med setNames).
+let NAMES = {};
+export function setNames(m) {
+  NAMES = m;
+}
 export const hint = (name, list) => {
-  const s = suggest(name, list);
-  return s ? ` Mente du "${s}"?` : '';
+  const en = LANG === 'en';
+  const s = suggest(name, en ? list.map((x) => NAMES[x] || x) : list);
+  return s ? (en ? ` Did you mean "${s}"?` : ` Mente du "${s}"?`) : '';
 };
 
 // Generisk interpolation: tal glider, lister og objekter interpoleres led for led,

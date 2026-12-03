@@ -1,0 +1,92 @@
+{
+ "navn": "betalingskort",
+ "kategori": "ting",
+ "rig": "ingen",
+ "beskrivelse": "Betalingskort (kreditkort): til betaling, webshop og betalingstjenester (fx Stripe eller MobilePay).",
+ "description_en": "Payment card (credit card): for payments, web shops and payment services (such as Stripe or Adyen).",
+ "hoejde": 92,
+ "ankre": {
+  "top": [
+   0,
+   -92
+  ],
+  "venstre": [
+   -75.0,
+   -46.0
+  ],
+  "hoejre": [
+   75.0,
+   -46.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -75,
+    -92,
+    150,
+    90,
+    12
+   ],
+   "c": "jakke"
+  },
+  {
+   "rect": [
+    -75,
+    -74,
+    150,
+    16,
+    0
+   ],
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "rect": [
+    -60,
+    -48,
+    30,
+    22,
+    4
+   ],
+   "c": "kobber",
+   "ns": true
+  },
+  {
+   "rect": [
+    -60,
+    -18,
+    90,
+    7,
+    3
+   ],
+   "c": "hvid",
+   "ns": true,
+   "o": 0.8
+  },
+  {
+   "circle": [
+    42,
+    -26,
+    12
+   ],
+   "c": "data1",
+   "ns": true,
+   "o": 0.9
+  },
+  {
+   "circle": [
+    56,
+    -26,
+    12
+   ],
+   "c": "data2",
+   "ns": true,
+   "o": 0.9
+  }
+ ]
+}

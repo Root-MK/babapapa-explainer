@@ -1,0 +1,115 @@
+{
+ "navn": "fil",
+ "kategori": "data",
+ "rig": "ingen",
+ "beskrivelse": "Fil eller dokument (konfiguration, logfil, CSV, YAML) med foldet hjørne og tekstlinjer.",
+ "description_en": "A file or document (configuration, log file, CSV, YAML) with a folded corner and lines of text.",
+ "hoejde": 104,
+ "ankre": {
+  "top": [
+   0,
+   -104
+  ],
+  "venstre": [
+   -42.0,
+   -52.0
+  ],
+  "hoejre": [
+   42.0,
+   -52.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "poly": [
+    -40,
+    -104,
+    17.599999999999998,
+    -104,
+    40,
+    -81.6,
+    40,
+    0,
+    -40,
+    0
+   ],
+   "c": "panel"
+  },
+  {
+   "poly": [
+    17.599999999999998,
+    -104,
+    17.599999999999998,
+    -81.6,
+    40,
+    -81.6
+   ],
+   "c": "panel2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -32,
+    -73.6,
+    57.6,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -32,
+    -60.08,
+    38.4,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -32,
+    -46.559999999999995,
+    57.6,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -32,
+    -33.04,
+    38.4,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -32,
+    -19.519999999999996,
+    57.6,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  }
+ ]
+}

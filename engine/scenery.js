@@ -50,7 +50,8 @@ function mark(skin, o, id) {
         cloud(skin, 1500, -2100, 1.4)
       ),
     },
-    { f: 0.6, node: h('g', null, h('circle', { cx: 1270, cy: 150, r: 70, fill: color(skin, 'sol'), opacity: 0.18 }), h('circle', { cx: 1270, cy: 150, r: 46, ...paint(skin, 'sol') })) },
+    // sol: false fjerner baggrundens sol, fx når figuren sol (med ansigt) skal stå på himlen.
+    { f: 0.6, node: h('g', null, o.sol ? [h('circle', { cx: 1270, cy: 150, r: 70, fill: color(skin, 'sol'), opacity: 0.18 }), h('circle', { cx: 1270, cy: 150, r: 46, ...paint(skin, 'sol') })] : null) },
     { f: 0.45, node: h('g', null, cloud(skin, 160, 110, 1), cloud(skin, 620, 70, 0.7), cloud(skin, 980, 190, 0.85), cloud(skin, -400, 160, 0.9), cloud(skin, 1900, 120, 1)) },
     { f: 0.65, node: h('g', null, h('path', { d: hills(560, 90, 11), ...paint(skin, 'bakke1') }), o.lade ? barn(skin, 1180, 548, 0.9) : null) },
     { f: 0.82, node: h('path', { d: hills(610, 60, 12), ...paint(skin, 'bakke2') }) },
@@ -280,7 +281,7 @@ function kyst(skin, o) {
 }
 
 export const BACKGROUNDS = {
-  mark: { beskrivelse: 'Mark med bakker, himmel, sol og skyer; himlen fortsætter op i rummet (y -4200). Jorden ved y 700.', params: { lade: true }, render: mark },
+  mark: { beskrivelse: 'Mark med bakker, himmel, sol og skyer (sol: false fjerner solen, fx til figuren sol); himlen fortsætter op i rummet (y -4200). Jorden ved y 700.', params: { lade: true, sol: true }, render: mark },
   kort: { beskrivelse: 'Mark set oppefra med træer og vej.', params: { mark: [200, 130, 1200, 620], lade: true }, render: kort },
   jordprofil: { beskrivelse: 'Snit gennem jorden: græs ved y 262, muld, jordlag og sten; grundvand: y giver et vandlag.', params: { grundvand: null }, render: jordprofil },
   flad: { beskrivelse: 'Rolig ensfarvet flade (standard). Godt til diagrammer, molekyler og alt det abstrakte.', params: { farve: 'himmel2' }, render: flad },

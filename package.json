@@ -1,19 +1,35 @@
 {
-  "name": "babapapa-anim-explainer",
-  "version": "1.0.0",
-  "private": true,
+  "name": "babapapa-explainer",
+  "version": "0.2.0",
+  "description": "Interaktive, scroll-animerede explainere i papirklip-stil fra én YAML-fil. Motor, figurregister og Claude Code-skills.",
+  "license": "MIT",
   "type": "module",
-  "description": "Lokal motor til interaktive, scroll-animerede explainere med riggede figurer.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Root-MK/babapapa-explainer.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "babapapa": "tools/babapapa.mjs"
+  },
   "scripts": {
-    "build": "node tools/build.mjs",
-    "validate": "node tools/validate.mjs",
-    "catalog": "node tools/catalog.mjs",
-    "dev": "node tools/dev.mjs",
-    "new": "node tools/new.mjs",
-    "install-skills": "node tools/install-skills.mjs",
-    "tjek": "node tools/gennemgang.mjs tjek",
-    "ark": "node tools/gennemgang.mjs ark",
-    "maal": "node tools/maal.mjs",
+    "build": "node tools/babapapa.mjs build",
+    "validate": "node tools/babapapa.mjs validate",
+    "catalog": "node tools/babapapa.mjs catalog",
+    "dev": "node tools/babapapa.mjs dev",
+    "new": "node tools/babapapa.mjs new",
+    "install-skills": "node tools/babapapa.mjs install-skills",
+    "version": "node tools/babapapa.mjs version",
+    "koord": "node tools/babapapa.mjs koord",
+    "tjek": "node tools/babapapa.mjs tjek",
+    "ark": "node tools/babapapa.mjs ark",
+    "maal": "node tools/babapapa.mjs maal",
+    "figurark": "node tools/babapapa.mjs figurark",
+    "regression": "node tools/babapapa.mjs regression",
+    "video": "node tools/babapapa.mjs video",
+    "galleri": "node tools/babapapa.mjs galleri",
     "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-include=engine/**/*.js --test-coverage-include=tools/lib/**/*.js \"test/**/*.test.mjs\""
   }
 }

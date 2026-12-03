@@ -1,0 +1,684 @@
+{
+ "navn": "datacenter",
+ "kategori": "bygninger",
+ "rig": "maskine",
+ "beskrivelse": "Datacenter eller sky-region (fx en Azure-region): bygning med serverrækker bag vinduerne og blæsere på taget, der snurrer i positur koer.",
+ "description_en": "Data centre or cloud region (such as an Azure region): a building with server racks behind the windows and fans on the roof that spin in pose koer.",
+ "hoejde": 216,
+ "ankre": {
+  "top": [
+   0,
+   -216
+  ],
+  "venstre": [
+   -140.0,
+   -108.0
+  ],
+  "hoejre": [
+   140.0,
+   -108.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -110,
+    -214,
+    60,
+    36,
+    6
+   ],
+   "c": "metal"
+  },
+  {
+   "rect": [
+    50,
+    -214,
+    60,
+    36,
+    6
+   ],
+   "c": "metal"
+  },
+  {
+   "id": "rotor",
+   "o": [
+    -80,
+    -196
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      18
+     ],
+     "c": "metal2"
+    },
+    {
+     "ellipse": [
+      0,
+      -9,
+      5,
+      9
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -9,
+      5,
+      9
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      120,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -9,
+      5,
+      9
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      240,
+      0,
+      0
+     ]
+    },
+    {
+     "circle": [
+      0,
+      0,
+      4
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "id": "rotor2",
+   "o": [
+    80,
+    -196
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      18
+     ],
+     "c": "metal2"
+    },
+    {
+     "ellipse": [
+      0,
+      -9,
+      5,
+      9
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -9,
+      5,
+      9
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      120,
+      0,
+      0
+     ]
+    },
+    {
+     "ellipse": [
+      0,
+      -9,
+      5,
+      9
+     ],
+     "c": "metal",
+     "ns": true,
+     "rot": [
+      240,
+      0,
+      0
+     ]
+    },
+    {
+     "circle": [
+      0,
+      0,
+      4
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "rect": [
+    -140,
+    -180,
+    280,
+    180,
+    6
+   ],
+   "c": "bygning2"
+  },
+  {
+   "rect": [
+    -140,
+    -180,
+    280,
+    14,
+    4
+   ],
+   "c": "beton"
+  },
+  {
+   "rect": [
+    -124,
+    -152,
+    42,
+    100,
+    4
+   ],
+   "c": "skaerm"
+  },
+  {
+   "circle": [
+    -114,
+    -140,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -114,
+    -122,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -114,
+    -104,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -114,
+    -86,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -114,
+    -68,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -106,
+    -142,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -106,
+    -124,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -106,
+    -106,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -106,
+    -88,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -106,
+    -70,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -70,
+    -152,
+    42,
+    100,
+    4
+   ],
+   "c": "skaerm"
+  },
+  {
+   "circle": [
+    -60,
+    -140,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -60,
+    -122,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -60,
+    -104,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -60,
+    -86,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -60,
+    -68,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -52,
+    -142,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -52,
+    -124,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -52,
+    -106,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -52,
+    -88,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -52,
+    -70,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    28,
+    -152,
+    42,
+    100,
+    4
+   ],
+   "c": "skaerm"
+  },
+  {
+   "circle": [
+    38,
+    -140,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    38,
+    -122,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    38,
+    -104,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    38,
+    -86,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    38,
+    -68,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    46,
+    -142,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    46,
+    -124,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    46,
+    -106,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    46,
+    -88,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    46,
+    -70,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    82,
+    -152,
+    42,
+    100,
+    4
+   ],
+   "c": "skaerm"
+  },
+  {
+   "circle": [
+    92,
+    -140,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    92,
+    -122,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    92,
+    -104,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    92,
+    -86,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    92,
+    -68,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    100,
+    -142,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    100,
+    -124,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    100,
+    -106,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    100,
+    -88,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    100,
+    -70,
+    16,
+    4,
+    2
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -24,
+    -70,
+    48,
+    70,
+    4
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -20,
+    -66,
+    19,
+    66,
+    2
+   ],
+   "c": "rude",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    1,
+    -66,
+    19,
+    66,
+    2
+   ],
+   "c": "rude",
+   "ns": true,
+   "o": 0.6
+  }
+ ]
+}

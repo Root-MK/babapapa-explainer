@@ -1,0 +1,287 @@
+{
+ "navn": "noegleboks",
+ "kategori": "sikkerhed",
+ "rig": "maskine",
+ "beskrivelse": "Boks til hemmeligheder, fx Azure Key Vault eller HashiCorp Vault: pengeskab med drejeskive (snurrer i positur arbejd) og en nøgle på låget.",
+ "description_en": "Vault for secrets such as Azure Key Vault or HashiCorp Vault: a safe with a dial (spins in pose arbejd) and a key on top.",
+ "hoejde": 128,
+ "ankre": {
+  "top": [
+   0,
+   -128
+  ],
+  "venstre": [
+   -65.0,
+   -64.0
+  ],
+  "hoejre": [
+   65.0,
+   -64.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -62,
+    -116,
+    124,
+    112,
+    10
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -50,
+    -104,
+    100,
+    88,
+    6
+   ],
+   "c": "metal"
+  },
+  {
+   "rect": [
+    -56,
+    -4,
+    18,
+    6,
+    2
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    38,
+    -4,
+    18,
+    6,
+    2
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    30,
+    -72,
+    8,
+    28,
+    4
+   ],
+   "c": "metal2"
+  },
+  {
+   "id": "rotor",
+   "o": [
+    -6,
+    -60
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      24
+     ],
+     "c": "panel"
+    },
+    {
+     "circle": [
+      0,
+      0,
+      24
+     ],
+     "c": "metal2",
+     "kontur": 4,
+     "ns": true
+    },
+    {
+     "rect": [
+      -1.5,
+      -22,
+      3,
+      7,
+      1.5
+     ],
+     "c": "skaerm",
+     "ns": true,
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -1.5,
+      -22,
+      3,
+      7,
+      1.5
+     ],
+     "c": "skaerm",
+     "ns": true,
+     "rot": [
+      45,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -1.5,
+      -22,
+      3,
+      7,
+      1.5
+     ],
+     "c": "skaerm",
+     "ns": true,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -1.5,
+      -22,
+      3,
+      7,
+      1.5
+     ],
+     "c": "skaerm",
+     "ns": true,
+     "rot": [
+      135,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -1.5,
+      -22,
+      3,
+      7,
+      1.5
+     ],
+     "c": "skaerm",
+     "ns": true,
+     "rot": [
+      180,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -1.5,
+      -22,
+      3,
+      7,
+      1.5
+     ],
+     "c": "skaerm",
+     "ns": true,
+     "rot": [
+      225,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -1.5,
+      -22,
+      3,
+      7,
+      1.5
+     ],
+     "c": "skaerm",
+     "ns": true,
+     "rot": [
+      270,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -1.5,
+      -22,
+      3,
+      7,
+      1.5
+     ],
+     "c": "skaerm",
+     "ns": true,
+     "rot": [
+      315,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -3,
+      -16,
+      6,
+      18,
+      3
+     ],
+     "c": "data1",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "circle": [
+    -26,
+    -124,
+    10
+   ],
+   "c": "data3",
+   "kontur": 5,
+   "ns": true
+  },
+  {
+   "rect": [
+    -16,
+    -127,
+    40,
+    6,
+    3
+   ],
+   "c": "data3",
+   "ns": true
+  },
+  {
+   "rect": [
+    14,
+    -127,
+    5,
+    12,
+    2
+   ],
+   "c": "data3",
+   "ns": true
+  },
+  {
+   "rect": [
+    20,
+    -127,
+    5,
+    9,
+    2
+   ],
+   "c": "data3",
+   "ns": true
+  }
+ ]
+}

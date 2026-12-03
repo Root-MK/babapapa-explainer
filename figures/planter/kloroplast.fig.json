@@ -3,6 +3,7 @@
   "kategori": "planter",
   "rig": "ingen",
   "beskrivelse": "Grønkorn (kloroplast) med ansigt: det lille grønne korn inde i bladet, hvor fotosyntesen sker. Stakkene af grønne skiver fanger lyset.",
+  "description_en": "Chloroplast with a face: the small green grain inside the leaf where photosynthesis happens. The stacks of green discs catch the light.",
   "hoejde": 110,
   "ankre": { "top": [0, -110], "mund": [0, -48] },
   "dele": [

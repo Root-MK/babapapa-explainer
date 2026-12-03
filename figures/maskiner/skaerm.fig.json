@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "ingen",
  "beskrivelse": "Computerskærm på fod med et kort over marken.",
+ "description_en": "Computer monitor on a stand with a map of the field.",
  "hoejde": 150,
  "ankre": {
   "top": [

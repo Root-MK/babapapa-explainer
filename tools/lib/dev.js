@@ -5,10 +5,13 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildStory } from './build.js';
+import { roots } from './roots.js';
 import { esc } from '../../engine/util.js';
 
 export function sourceVersion(root, name) {
-  const dirs = ['engine', 'figures', 'poses', 'skins', path.join('explainers', name)];
+  const R = roots(root);
+  const lib = ['figures', 'poses', 'skins'];
+  const dirs = [...['engine', ...lib].map((d) => path.join(R.engine, d)), ...(R.same ? [] : lib.map((d) => path.join(R.project, d))), path.join(R.project, 'explainers', name)];
   let max = 0;
   const walk = (d) => {
     if (!fs.existsSync(d)) return;
@@ -19,7 +22,7 @@ export function sourceVersion(root, name) {
       else max = Math.max(max, st.mtimeMs);
     }
   };
-  for (const d of dirs) walk(path.join(root, d));
+  for (const d of dirs) walk(d);
   return String(Math.round(max));
 }
 

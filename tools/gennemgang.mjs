@@ -11,6 +11,11 @@ import { parseArgs } from './lib/cli.js';
 import { loadStory } from './lib/build.js';
 import { loadRegistry } from './lib/registry.js';
 import { lintStory } from './lib/lint.js';
+import { m } from '../engine/messages.js';
+import { fileURLToPath } from 'node:url';
+
+// Motoren ligger over denne fil; historier og dist/ ligger i projektet (mappen, der køres fra).
+const R = { engine: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), project: process.cwd() };
 
 const { pos, flags } = parseArgs(process.argv.slice(2));
 // Første ord kan være tilstanden (package.json bruger "tjek" og "ark"), så navnet aldrig
@@ -23,6 +28,8 @@ if (!names.length) {
   process.exit(1);
 }
 const mobil = !!flags.mobil || pos.includes('mobil');
+// Beskedernes sprog: sprog=en, BABAPAPA_LANG eller historiens eget.
+const lang = flags.sprog || process.env.BABAPAPA_LANG;
 const W = mobil ? 390 : 1280;
 const H = mobil ? 844 : 720;
 
@@ -47,26 +54,30 @@ const STEP = `(i, k) => {
     const el = rec.bubbles[id];
     if (el.hidden) continue;
     const bb = R(el);
-    if (bb.y < fr.top - 1 || bb.b > fr.bottom + 1 || bb.x < fr.left - 1 || bb.r > fr.right + 1) problems.push('taleboblen fra "' + id + '" går uden for billedet');
-    for (const o of boxes) if (area(bb, o) > 4) problems.push('taleboblen fra "' + id + '" ligger under tekst eller widget');
+    if (bb.y < fr.top - 1 || bb.b > fr.bottom + 1 || bb.x < fr.left - 1 || bb.r > fr.right + 1) problems.push(['bubbleOut', id]);
+    for (const o of boxes) if (area(bb, o) > 4) problems.push(['bubbleUnder', id]);
   }
   const frR = R(rec.frame);
+  const frameArea = frR.w * frR.h;
   for (const inst of rec.insts) {
-    // Store elementer (kort, bokse, søjler) må gerne ligge bag teksten; små (molekyler, tal) ikke.
-    if (!inst.fig && !['molekyle', 'taeller', 'krystal', 'tekst', 'ring', 'reaktion'].includes(inst.actor.element)) continue;
-    const s = api.S.recs[i] && inst;
+    const s = rec.st.actors[inst.id];
+    if (s.alpha < 0.05 || (typeof s.vis === 'number' && s.vis < 0.05)) continue;
     const el = rec.refs[inst.pre + 'root'];
     if (Number(el.getAttribute('opacity')) < 0.05) continue;
     const bb = R(el.firstChild);
     if (bb.w * bb.h < 4) continue;
+    // Store elementer (kort, baggrundsbokse) må gerne ligge bag teksten. Små elementer (tal, tekst,
+    // molekyler, porte, målere) må højst være 20 % dækket, figurer højst 35 %.
+    if (!inst.fig && bb.w * bb.h > 0.15 * frameArea) continue;
     const vis = area(bb, frR);
     if (vis < 1) continue;
+    const limit = inst.fig ? 0.35 : 0.2;
     if (!mobilLayout) for (const o of boxes) {
       const hid = area(bb, o) / vis;
-      if (hid > 0.35) problems.push((inst.fig ? 'figuren "' : 'elementet "') + inst.id + '" er ' + Math.round(hid * 100) + ' % dækket af tekst eller widget');
+      if (hid > limit) problems.push([inst.fig ? 'figCovered' : 'elCovered', inst.id, Math.round(hid * 100)]);
     }
   }
-  if (!rec.card.hidden && !mobilLayout && R(rec.card).h > fr.height * 0.48) problems.push('fortællerteksten fylder over halvdelen af billedets højde. Gør den kortere eller del trinnet');
+  if (!rec.card.hidden && !mobilLayout && R(rec.card).h > fr.height * 0.48) problems.push(['cardTall']);
   return { scene: rec.sc.id, k, problems };
 }`;
 
@@ -75,7 +86,7 @@ async function walk(page, name, shots) {
   if (!fs.existsSync(file)) throw new Error(`${file} findes ikke. Byg først: npm run build -- ${name}`);
   await page.open(file);
   // navn=værdi på kommandolinjen sætter variabler, fx salt=9 for at se skyderens yderpunkt.
-  for (const [k, v] of Object.entries(flags)) if (!['ark', 'mobil', 'stor'].includes(k)) await page.eval(`__explainer.setVar(${JSON.stringify(k)}, ${JSON.stringify(v !== '' && !isNaN(v) ? Number(v) : v)}), true`);
+  for (const [k, v] of Object.entries(flags)) if (!['ark', 'mobil', 'stor', 'sprog'].includes(k)) await page.eval(`__explainer.setVar(${JSON.stringify(k)}, ${JSON.stringify(v !== '' && !isNaN(v) ? Number(v) : v)}), true`);
   // Først sporet med standardvalgene, derefter hvert andet valg i hvert spor, så scener med
   // "kun:" også bliver gennemgået. Hvert spor sættes tilbage, før det næste prøves.
   const plan = await page.eval(`__explainer.S.recs.map((r, i) => r.el.hidden ? null : [i, r.sc.trin.length, null]).filter(Boolean)`);
@@ -122,7 +133,7 @@ async function sheets(page, name, steps) {
   for (let s = 0; s < steps.length; s += per) {
     const part = steps.slice(s, s + per);
     const html = `<style>body{margin:0;background:#222;font:600 12px system-ui;color:#fff}.g{display:grid;grid-template-columns:repeat(${cols},${tw}px);gap:6px;padding:6px}.c{position:relative}.c img{width:${tw}px;height:${th}px;display:block}.c b{position:absolute;left:4px;bottom:4px;background:#000c;padding:1px 5px;border-radius:4px}.c.fejl{outline:3px solid #f44}</style><div class="g">${part
-      .map((x) => `<div class="c${x.problems.length ? ' fejl' : ''}"><img src="data:image/jpeg;base64,${x.img}"><b>${x.scene} · trin ${x.k + 1}</b></div>`)
+      .map((x) => `<div class="c${x.problems.length ? ' fejl' : ''}"><img src="data:image/jpeg;base64,${x.img}"><b>${x.scene} · ${m('step', x.k + 1)}</b></div>`)
       .join('')}</div>`;
     const tmp = path.resolve('dist/ark/_ark.html');
     fs.writeFileSync(tmp, html);
@@ -144,12 +155,13 @@ try {
     await page.size(W, H, mobil);
     const steps = await walk(page, name, mode === 'ark');
     const probs = steps.filter((x) => x.problems.length);
-    console.log(`${name}: ${steps.length} trin gennemgået${mobil ? ' (mobil)' : ''}, ${probs.length} med problemer${page.errors.length ? `, ${page.errors.length} JavaScript-fejl` : ''}`);
-    for (const x of probs) for (const p of [...new Set(x.problems)]) console.log(`  - ${x.scene}, trin ${x.k + 1}: ${p}`);
-    for (const e of page.errors) console.log(`  - JavaScript-fejl: ${e}`);
-    // Råd uden browser: målgruppe, tekstlængde, trin uden bevægelse, scener uden figurer.
-    const raad = lintStory(loadStory(process.cwd(), name, loadRegistry(process.cwd())).story);
-    for (const r of raad) console.log(`  - råd: ${r}`);
+    // Råd uden browser (målgruppe, tekstlængde, trin uden bevægelse, scener uden figurer). Indlæsningen
+    // sætter også sproget, så resten skrives på historiens sprog (eller sprog=...).
+    const raad = lintStory(loadStory(R, name, loadRegistry(R), lang).story);
+    console.log(m('tjekSummary', name, steps.length, mobil, probs.length, page.errors.length));
+    for (const x of probs) for (const p of [...new Set(x.problems.map((c) => m(...c)))]) console.log(`  - ${x.scene}, ${m('step', x.k + 1)}: ${p}`);
+    for (const e of page.errors) console.log(`  - ${m('jsError', e)}`);
+    for (const r of raad) console.log(`  - ${m('advice', r)}`);
     bad += probs.length + page.errors.length + raad.length;
     page.errors.length = 0;
     if (mode === 'ark') for (const f of await sheets(page, name, steps)) console.log(`  ark: ${f}`);

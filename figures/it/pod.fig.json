@@ -1,0 +1,167 @@
+{
+ "navn": "pod",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "Kubernetes-pod: kapsel med to små containere, der deles om netværk og lager.",
+ "description_en": "Kubernetes pod: a capsule holding two small containers that share network and storage.",
+ "hoejde": 104,
+ "ankre": {
+  "top": [
+   0,
+   -104
+  ],
+  "venstre": [
+   -86.0,
+   -52.0
+  ],
+  "hoejre": [
+   86.0,
+   -52.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -86,
+    -102,
+    172,
+    96,
+    48
+   ],
+   "c": "kemi",
+   "o": 0.3
+  },
+  {
+   "rect": [
+    -86,
+    -102,
+    172,
+    96,
+    48
+   ],
+   "c": "vand2",
+   "kontur": 5,
+   "ns": true
+  },
+  {
+   "rect": [
+    -64,
+    -74,
+    56,
+    40,
+    4
+   ],
+   "c": "data2"
+  },
+  {
+   "rect": [
+    -56,
+    -70,
+    4,
+    32,
+    2
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "rect": [
+    -44,
+    -70,
+    4,
+    32,
+    2
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "rect": [
+    -32,
+    -70,
+    4,
+    32,
+    2
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "rect": [
+    -20,
+    -70,
+    4,
+    32,
+    2
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "rect": [
+    8,
+    -74,
+    56,
+    40,
+    4
+   ],
+   "c": "data2"
+  },
+  {
+   "rect": [
+    16,
+    -70,
+    4,
+    32,
+    2
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "rect": [
+    28,
+    -70,
+    4,
+    32,
+    2
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "rect": [
+    40,
+    -70,
+    4,
+    32,
+    2
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "rect": [
+    52,
+    -70,
+    4,
+    32,
+    2
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.55
+  }
+ ]
+}

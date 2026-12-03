@@ -16,6 +16,10 @@
     "kig_op": { "armR": -118, "armR2": -100, "armL": -6, "armL2": 8, "head": -24, "bob": [0, 0.8, 2] },
     "bor": { "armR": -30, "armR2": -25, "armL": -24, "armL2": -20, "torso": [14, 3, 4], "head": 10, "bob": [3, 2, 4] },
     "traek": { "armR": -35, "armR2": -75, "armL": 35, "armL2": 75, "head": [0, 4, 3], "bob": [0, 0.8, 2] },
-    "sid": { "legL": -82, "legR": -78, "armR": -20, "armR2": -30, "armL": -10, "armL2": -20, "bob": 8 }
+    "sid": { "legL": -82, "legR": -78, "armR": -20, "armR2": -30, "armL": -10, "armL2": -20, "bob": 8 },
+    "skuldertraek": { "armR": -28, "armR2": -95, "armL": 28, "armL2": 95, "head": [8, 3, 2], "torso": -2, "bob": [-2, 0.8, 2] },
+    "tael": { "armR": -70, "armR2": [-80, 14, 3], "armL": -48, "armL2": -70, "head": 10, "bob": [0, 0.8, 2] },
+    "forklar": { "armR": [-55, 10, 2], "armR2": -30, "armL": [-40, 8, 2, 1.5], "armL2": -25, "head": [-4, 3, 2], "bob": [0, 0.8, 2] },
+    "jubel": { "armR": [-165, 12, 9], "armR2": [-15, 10, 9], "armL": [165, 12, 9, 3.14], "armL2": [15, 10, 9, 3.14], "head": -10, "bob": [-6, 6, 9] }
   }
 }

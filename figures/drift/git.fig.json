@@ -1,0 +1,104 @@
+{
+ "navn": "git",
+ "kategori": "drift",
+ "rig": "ingen",
+ "beskrivelse": "Kode-repository, fx Git, GitHub eller Azure Repos: mappe med en gren, der går ud og merges tilbage.",
+ "description_en": "Code repository such as Git, GitHub or Azure Repos: a folder with a branch that splits off and is merged back.",
+ "hoejde": 112,
+ "ankre": {
+  "top": [
+   0,
+   -112
+  ],
+  "venstre": [
+   -75.0,
+   -56.0
+  ],
+  "hoejre": [
+   75.0,
+   -56.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "path": "M-75,-100 L-24,-100 L-14,-112 L20,-112 L28,-100 L75,-100 L75,-4 L-75,-4 Z",
+   "c": "data2"
+  },
+  {
+   "rect": [
+    -75,
+    -90,
+    150,
+    86,
+    6
+   ],
+   "c": "data3"
+  },
+  {
+   "line": [
+    -48,
+    -48,
+    48,
+    -48
+   ],
+   "w": 6,
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "path": "M-20,-48 Q-10,-74 6,-74 L22,-74 Q34,-74 40,-48",
+   "c": "skaerm",
+   "kontur": 6,
+   "ns": true
+  },
+  {
+   "circle": [
+    -48,
+    -48,
+    8
+   ],
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "circle": [
+    -20,
+    -48,
+    8
+   ],
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "circle": [
+    6,
+    -74,
+    8
+   ],
+   "c": "data1",
+   "ns": true
+  },
+  {
+   "circle": [
+    22,
+    -74,
+    8
+   ],
+   "c": "data1",
+   "ns": true
+  },
+  {
+   "circle": [
+    48,
+    -48,
+    8
+   ],
+   "c": "skaerm",
+   "ns": true
+  }
+ ]
+}

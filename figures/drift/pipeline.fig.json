@@ -1,0 +1,276 @@
+{
+ "navn": "pipeline",
+ "kategori": "drift",
+ "rig": "maskine",
+ "beskrivelse": "CI/CD-pipeline, fx GitHub Actions eller Azure DevOps: transportbånd, der kører kode fra build til test til udrulning. Rullerne kører i positur koer.",
+ "description_en": "CI/CD pipeline such as GitHub Actions or Azure DevOps: a conveyor belt carrying code from build to test to deployment. The rollers turn in pose koer.",
+ "hoejde": 96,
+ "ankre": {
+  "top": [
+   0,
+   -96
+  ],
+  "venstre": [
+   -125,
+   -22
+  ],
+  "hoejre": [
+   125,
+   -22
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -125,
+    -40,
+    250,
+    36,
+    18
+   ],
+   "c": "skaerm"
+  },
+  {
+   "id": "wheelB",
+   "o": [
+    -100,
+    -22
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      13
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      -2,
+      -11,
+      4,
+      22,
+      2
+     ],
+     "c": "metal",
+     "ns": true
+    },
+    {
+     "circle": [
+      0,
+      0,
+      4
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "id": "wheel3",
+   "o": [
+    -34,
+    -22
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      13
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      -2,
+      -11,
+      4,
+      22,
+      2
+     ],
+     "c": "metal",
+     "ns": true
+    },
+    {
+     "circle": [
+      0,
+      0,
+      4
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "id": "wheel4",
+   "o": [
+    34,
+    -22
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      13
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      -2,
+      -11,
+      4,
+      22,
+      2
+     ],
+     "c": "metal",
+     "ns": true
+    },
+    {
+     "circle": [
+      0,
+      0,
+      4
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "id": "wheelF",
+   "o": [
+    100,
+    -22
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      13
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      -2,
+      -11,
+      4,
+      22,
+      2
+     ],
+     "c": "metal",
+     "ns": true
+    },
+    {
+     "circle": [
+      0,
+      0,
+      4
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "rect": [
+    -112,
+    -12,
+    12,
+    12,
+    2
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    100,
+    -12,
+    12,
+    12,
+    2
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -96,
+    -82,
+    42,
+    42,
+    5
+   ],
+   "c": "data2"
+  },
+  {
+   "rect": [
+    -96,
+    -66,
+    42,
+    6,
+    0
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    -20,
+    -82,
+    42,
+    42,
+    5
+   ],
+   "c": "kemi"
+  },
+  {
+   "text": [
+    1,
+    -52,
+    20
+   ],
+   "t": "{ }",
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "rect": [
+    56,
+    -82,
+    42,
+    42,
+    5
+   ],
+   "c": "data4"
+  },
+  {
+   "poly": [
+    66,
+    -62,
+    74,
+    -54,
+    90,
+    -72,
+    86,
+    -76,
+    74,
+    -62,
+    70,
+    -66
+   ],
+   "c": "hvid",
+   "ns": true
+  }
+ ]
+}

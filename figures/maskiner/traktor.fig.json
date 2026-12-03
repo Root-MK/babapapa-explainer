@@ -3,6 +3,7 @@
   "kategori": "maskiner",
   "rig": "maskine",
   "beskrivelse": "Lille traktor med førerhus, set fra siden. Kører mod højre.",
+  "description_en": "Small tractor with a cab, seen from the side. Drives to the right.",
   "hoejde": 98,
   "ankre": { "top": [-20, -98], "bag": [-50, -30], "foer": [62, -40], "udstoedning": [33, -82] },
   "dele": [

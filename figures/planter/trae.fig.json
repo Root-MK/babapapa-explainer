@@ -3,6 +3,7 @@
  "kategori": "planter",
  "rig": "plante",
  "beskrivelse": "Løvtræ med rund krone. Svajer i vinden.",
+ "description_en": "Deciduous tree with a round crown. Sways in the wind.",
  "hoejde": 240,
  "ankre": {
   "top": [
