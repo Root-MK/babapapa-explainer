@@ -42,6 +42,8 @@ export async function launch({ width = 1280, height = 720, headless = true } = {
     'about:blank',
   ];
   if (headless) args.unshift('--headless=new');
+  // På CI-runnere (Linux-containere) kan Chromes sandkasse ikke starte.
+  if (process.env.CI) args.unshift('--no-sandbox', '--disable-dev-shm-usage');
   // Synlig browser (rigtig GPU og vsync) placeres uden for skærmen, så den ikke forstyrrer.
   else args.unshift('--window-position=-3000,0', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows');
   const proc = spawn(findChrome(), args, { stdio: 'ignore' });

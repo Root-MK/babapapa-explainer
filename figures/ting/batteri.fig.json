@@ -3,6 +3,7 @@
  "kategori": "ting",
  "rig": "ingen",
  "beskrivelse": "Batteri med plus og minus. Ankre: plus (top) og minus (bund) til flow-ledninger.",
+ "description_en": "Battery with plus and minus. Anchors: plus (top) and minus (bottom) for flow wires.",
  "hoejde": 120,
  "ankre": {
   "top": [

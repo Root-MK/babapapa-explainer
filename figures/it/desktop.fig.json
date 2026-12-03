@@ -1,0 +1,150 @@
+{
+ "navn": "desktop",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "Stationær computer med skærm, fod og tastatur: klient, arbejdsstation eller udviklerens maskine.",
+ "description_en": "Desktop computer with a screen, stand and keyboard: a client, workstation or developer machine.",
+ "hoejde": 156,
+ "ankre": {
+  "top": [
+   0,
+   -156
+  ],
+  "venstre": [
+   -85.0,
+   -78.0
+  ],
+  "hoejre": [
+   85.0,
+   -78.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "skaerm": [
+   0,
+   -104
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -80,
+    -156,
+    160,
+    104,
+    8
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -72,
+    -148,
+    144,
+    88,
+    4
+   ],
+   "c": "skaerm2",
+   "o": 0.2,
+   "ns": true
+  },
+  {
+   "rect": [
+    -62,
+    -140,
+    85.0,
+    6,
+    3
+   ],
+   "c": "data3",
+   "ns": true
+  },
+  {
+   "rect": [
+    -62,
+    -129,
+    67.0,
+    6,
+    3
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    -62,
+    -118,
+    49.0,
+    6,
+    3
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    -62,
+    -107,
+    85.0,
+    6,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -62,
+    -96,
+    67.0,
+    6,
+    3
+   ],
+   "c": "data3",
+   "ns": true
+  },
+  {
+   "rect": [
+    -62,
+    -85,
+    49.0,
+    6,
+    3
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    -10,
+    -52,
+    20,
+    30,
+    2
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -44,
+    -24,
+    88,
+    8,
+    4
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -85,
+    -12,
+    170,
+    12,
+    4
+   ],
+   "c": "metal"
+  }
+ ]
+}

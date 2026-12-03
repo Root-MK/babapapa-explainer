@@ -1,0 +1,110 @@
+{
+ "navn": "iot",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "IoT-enhed eller sensor (fx med Azure IoT Hub): lille boks med display, antenne og signal.",
+ "description_en": "IoT device or sensor (for example with Azure IoT Hub): a small box with a display, an antenna and a signal.",
+ "hoejde": 120,
+ "ankre": {
+  "top": [
+   0,
+   -120
+  ],
+  "venstre": [
+   -48.0,
+   -60.0
+  ],
+  "hoejre": [
+   48.0,
+   -60.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "antenne": [
+   20,
+   -110
+  ]
+ },
+ "dele": [
+  {
+   "line": [
+    20,
+    -84,
+    20,
+    -108
+   ],
+   "w": 4,
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    20,
+    -110,
+    5
+   ],
+   "c": "data1"
+  },
+  {
+   "path": "M32,-118 A16,16 0 0 1 32,-102",
+   "c": "kemi",
+   "kontur": 4,
+   "ns": true
+  },
+  {
+   "path": "M40,-124 A24,24 0 0 1 40,-96",
+   "c": "kemi",
+   "kontur": 4,
+   "ns": true
+  },
+  {
+   "rect": [
+    -30,
+    -84,
+    60,
+    80,
+    12
+   ],
+   "c": "panel"
+  },
+  {
+   "rect": [
+    -22,
+    -74,
+    44,
+    30,
+    5
+   ],
+   "c": "skaerm"
+  },
+  {
+   "text": [
+    0,
+    -52,
+    16
+   ],
+   "t": "21°",
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -10,
+    -26,
+    6
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "circle": [
+    10,
+    -26,
+    6
+   ],
+   "c": "metal2",
+   "ns": true
+  }
+ ]
+}

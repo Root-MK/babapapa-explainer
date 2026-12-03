@@ -3,6 +3,7 @@
  "kategori": "ting",
  "rig": "ingen",
  "beskrivelse": "Computerchip (mikroprocessor) med ben på siderne og ansigt; kan være glad, stresset osv. Ankre: venstre og hoejre (benene) til flow-ledninger.",
+ "description_en": "Computer chip (microprocessor) with pins on the sides and a face; can be happy, stressed and so on. Anchors: venstre and hoejre (the pins) for flow wires.",
  "hoejde": 110,
  "ankre": {
   "top": [

@@ -82,6 +82,8 @@ scener:
         kamera: {x: 800, y: 520, zoom: 1}
         kaede: {vis: 1}
       - tekst: Dieslen er lavet af ældgamle planter og plankton, der lå begravet i undergrunden i millioner af år. Det er derfor, den kaldes et *fossilt* brændstof.
+        dunk: {effekt: vip}
+        kamera: {x: 700, zoom: 1.1}
 
   # ---------------------------------------------------------------- 3
   - id: luften
@@ -113,6 +115,9 @@ scener:
         o1: {x: 880, y: 470}
         o2: {x: 930, y: 500}
       - tekst: Kvælstoffet er bare med på turen. Det er ilten, der reagerer.
+        n*: {effekt: {type: vip, styrke: 2}}
+        o1: {effekt: pulser}
+        o2: {effekt: pulser}
 
   # ---------------------------------------------------------------- 4
   - id: byt

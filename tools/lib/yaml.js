@@ -124,6 +124,20 @@ function splitKey(s) {
   return m ? [m[1].trim(), m[2]] : null;
 }
 
+// Hvor mange [ og { der står åbne (uden for anførselstegn).
+function openBrackets(s) {
+  let d = 0;
+  let q = null;
+  for (const c of s) {
+    if (q) {
+      if (c === q) q = null;
+    } else if (c === '"' || c === "'") q = c;
+    else if (c === '[' || c === '{') d++;
+    else if (c === ']' || c === '}') d--;
+  }
+  return d;
+}
+
 export function parseYaml(text) {
   const lines = [];
   text.replace(/\r\n?/g, '\n').split('\n').forEach((raw, idx) => {
@@ -158,6 +172,12 @@ export function parseYaml(text) {
   function valueAfter(rest, ind, line) {
     const r = rest.trim();
     if (r === '|' || r === '>') return block(r, ind);
+    // En flow-værdi ({...} eller [...]) må fortsætte over flere linjer, til den er lukket.
+    if (r[0] === '{' || r[0] === '[') {
+      let acc = r;
+      while (openBrackets(acc) > 0 && pos < lines.length) acc += ' ' + lines[pos++].s.trim();
+      return scalar(acc, line);
+    }
     if (r === '') {
       skip();
       if (pos < lines.length && (lines[pos].ind > ind || (lines[pos].ind === ind && lines[pos].s.trim().startsWith('- ')))) {

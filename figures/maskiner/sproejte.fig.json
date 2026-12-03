@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "maskine",
  "beskrivelse": "Selvkørende marksprøjte set forfra med bom og 17 dyser (40 enheder mellem dem, fra x = -320 til 320, y = -54). Bommen kan foldes (positur foldet).",
+ "description_en": "Self-propelled field sprayer seen from the front with a boom and 17 nozzles (40 units apart, from x = -320 to 320, y = -54). The boom can fold (pose folded).",
  "hoejde": 170,
  "ankre": {
   "top": [

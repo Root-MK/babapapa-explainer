@@ -1,0 +1,88 @@
+{
+ "navn": "dns",
+ "kategori": "netvaerk",
+ "rig": "ingen",
+ "beskrivelse": "DNS: vejskilt, der oversætter et navn til en IP-adresse (app.dk → 10.0.0.4).",
+ "description_en": "DNS: a signpost that translates a name into an IP address (app.example → 10.0.0.4).",
+ "hoejde": 176,
+ "ankre": {
+  "top": [
+   0,
+   -176
+  ],
+  "venstre": [
+   -85.0,
+   -88.0
+  ],
+  "hoejre": [
+   85.0,
+   -88.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -5,
+    -150,
+    10,
+    150,
+    3
+   ],
+   "c": "jord2"
+  },
+  {
+   "poly": [
+    -80,
+    -160,
+    60,
+    -160,
+    80,
+    -142,
+    60,
+    -124,
+    -80,
+    -124
+   ],
+   "c": "panel"
+  },
+  {
+   "text": [
+    -8,
+    -136,
+    20
+   ],
+   "t": "app.dk",
+   "c": "tekst",
+   "ns": true
+  },
+  {
+   "poly": [
+    80,
+    -112,
+    -60,
+    -112,
+    -80,
+    -94,
+    -60,
+    -76,
+    80,
+    -76
+   ],
+   "c": "data4"
+  },
+  {
+   "text": [
+    8,
+    -88,
+    20
+   ],
+   "t": "10.0.0.4",
+   "c": "hvid",
+   "ns": true
+  }
+ ]
+}

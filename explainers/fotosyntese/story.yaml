@@ -98,52 +98,22 @@ scener:
     figurer:
       - {id: blad, figur: blad, x: 760, y: 760, skala: 2.6, positur: vind}
       - {id: vaev, element: boks, x: 800, y: 460, w: 480, h: 280, farve: graes2, kant: blad2, vis: 0}
-      - {id: celle1, element: boks, x: 660, y: 405, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
-      - {id: celle2, element: boks, x: 800, y: 405, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
-      - {id: celle3, element: boks, x: 940, y: 405, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
-      - {id: celle4, element: boks, x: 660, y: 515, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
-      - {id: celle5, element: boks, x: 800, y: 515, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
-      - {id: celle6, element: boks, x: 940, y: 515, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
-      - {id: k1, figur: kloroplast, x: 634, y: 409, skala: 0.3, alpha: 0}
-      - {id: k2, figur: kloroplast, x: 688, y: 443, skala: 0.27, alpha: 0}
-      - {id: k3, figur: kloroplast, x: 774, y: 409, skala: 0.3, alpha: 0}
-      - {id: k4, figur: kloroplast, x: 828, y: 443, skala: 0.27, alpha: 0}
-      - {id: k5, figur: kloroplast, x: 914, y: 409, skala: 0.3, alpha: 0}
-      - {id: k6, figur: kloroplast, x: 968, y: 443, skala: 0.27, alpha: 0}
-      - {id: k7, figur: kloroplast, x: 634, y: 519, skala: 0.3, alpha: 0}
-      - {id: k8, figur: kloroplast, x: 688, y: 553, skala: 0.27, alpha: 0}
-      - {id: k9, figur: kloroplast, x: 774, y: 519, skala: 0.3, alpha: 0}
-      - {id: k10, figur: kloroplast, x: 828, y: 553, skala: 0.27, alpha: 0}
-      - {id: k11, figur: kloroplast, x: 914, y: 519, skala: 0.3, alpha: 0}
-      - {id: k12, figur: kloroplast, x: 968, y: 553, skala: 0.27, alpha: 0}
+      - {id: celle, element: boks, gentag: {kol: 3, raek: 2, dx: 140, dy: 110, forskyd: 0.1}, x: 660, y: 405, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
+      - {id: ka, figur: kloroplast, gentag: {kol: 3, raek: 2, dx: 140, dy: 110, forskyd: 0.08}, x: 634, y: 409, skala: 0.3, alpha: 0}
+      - {id: kb, figur: kloroplast, gentag: {kol: 3, raek: 2, dx: 140, dy: 110, forskyd: 0.08}, x: 688, y: 443, skala: 0.27, alpha: 0}
     trin:
       - tekst: Lad os zoome ind i bladet.
       - tekst: Bladet er bygget af små rum, der hedder **celler**. Du kan ikke se dem uden et mikroskop.
         overgang: 0.9
-        kamera: {x: 800, y: 460, zoom: 3.6}
+        kamera: {x: 800, y: 430, zoom: 3.6}
         vaev: {vis: 1}
-        celle1: {vis: 1}
-        celle2: {vis: 1}
-        celle3: {vis: 1}
-        celle4: {vis: 1}
-        celle5: {vis: 1}
-        celle6: {vis: 1}
+        celle*: {vis: 1}
       - tekst: Inde i cellerne ligger endnu mindre, grønne korn. De hedder **grønkorn** (kloroplaster), og det er dem, der gør bladet grønt.
-        k1: {alpha: 1}
-        k2: {alpha: 1}
-        k3: {alpha: 1}
-        k4: {alpha: 1}
-        k5: {alpha: 1}
-        k6: {alpha: 1}
-        k7: {alpha: 1}
-        k8: {alpha: 1}
-        k9: {alpha: 1}
-        k10: {alpha: 1}
-        k11: {alpha: 1}
-        k12: {alpha: 1}
+        ka*: {alpha: 1, ind: skala}
+        kb*: {alpha: 1, ind: skala}
       - tekst: Grønkornene er små fabrikker. Det grønne stof i dem fanger sollyset og bruger energien til at bygge nyt.
         kamera: {x: 680, y: 400, zoom: 8}
-        k1: {siger: "Giv mig lys, så bygger jeg sukker!", udtryk: begejstret}
+        ka0: {siger: "Giv mig lys, så bygger jeg sukker!", udtryk: begejstret, effekt: pulser}
 
   # ---------------------------------------------------------------- 4
   - id: byt
@@ -170,18 +140,22 @@ scener:
         linjer: ["6 C  ·  12 H  ·  18 O   →   6 C  ·  12 H  ·  18 O"]
         str: 24
         vis: 0
+      - {id: kp, figur: kloroplast, x: 1390, y: 800, skala: 0.9, udtryk: neutral}
     trin:
       - tekst: "Til venstre er ingredienserne: **seks CO₂** og **seks H₂O**. Hvert atom er en kugle: C er grå, O er rød, H er hvid."
       - tekst: Lyset giver energi til at rive molekylerne fra hinanden. Atomerne slipper deres gamle makkere og flytter sig.
         vaegt: 2
         overgang: 0.95
         reak: {t: 0.55}
+        kp: {udtryk: begejstret, effekt: ryst}
       - tekst: "De samler sig i nye molekyler: **ét sukker-molekyle** (glukose, C₆H₁₂O₆) og **seks ilt-molekyler** (O₂)."
         overgang: 0.9
         reak: {t: 1}
+        kp: {udtryk: glad, effekt: ingen}
       - tekst: Der forsvinder ingen atomer, og der kommer ingen nye til. De har bare byttet plads.
         kamera: {y: 520}
         taelling: {vis: 1}
+        kp: {udtryk: taenksom}
 
   # ---------------------------------------------------------------- 5
   - id: sukker
@@ -198,8 +172,10 @@ scener:
     trin:
       - tekst: "Her er sukker-molekylet tæt på. Seks kulstof-atomer, tolv brint-atomer og seks ilt-atomer. Det hedder **glukose**."
       - tekst: Sukkeret er plantens brændstof. Planten kan *brænde* det af igen, når den skal bruge energi til at vokse.
+        gluk: {effekt: pulser}
       - tekst: Og sukkeret er byggeklodser. En roe gemmer det som sukker. Hvede sætter tusindvis af sukker-molekyler sammen til stivelse i kernerne og til strå.
         overgang: 0.8
+        gluk: {effekt: ingen}
         roe: {alpha: 1}
         hvede: {alpha: 1, positur: vind}
         pil_roe: {vis: 1}

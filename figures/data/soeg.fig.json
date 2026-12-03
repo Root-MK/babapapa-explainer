@@ -1,0 +1,131 @@
+{
+ "navn": "soeg",
+ "kategori": "data",
+ "rig": "ingen",
+ "beskrivelse": "Søgeindeks, fx Azure AI Search eller Elasticsearch: dokument med et forstørrelsesglas.",
+ "description_en": "Search index such as Azure AI Search or Elasticsearch: a document with a magnifying glass.",
+ "hoejde": 116,
+ "ankre": {
+  "top": [
+   0,
+   -116
+  ],
+  "venstre": [
+   -55.0,
+   -58.0
+  ],
+  "hoejre": [
+   55.0,
+   -58.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "poly": [
+    -50,
+    -116,
+    0.3999999999999986,
+    -116,
+    20,
+    -96.4,
+    20,
+    -24,
+    -50,
+    -24
+   ],
+   "c": "panel"
+  },
+  {
+   "poly": [
+    0.3999999999999986,
+    -116,
+    0.3999999999999986,
+    -96.4,
+    20,
+    -96.4
+   ],
+   "c": "panel2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -42,
+    -88.4,
+    48.6,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -42,
+    -73.80000000000001,
+    32.4,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -42,
+    -59.2,
+    48.6,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -42,
+    -44.6,
+    32.4,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "line": [
+    18,
+    -36,
+    48,
+    -6
+   ],
+   "w": 12,
+   "c": "skaerm"
+  },
+  {
+   "circle": [
+    4,
+    -50,
+    26
+   ],
+   "c": "kulde",
+   "o": 0.7
+  },
+  {
+   "circle": [
+    4,
+    -50,
+    26
+   ],
+   "c": "skaerm",
+   "kontur": 8
+  }
+ ]
+}

@@ -112,3 +112,6 @@ export function validateRegistry(reg) {
   for (const fig of Object.values(reg.figures)) validateFigure(fig, reg, err);
   return errors;
 }
+
+// Advarsel (ikke en fejl): figurer uden engelsk beskrivelse til CATALOG.md.
+export const missingEnglish = (reg) => Object.values(reg.figures).filter((f) => !f.description_en).map((f) => f.navn).sort();

@@ -1,0 +1,84 @@
+{
+ "navn": "backup",
+ "kategori": "data",
+ "rig": "ingen",
+ "beskrivelse": "Backup og gendannelse: harddisk med en cirkelpil rundt om. Snapshot, geo-redundans, restore.",
+ "description_en": "Backup and restore: a hard drive with a circular arrow around it. Snapshots, geo-redundancy, restore.",
+ "hoejde": 112,
+ "ankre": {
+  "top": [
+   0,
+   -112
+  ],
+  "venstre": [
+   -60.0,
+   -56.0
+  ],
+  "hoejre": [
+   60.0,
+   -56.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -42,
+    -98,
+    84,
+    98,
+    10
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    0,
+    -56,
+    26
+   ],
+   "c": "metal"
+  },
+  {
+   "circle": [
+    0,
+    -56,
+    6
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -30,
+    -90,
+    40,
+    6,
+    3
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "path": "M-54,-100 A62,62 0 1 1 -60,-20",
+   "c": "data4",
+   "kontur": 7,
+   "ns": true
+  },
+  {
+   "poly": [
+    -68,
+    -112,
+    -46,
+    -114,
+    -54,
+    -94
+   ],
+   "c": "data4",
+   "ns": true
+  }
+ ]
+}

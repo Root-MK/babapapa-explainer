@@ -1,0 +1,176 @@
+{
+ "navn": "vm",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "Virtuel maskine (VM), fx en Azure VM eller EC2: server i en stiplet ramme, der viser, at den kører på delt hardware.",
+ "description_en": "Virtual machine (VM) such as an Azure VM or EC2: a server inside a frame, showing it runs on shared hardware.",
+ "hoejde": 136,
+ "ankre": {
+  "top": [
+   0,
+   -136
+  ],
+  "venstre": [
+   -75.0,
+   -68.0
+  ],
+  "hoejre": [
+   75.0,
+   -68.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -75,
+    -136,
+    150,
+    136,
+    14
+   ],
+   "c": "kulde",
+   "o": 0.3
+  },
+  {
+   "rect": [
+    -75,
+    -136,
+    150,
+    136,
+    14
+   ],
+   "c": "vand2",
+   "kontur": 4,
+   "ns": true,
+   "o": 0.8
+  },
+  {
+   "rect": [
+    -46,
+    -118,
+    92,
+    100,
+    8
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -38,
+    -108,
+    76,
+    22,
+    4
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -28,
+    -97,
+    3.5
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -14,
+    -99,
+    40,
+    5,
+    2.5
+   ],
+   "c": "blaek",
+   "ns": true,
+   "o": 0.5
+  },
+  {
+   "rect": [
+    -38,
+    -78,
+    76,
+    22,
+    4
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -28,
+    -67,
+    3.5
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -14,
+    -69,
+    40,
+    5,
+    2.5
+   ],
+   "c": "blaek",
+   "ns": true,
+   "o": 0.5
+  },
+  {
+   "rect": [
+    -38,
+    -48,
+    76,
+    22,
+    4
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -28,
+    -37,
+    3.5
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -14,
+    -39,
+    40,
+    5,
+    2.5
+   ],
+   "c": "blaek",
+   "ns": true,
+   "o": 0.5
+  },
+  {
+   "rect": [
+    -70,
+    -132,
+    36,
+    18,
+    6
+   ],
+   "c": "vand2",
+   "ns": true
+  },
+  {
+   "text": [
+    -52,
+    -118,
+    13
+   ],
+   "t": "VM",
+   "c": "hvid",
+   "ns": true
+  }
+ ]
+}

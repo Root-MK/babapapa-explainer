@@ -1,0 +1,108 @@
+{
+ "navn": "pakke",
+ "kategori": "drift",
+ "rig": "ingen",
+ "beskrivelse": "Pakke eller artefakt fra et build: papkasse med tape og etiket (container-image, npm-/NuGet-pakke, release).",
+ "description_en": "Package or build artifact: a cardboard box with tape and a label (container image, npm/NuGet package, release).",
+ "hoejde": 100,
+ "ankre": {
+  "top": [
+   0,
+   -100
+  ],
+  "venstre": [
+   -60.0,
+   -50.0
+  ],
+  "hoejre": [
+   60.0,
+   -50.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "poly": [
+    -56,
+    -76,
+    0,
+    -100,
+    56,
+    -76,
+    0,
+    -52
+   ],
+   "c": "straa"
+  },
+  {
+   "poly": [
+    -56,
+    -76,
+    0,
+    -52,
+    0,
+    0,
+    -56,
+    -24
+   ],
+   "c": "straa2"
+  },
+  {
+   "poly": [
+    56,
+    -76,
+    0,
+    -52,
+    0,
+    0,
+    56,
+    -24
+   ],
+   "c": "straa"
+  },
+  {
+   "poly": [
+    -28,
+    -88,
+    28,
+    -64,
+    28,
+    -56,
+    -28,
+    -80
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "poly": [
+    12,
+    -40,
+    44,
+    -54,
+    44,
+    -30,
+    12,
+    -16
+   ],
+   "c": "panel",
+   "ns": true
+  },
+  {
+   "rect": [
+    -2,
+    -60,
+    4,
+    60,
+    0
+   ],
+   "c": "sproejte2",
+   "ns": true,
+   "o": 0.4
+  }
+ ]
+}

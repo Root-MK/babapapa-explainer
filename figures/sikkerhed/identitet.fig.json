@@ -1,0 +1,138 @@
+{
+ "navn": "identitet",
+ "kategori": "sikkerhed",
+ "rig": "ingen",
+ "beskrivelse": "Identitet og login, fx Microsoft Entra ID, Okta eller OAuth: ID-kort med billede, navn og roller.",
+ "description_en": "Identity and sign-in such as Microsoft Entra ID, Okta or OAuth: an ID card with a photo, name and roles.",
+ "hoejde": 96,
+ "ankre": {
+  "top": [
+   0,
+   -96
+  ],
+  "venstre": [
+   -75.0,
+   -48.0
+  ],
+  "hoejre": [
+   75.0,
+   -48.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -75,
+    -96,
+    150,
+    94,
+    10
+   ],
+   "c": "panel"
+  },
+  {
+   "rect": [
+    -75,
+    -96,
+    150,
+    22,
+    10
+   ],
+   "c": "jakke"
+  },
+  {
+   "rect": [
+    -75,
+    -84,
+    150,
+    10,
+    0
+   ],
+   "c": "jakke",
+   "ns": true
+  },
+  {
+   "circle": [
+    -60,
+    -85,
+    4
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "rect": [
+    -62,
+    -66,
+    46,
+    52,
+    6
+   ],
+   "c": "kulde",
+   "ns": true
+  },
+  {
+   "circle": [
+    -39,
+    -50,
+    11
+   ],
+   "c": "hud",
+   "ns": true
+  },
+  {
+   "path": "M-58,-14 Q-58,-36 -39,-36 Q-20,-36 -20,-14 Z",
+   "c": "skjorte2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -4,
+    -62,
+    64,
+    8,
+    4
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -4,
+    -46,
+    46,
+    8,
+    4
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    -4,
+    -28,
+    30,
+    12,
+    6
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    30,
+    -28,
+    30,
+    12,
+    6
+   ],
+   "c": "data2",
+   "ns": true
+  }
+ ]
+}

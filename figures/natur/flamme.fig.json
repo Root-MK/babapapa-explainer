@@ -3,6 +3,7 @@
  "kategori": "natur",
  "rig": "plante",
  "beskrivelse": "Flamme i tre lag (rød, gul, lys kerne). Brug positur blafre, så den flakker. Til forbrænding, bål og motorer.",
+ "description_en": "Flame in three layers (red, yellow, bright core). Use pose flutter so it flickers. For combustion, bonfires and engines.",
  "hoejde": 110,
  "ankre": {
   "top": [0, -114]

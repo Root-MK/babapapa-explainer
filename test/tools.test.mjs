@@ -187,11 +187,13 @@ test('skabeloner til ny historie og ny figur', () => {
 test('install kopierer skills og indsætter repo-stien', () => {
   const dir = tmpdir();
   const src = tmpdir();
-  fs.mkdirSync(path.join(src, 'skill', 'a'), { recursive: true });
-  fs.writeFileSync(path.join(src, 'skill', 'a', 'SKILL.md'), 'Repo: {{REPO}}');
-  fs.writeFileSync(path.join(src, 'skill', 'LÆS.txt'), 'ikke en skill');
+  fs.mkdirSync(path.join(src, 'skills', 'a'), { recursive: true });
+  fs.writeFileSync(path.join(src, 'skills', 'a', 'SKILL.md'), 'Repo: {{REPO}} ${CLAUDE_PLUGIN_ROOT}');
+  fs.writeFileSync(path.join(src, 'skills', 'LÆS.txt'), 'ikke en skill');
   assert.deepEqual(installSkills(src, dir), ['a']);
-  assert.equal(fs.readFileSync(path.join(dir, 'a', 'SKILL.md'), 'utf8'), `Repo: ${src.replace(/\\/g, '/')}`);
+  const p = src.replace(/\\/g, '/');
+  assert.equal(fs.readFileSync(path.join(dir, 'a', 'SKILL.md'), 'utf8'), `Repo: ${p} ${p}`);
+  assert.equal(fs.readFileSync(path.join(dir, 'a', '.babapapa-version'), 'utf8'), '0.0.0\n');
 });
 
 test('cli: alle kommandoer og fejl', async () => {

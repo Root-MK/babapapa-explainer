@@ -1,0 +1,152 @@
+{
+ "navn": "webapp",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "Webapp eller webserver, fx Azure App Service eller Static Web Apps: blå server med et browservindue på fronten.",
+ "description_en": "Web app or web server such as Azure App Service or Static Web Apps: a blue server with a browser window on its front.",
+ "hoejde": 134,
+ "ankre": {
+  "top": [
+   0,
+   -134
+  ],
+  "venstre": [
+   -70.0,
+   -67.0
+  ],
+  "hoejre": [
+   70.0,
+   -67.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -62,
+    -134,
+    124,
+    134,
+    10
+   ],
+   "c": "jakke"
+  },
+  {
+   "rect": [
+    -50,
+    -122,
+    100,
+    70,
+    6
+   ],
+   "c": "hvid"
+  },
+  {
+   "rect": [
+    -50,
+    -122,
+    100,
+    14,
+    6
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "circle": [
+    -42,
+    -115,
+    3
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "circle": [
+    -33,
+    -115,
+    3
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "rect": [
+    -42,
+    -100,
+    50,
+    7,
+    3
+   ],
+   "c": "metal",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    -42,
+    -88,
+    70,
+    7,
+    3
+   ],
+   "c": "metal",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    -42,
+    -76,
+    34,
+    12,
+    6
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    -50,
+    -42,
+    100,
+    10,
+    4
+   ],
+   "c": "overall",
+   "ns": true
+  },
+  {
+   "rect": [
+    -50,
+    -26,
+    100,
+    10,
+    4
+   ],
+   "c": "overall",
+   "ns": true
+  },
+  {
+   "circle": [
+    40,
+    -37,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    40,
+    -21,
+    3
+   ],
+   "c": "skaerm2",
+   "ns": true
+  }
+ ]
+}

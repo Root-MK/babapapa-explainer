@@ -1,0 +1,192 @@
+{
+ "navn": "cdn",
+ "kategori": "netvaerk",
+ "rig": "ingen",
+ "beskrivelse": "CDN (indholdsnetværk): globus med kant-lokationer rundt om, der gemmer kopier tæt på brugerne.",
+ "description_en": "CDN (content delivery network): a globe with edge locations around it that keep copies close to users.",
+ "hoejde": 150,
+ "ankre": {
+  "top": [
+   0,
+   -150
+  ],
+  "venstre": [
+   -85.0,
+   -75.0
+  ],
+  "hoejre": [
+   85.0,
+   -75.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "line": [
+    -62,
+    -122,
+    -30,
+    -98
+   ],
+   "w": 3,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    66,
+    -112,
+    34,
+    -96
+   ],
+   "w": 3,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    -74,
+    -44,
+    -42,
+    -54
+   ],
+   "w": 3,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    72,
+    -38,
+    42,
+    -52
+   ],
+   "w": 3,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    0,
+    -6,
+    0,
+    -26
+   ],
+   "w": 3,
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    0,
+    -76,
+    50
+   ],
+   "c": "kulde"
+  },
+  {
+   "ellipse": [
+    0,
+    -76,
+    22,
+    50
+   ],
+   "c": "vand2",
+   "kontur": 3,
+   "ns": true
+  },
+  {
+   "line": [
+    -50,
+    -76,
+    50,
+    -76
+   ],
+   "w": 3,
+   "c": "vand2",
+   "ns": true
+  },
+  {
+   "path": "M-44,-100 Q0,-90 44,-100",
+   "c": "vand2",
+   "kontur": 3,
+   "ns": true
+  },
+  {
+   "path": "M-44,-52 Q0,-62 44,-52",
+   "c": "vand2",
+   "kontur": 3,
+   "ns": true
+  },
+  {
+   "poly": [
+    -20,
+    -104,
+    -6,
+    -112,
+    8,
+    -100,
+    -4,
+    -86,
+    -18,
+    -90
+   ],
+   "c": "data4",
+   "ns": true,
+   "o": 0.8
+  },
+  {
+   "poly": [
+    10,
+    -70,
+    26,
+    -76,
+    30,
+    -56,
+    14,
+    -48
+   ],
+   "c": "data4",
+   "ns": true,
+   "o": 0.8
+  },
+  {
+   "circle": [
+    -66,
+    -126,
+    11
+   ],
+   "c": "data2"
+  },
+  {
+   "circle": [
+    70,
+    -116,
+    11
+   ],
+   "c": "data2"
+  },
+  {
+   "circle": [
+    -78,
+    -42,
+    11
+   ],
+   "c": "data2"
+  },
+  {
+   "circle": [
+    76,
+    -36,
+    11
+   ],
+   "c": "data2"
+  },
+  {
+   "circle": [
+    0,
+    -6,
+    11
+   ],
+   "c": "data2"
+  }
+ ]
+}

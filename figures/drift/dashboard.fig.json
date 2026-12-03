@@ -1,0 +1,197 @@
+{
+ "navn": "dashboard",
+ "kategori": "drift",
+ "rig": "ingen",
+ "beskrivelse": "Overvågning og dashboard, fx Azure Monitor, Application Insights eller Grafana: skærm med kurve, søjler og en måler.",
+ "description_en": "Monitoring and dashboard such as Azure Monitor, Application Insights or Grafana: a screen with a line chart, bars and a gauge.",
+ "hoejde": 160,
+ "ankre": {
+  "top": [
+   0,
+   -160
+  ],
+  "venstre": [
+   -95.0,
+   -80.0
+  ],
+  "hoejre": [
+   95.0,
+   -80.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "skaerm": [
+   0,
+   -100
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -95,
+    -160,
+    190,
+    120,
+    8
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -86,
+    -152,
+    104,
+    60,
+    4
+   ],
+   "c": "skaerm2",
+   "o": 0.15,
+   "ns": true
+  },
+  {
+   "path": "M-80,-104 L-60,-118 L-40,-110 L-20,-136 L0,-126 L12,-142",
+   "c": "data4",
+   "kontur": 4,
+   "ns": true
+  },
+  {
+   "rect": [
+    26,
+    -152,
+    60,
+    60,
+    4
+   ],
+   "c": "skaerm2",
+   "o": 0.15,
+   "ns": true
+  },
+  {
+   "path": "M36,-108 A20,20 0 0 1 76,-108",
+   "c": "data2",
+   "kontur": 7,
+   "ns": true
+  },
+  {
+   "line": [
+    56,
+    -108,
+    66,
+    -124
+   ],
+   "w": 3,
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "rect": [
+    -84,
+    -68,
+    14,
+    14,
+    2
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    -62,
+    -80,
+    14,
+    26,
+    2
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -40,
+    -74,
+    14,
+    20,
+    2
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    -18,
+    -86,
+    14,
+    32,
+    2
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    4,
+    -64,
+    14,
+    10,
+    2
+   ],
+   "c": "data1",
+   "ns": true
+  },
+  {
+   "rect": [
+    26,
+    -78,
+    14,
+    24,
+    2
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    48,
+    -84,
+    14,
+    30,
+    2
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    70,
+    -72,
+    14,
+    18,
+    2
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    -10,
+    -40,
+    20,
+    26,
+    2
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -48,
+    -16,
+    96,
+    10,
+    5
+   ],
+   "c": "metal2"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "navn": "internetsky",
+ "kategori": "netvaerk",
+ "rig": "ingen",
+ "beskrivelse": "Internettet: stor blå sky med www. Brug den som \"resten af verden\" uden for dit system.",
+ "description_en": "The internet: a big blue cloud with www. Use it as \"the rest of the world\" outside your system.",
+ "hoejde": 126,
+ "ankre": {
+  "top": [
+   0,
+   -126
+  ],
+  "venstre": [
+   -106,
+   -46
+  ],
+  "hoejre": [
+   104,
+   -46
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "circle": [
+    -60,
+    -46,
+    46
+   ],
+   "c": "kemi"
+  },
+  {
+   "circle": [
+    0,
+    -76,
+    50
+   ],
+   "c": "kemi"
+  },
+  {
+   "circle": [
+    60,
+    -50,
+    44
+   ],
+   "c": "kemi"
+  },
+  {
+   "circle": [
+    30,
+    -96,
+    30
+   ],
+   "c": "kemi"
+  },
+  {
+   "rect": [
+    -100,
+    -46,
+    196,
+    46,
+    23
+   ],
+   "c": "kemi"
+  },
+  {
+   "text": [
+    0,
+    -40,
+    34
+   ],
+   "t": "www",
+   "c": "hvid",
+   "ns": true
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "babapapa-explainer",
+  "description": "Babapapa explainer: scroll-animerede explainere fra YAML som Claude Code-plugin.",
+  "owner": { "name": "Root-MK", "url": "https://github.com/Root-MK" },
+  "plugins": [
+    {
+      "name": "babapapa-explainer",
+      "source": "./",
+      "description": "Skills til at lave interaktive explainere (explainer) og nye figurer (figur) med en lokal motor uden afhængigheder.",
+      "category": "education"
+    }
+  ]
+}

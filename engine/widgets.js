@@ -2,6 +2,7 @@
 
 import { hel } from './vnode.js';
 import { fmt } from './util.js';
+import { ui } from './i18n.js';
 
 let uid = 0;
 
@@ -41,7 +42,8 @@ export function buildWidget(doc, w, api) {
         b.classList.toggle('rigtig', j + 1 === w.rigtigt);
         b.classList.toggle('forkert', j === i && !right);
       });
-      forkl.innerHTML = `<strong>${right ? 'Rigtigt.' : 'Ikke helt.'}</strong> ${w.forklaring || ''}`;
+      const T = ui(api.lang);
+      forkl.innerHTML = `<strong>${right ? T.right : T.wrong}</strong> ${w.forklaring || ''}`;
       if (w.reaktion) api.react(w.reaktion.figur, right ? w.reaktion.rigtig || 'begejstret' : w.reaktion.forkert || 'sur');
     };
     w.svar.forEach((s, i) => buttons.push(hel(doc, 'button', { type: 'button', 'aria-pressed': 'false', text: s, onclick: () => answer(i) })));

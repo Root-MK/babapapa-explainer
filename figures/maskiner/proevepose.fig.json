@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "ingen",
  "beskrivelse": "Pose med en jordprøve og nummerseddel.",
+ "description_en": "Bag with a soil sample and a number tag.",
  "hoejde": 50,
  "ankre": {
   "top": [

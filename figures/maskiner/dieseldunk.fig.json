@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "ingen",
  "beskrivelse": "Brændstofdunk (20 liter) med håndtag, tud og skilt. Til diesel, benzin eller olie.",
+ "description_en": "Fuel can (20 litres) with handle, spout and label. For diesel, petrol or oil.",
  "hoejde": 96,
  "ankre": {
   "top": [0, -100]

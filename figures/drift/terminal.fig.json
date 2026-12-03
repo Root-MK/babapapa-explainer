@@ -1,0 +1,157 @@
+{
+ "navn": "terminal",
+ "kategori": "drift",
+ "rig": "ingen",
+ "beskrivelse": "Terminal eller kommandolinje: mørkt vindue med prompt og kommandoer. Brug elementet kode til rigtig tekst.",
+ "description_en": "Terminal or command line: a dark window with a prompt and commands. Use the element kode for real text.",
+ "hoejde": 116,
+ "ankre": {
+  "top": [
+   0,
+   -116
+  ],
+  "venstre": [
+   -90.0,
+   -58.0
+  ],
+  "hoejre": [
+   90.0,
+   -58.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "skaerm": [
+   0,
+   -56
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -90,
+    -116,
+    180,
+    116,
+    10
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -90,
+    -116,
+    180,
+    20,
+    10
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -90,
+    -104,
+    180,
+    8,
+    0
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -76,
+    -106,
+    4
+   ],
+   "c": "data1",
+   "ns": true
+  },
+  {
+   "circle": [
+    -63,
+    -106,
+    4
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -50,
+    -106,
+    4
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "text": [
+    -66,
+    -66,
+    24
+   ],
+   "t": ">",
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -50,
+    -76,
+    90,
+    8,
+    4
+   ],
+   "c": "skaerm2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -76,
+    -56,
+    120,
+    7,
+    3
+   ],
+   "c": "hvid",
+   "ns": true,
+   "o": 0.35
+  },
+  {
+   "rect": [
+    -76,
+    -42,
+    80,
+    7,
+    3
+   ],
+   "c": "hvid",
+   "ns": true,
+   "o": 0.35
+  },
+  {
+   "text": [
+    -66,
+    -14,
+    24
+   ],
+   "t": ">",
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -50,
+    -26,
+    14,
+    14,
+    2
+   ],
+   "c": "skaerm2",
+   "ns": true
+  }
+ ]
+}

@@ -3,6 +3,7 @@
  "kategori": "bygninger",
  "rig": "ingen",
  "beskrivelse": "Laboratorium med kolbe-skilt. Her analyseres jordprøver.",
+ "description_en": "Laboratory with a flask sign. Soil samples are analysed here.",
  "hoejde": 170,
  "ankre": {
   "top": [

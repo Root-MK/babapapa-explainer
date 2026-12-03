@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+    branches: [main, 'v*']
+  pull_request:
+
+jobs:
+  test:
+    name: test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # Coverage-kravet (100 %) bruger flag fra Node 22. Node 20 kører de samme tests uden det.
+      - name: Tests med 100 % coverage
+        if: matrix.node == 22
+        run: npm test
+      - name: Tests
+        if: matrix.node == 20
+        run: node --test
+      - name: Validér figurer, rigs, skind og historier
+        run: npm run validate
+      - name: Byg alle eksempler
+        run: node tools/babapapa.mjs build alle
+
+  browser:
+    name: tjek og regression
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Byg alle eksempler
+        run: node tools/babapapa.mjs build alle
+      - name: Tjek desktop (layout og råd, med kontaktark)
+        run: node tools/gennemgang.mjs ark $(ls explainers)
+      - name: Tjek mobil
+        if: success() || failure()
+        run: node tools/gennemgang.mjs ark mobil $(ls explainers)
+      - name: Visuel regression
+        if: success() || failure()
+        run: npm run regression
+      - name: Galleri og linktjek
+        if: success() || failure()
+        run: npm run galleri
+      - name: Gem kontaktark og diff-billeder
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ark-og-regression
+          path: |
+            dist/ark/
+            dist/regression/
+          if-no-files-found: ignore

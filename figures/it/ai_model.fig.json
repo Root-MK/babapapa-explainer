@@ -1,0 +1,266 @@
+{
+ "navn": "ai_model",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "AI-model eller sprogmodel (LLM), fx Azure OpenAI eller Claude: lilla kvadrat med et lille neuralt netværk og en gnist.",
+ "description_en": "AI model or language model (LLM) such as Azure OpenAI or Claude: a purple square with a small neural network and a spark.",
+ "hoejde": 120,
+ "ankre": {
+  "top": [
+   0,
+   -120
+  ],
+  "venstre": [
+   -60.0,
+   -60.0
+  ],
+  "hoejre": [
+   60.0,
+   -60.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -58,
+    -112,
+    116,
+    108,
+    18
+   ],
+   "c": "atomNa"
+  },
+  {
+   "line": [
+    -34,
+    -60,
+    0,
+    -75
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    -34,
+    -60,
+    0,
+    -45
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    -34,
+    -60,
+    0,
+    -15
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    -34,
+    -30,
+    0,
+    -75
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    -34,
+    -30,
+    0,
+    -45
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    -34,
+    -30,
+    0,
+    -15
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    0,
+    -75,
+    34,
+    -60
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    0,
+    -75,
+    34,
+    -30
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    0,
+    -45,
+    34,
+    -60
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    0,
+    -45,
+    34,
+    -30
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    0,
+    -15,
+    34,
+    -60
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "line": [
+    0,
+    -15,
+    34,
+    -30
+   ],
+   "w": 2.5,
+   "c": "hvid",
+   "ns": true,
+   "o": 0.55
+  },
+  {
+   "circle": [
+    -34,
+    -60,
+    7
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "circle": [
+    -34,
+    -30,
+    7
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "circle": [
+    0,
+    -75,
+    7
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "circle": [
+    0,
+    -45,
+    7
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "circle": [
+    0,
+    -15,
+    7
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "circle": [
+    34,
+    -60,
+    7
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "circle": [
+    34,
+    -30,
+    7
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "poly": [
+    44,
+    -124,
+    48,
+    -112,
+    60,
+    -108,
+    48,
+    -104,
+    44,
+    -92,
+    40,
+    -104,
+    28,
+    -108,
+    40,
+    -112
+   ],
+   "c": "stroem"
+  }
+ ]
+}

@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "maskine",
  "beskrivelse": "Mejetærsker set fra siden med skærebord og haspel (rotor drejer).",
+ "description_en": "Combine harvester seen from the side with header and reel (the rotor turns).",
  "hoejde": 200,
  "ankre": {
   "top": [

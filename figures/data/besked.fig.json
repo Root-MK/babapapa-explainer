@@ -1,0 +1,53 @@
+{
+ "navn": "besked",
+ "kategori": "data",
+ "rig": "ingen",
+ "beskrivelse": "Besked eller hændelse som kuvert med rødt segl: en request, et event eller en mail. Lille, så den kan flyttes langs en rute (langs).",
+ "description_en": "A message or event as an envelope with a red seal: a request, an event or an email. Small, so it can travel along a route (along).",
+ "hoejde": 50,
+ "ankre": {
+  "top": [
+   0,
+   -50
+  ],
+  "venstre": [
+   -38.0,
+   -25.0
+  ],
+  "hoejre": [
+   38.0,
+   -25.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -38,
+    -50,
+    76,
+    50,
+    3
+   ],
+   "c": "hvid"
+  },
+  {
+   "path": "M-36,-48 L0.0,-22.499999999999996 L36,-48",
+   "c": "metal2",
+   "kontur": 2.5,
+   "ns": true
+  },
+  {
+   "circle": [
+    0,
+    -24,
+    7
+   ],
+   "c": "data1",
+   "ns": true
+  }
+ ]
+}

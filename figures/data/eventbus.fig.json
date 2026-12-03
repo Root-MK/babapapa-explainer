@@ -1,0 +1,148 @@
+{
+ "navn": "eventbus",
+ "kategori": "data",
+ "rig": "ingen",
+ "beskrivelse": "Event-bus eller topic, fx Azure Event Grid, Event Hubs eller Kafka: én hændelse ind, sendt videre til mange abonnenter. Ankre: venstre (ind), hoejre, ud1, ud2, ud3.",
+ "description_en": "Event bus or topic such as Azure Event Grid, Event Hubs or Kafka: one event in, fanned out to many subscribers. Anchors: venstre (in), hoejre, ud1, ud2, ud3.",
+ "hoejde": 132,
+ "ankre": {
+  "top": [
+   0,
+   -132
+  ],
+  "venstre": [
+   -100,
+   -66
+  ],
+  "hoejre": [
+   108,
+   -66
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "ud1": [
+   92,
+   -116
+  ],
+  "ud2": [
+   108,
+   -66
+  ],
+  "ud3": [
+   92,
+   -16
+  ]
+ },
+ "dele": [
+  {
+   "line": [
+    -20,
+    -66,
+    70,
+    -116
+   ],
+   "w": 7,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    -20,
+    -66,
+    86,
+    -66
+   ],
+   "w": 7,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    -20,
+    -66,
+    70,
+    -16
+   ],
+   "w": 7,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    -100,
+    -66,
+    -20,
+    -66
+   ],
+   "w": 7,
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    76,
+    -116,
+    16
+   ],
+   "c": "data1"
+  },
+  {
+   "circle": [
+    92,
+    -66,
+    16
+   ],
+   "c": "data4"
+  },
+  {
+   "circle": [
+    76,
+    -16,
+    16
+   ],
+   "c": "kemi"
+  },
+  {
+   "poly": [
+    -20,
+    -116,
+    23,
+    -91,
+    23,
+    -41,
+    -20,
+    -16,
+    -63,
+    -41,
+    -63,
+    -91
+   ],
+   "c": "atomNa"
+  },
+  {
+   "circle": [
+    -20,
+    -66,
+    20
+   ],
+   "c": "stroem"
+  },
+  {
+   "poly": [
+    -20.0,
+    -84.0,
+    -27.2,
+    -65.1,
+    -20.9,
+    -65.1,
+    -24.5,
+    -50.7,
+    -12.8,
+    -69.6,
+    -19.1,
+    -69.6,
+    -14.6,
+    -84.0
+   ],
+   "c": "data2"
+  }
+ ]
+}

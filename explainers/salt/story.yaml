@@ -69,38 +69,17 @@ scener:
     kamera: {x: 800, y: 470, zoom: 1.6}
     figurer:
       - {id: korn, element: boks, x: 800, y: 470, w: 84, h: 84, farve: hvid, kant: sky}
-      - {id: k11, element: molekyle, formel: Na+, x: 774, y: 444, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k12, element: molekyle, formel: Cl-, x: 787, y: 444, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k13, element: molekyle, formel: Na+, x: 800, y: 444, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k14, element: molekyle, formel: Cl-, x: 813, y: 444, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k15, element: molekyle, formel: Na+, x: 826, y: 444, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k21, element: molekyle, formel: Cl-, x: 774, y: 457, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k22, element: molekyle, formel: Na+, x: 787, y: 457, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k23, element: molekyle, formel: Cl-, x: 800, y: 457, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k24, element: molekyle, formel: Na+, x: 813, y: 457, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k25, element: molekyle, formel: Cl-, x: 826, y: 457, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k31, element: molekyle, formel: Na+, x: 774, y: 470, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k32, element: molekyle, formel: Cl-, x: 787, y: 470, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k33, element: molekyle, formel: Na+, x: 800, y: 470, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k34, element: molekyle, formel: Cl-, x: 813, y: 470, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k35, element: molekyle, formel: Na+, x: 826, y: 470, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k41, element: molekyle, formel: Cl-, x: 774, y: 483, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k42, element: molekyle, formel: Na+, x: 787, y: 483, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k43, element: molekyle, formel: Cl-, x: 800, y: 483, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k44, element: molekyle, formel: Na+, x: 813, y: 483, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k45, element: molekyle, formel: Cl-, x: 826, y: 483, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k51, element: molekyle, formel: Na+, x: 774, y: 496, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k52, element: molekyle, formel: Cl-, x: 787, y: 496, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k53, element: molekyle, formel: Na+, x: 800, y: 496, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k54, element: molekyle, formel: Cl-, x: 813, y: 496, r: 4.5, etiket: false, bogstaver: true}
-      - {id: k55, element: molekyle, formel: Na+, x: 826, y: 496, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k, element: molekyle, gentag: {kol: 5, raek: 5, dx: 13, dy: 13}, formel: '=({kol} + {raek}) % 2 ? "Cl-" : "Na+"', x: 774, y: 444, r: 4.5, etiket: false, bogstaver: true}
       - {id: lna, element: tekst, x: 762, y: 434, tekst: "Na⁺\nnatrium", str: 6, anker: end, vis: 0}
       - {id: lcl, element: tekst, x: 838, y: 448, tekst: "Cl⁻\nklorid", str: 6, anker: start, vis: 0}
-      - {id: pna, element: pil, fra: [763, 438], til: [771, 442], farve: pil, bredde: 0.8, vis: 0}
-      - {id: pcl, element: pil, fra: [838, 446], til: [830, 444], farve: pil, bredde: 0.8, vis: 0}
+      - {id: pna, element: pil, fra: [763, 438], til: {ved: k0, dx: -3, dy: -2}, farve: pil, bredde: 0.8, vis: 0}
+      - {id: pcl, element: pil, fra: [838, 450], til: {ved: k9, dx: 4, dy: -2}, farve: pil, bredde: 0.8, vis: 0}
+      - {id: barn, figur: barn, x: 1010, y: 720, skala: 1.6, flip: true}
     trin:
       - tekst: Her er ét saltkorn fra køkkenet. Det er kun en halv millimeter bredt. Lad os zoome ind.
+        barn: {positur: peg, udtryk: begejstret, siger: "Så lille!"}
       - tekst: Saltkornet er bygget af to slags små kugler i et perfekt mønster. Sådan et mønster hedder en **krystal**.
+        barn: {udtryk: overrasket}
         overgang: 0.9
         kamera: {x: 800, y: 466, zoom: 7}
       - tekst: "Kuglerne er **ioner**: atomer med en elektrisk ladning. **Natrium (Na⁺)** er plus-ladet, og **klorid (Cl⁻)** er minus-ladet."
@@ -122,22 +101,7 @@ scener:
     tekstplads: top
     kamera: {x: 800, y: 460, zoom: 1.25}
     figurer:
-      - {id: i00, element: molekyle, formel: Na+, x: 722, y: 392, r: 16, etiket: false, bogstaver: true}
-      - {id: i01, element: molekyle, formel: Cl-, x: 774, y: 392, r: 16, etiket: false, bogstaver: true}
-      - {id: i02, element: molekyle, formel: Na+, x: 826, y: 392, r: 16, etiket: false, bogstaver: true}
-      - {id: i03, element: molekyle, formel: Cl-, x: 878, y: 392, r: 16, etiket: false, bogstaver: true}
-      - {id: i10, element: molekyle, formel: Cl-, x: 722, y: 444, r: 16, etiket: false, bogstaver: true}
-      - {id: i11, element: molekyle, formel: Na+, x: 774, y: 444, r: 16, etiket: false, bogstaver: true}
-      - {id: i12, element: molekyle, formel: Cl-, x: 826, y: 444, r: 16, etiket: false, bogstaver: true}
-      - {id: i13, element: molekyle, formel: Na+, x: 878, y: 444, r: 16, etiket: false, bogstaver: true}
-      - {id: i20, element: molekyle, formel: Na+, x: 722, y: 496, r: 16, etiket: false, bogstaver: true}
-      - {id: i21, element: molekyle, formel: Cl-, x: 774, y: 496, r: 16, etiket: false, bogstaver: true}
-      - {id: i22, element: molekyle, formel: Na+, x: 826, y: 496, r: 16, etiket: false, bogstaver: true}
-      - {id: i23, element: molekyle, formel: Cl-, x: 878, y: 496, r: 16, etiket: false, bogstaver: true}
-      - {id: i30, element: molekyle, formel: Cl-, x: 722, y: 548, r: 16, etiket: false, bogstaver: true}
-      - {id: i31, element: molekyle, formel: Na+, x: 774, y: 548, r: 16, etiket: false, bogstaver: true}
-      - {id: i32, element: molekyle, formel: Cl-, x: 826, y: 548, r: 16, etiket: false, bogstaver: true}
-      - {id: i33, element: molekyle, formel: Na+, x: 878, y: 548, r: 16, etiket: false, bogstaver: true}
+      - {id: i, element: molekyle, gentag: {kol: 4, raek: 4, dx: 52, dy: 52}, formel: '=({kol} + {raek}) % 2 ? "Cl-" : "Na+"', x: 722, y: 392, r: 16, etiket: false, bogstaver: true}
       - {id: w0, element: molekyle, formel: H2O, x: 300, y: 380, r: 34, etiket: false, bogstaver: true}
       - {id: dm, element: tekst, x: 300, y: 326, tekst: "δ−", str: 40, farve: atomO}
       - {id: dp1, element: tekst, x: 228, y: 470, tekst: "δ+", str: 40, farve: pil}
@@ -150,9 +114,12 @@ scener:
       - {id: w6, element: molekyle, formel: H2O, x: 1180, y: 700, r: 11, etiket: false, rot: -100}
       - {id: w7, element: molekyle, formel: H2O, x: 1050, y: 820, r: 11, etiket: false, rot: 60}
       - {id: w8, element: molekyle, formel: H2O, x: 700, y: 830, r: 11, etiket: false, rot: 160}
+      - {id: lise, figur: laerer, x: 1390, y: 820, skala: 1.1, flip: true}
     trin:
       - tekst: "Nu kommer saltet i vand. Vandmolekylet (H₂O) er skævt: ilt-enden er en smule minus (δ−), og de to brint-ender er en smule plus (δ+)."
+        lise: {positur: forklar}
       - tekst: Vandmolekylerne drejer sig mod krystallen. Minus-enden vender mod Na⁺, og plus-enderne vender mod Cl⁻.
+        lise: {positur: peg, udtryk: begejstret}
         overgang: 0.9
         w0: {vis: 0}
         dm: {vis: 0}
@@ -167,40 +134,42 @@ scener:
         w7: {x: 878, y: 584, rot: 0}
         w8: {x: 722, y: 592, rot: 180}
       - tekst: Mange små træk giver et stort træk. Ionerne på hjørnerne bliver revet løs, og vandmolekylerne følger med som en lille sky.
+        lise: {positur: tael}
         overgang: 0.9
-        i00: {x: 450, y: 420}
+        i0: {x: 450, y: 420}
         w1: {x: 414, y: 420, rot: 90}
         w2: {x: 450, y: 384, rot: 180}
         w3: {x: 450, y: 456, rot: 0}
-        i03: {x: 1150, y: 420}
+        i3: {x: 1150, y: 420}
         w4: {x: 1150, y: 378, rot: 0}
         w5: {x: 1194, y: 420, rot: 90}
         w6: {x: 1150, y: 464, rot: 180}
       - tekst: Til sidst er hele krystallen opløst. Saltet er usynligt, men det er der stadig, som frie ioner, der svømmer rundt i vandet.
+        lise: {positur: jubel}
         overgang: 0.95
         vaegt: 1.4
-        i00: {x: 400, y: 400}
+        i0: {x: 400, y: 400}
         w1: {x: 364, y: 400, rot: 90}
         w2: {x: 400, y: 364, rot: 180}
         w3: {x: 400, y: 436, rot: 0}
-        i01: {x: 660, y: 380}
-        i02: {x: 900, y: 310}
-        i03: {x: 1240, y: 330}
+        i1: {x: 660, y: 380}
+        i2: {x: 900, y: 310}
+        i3: {x: 1240, y: 330}
         w4: {x: 1240, y: 288, rot: 0}
         w5: {x: 1284, y: 330, rot: 90}
         w6: {x: 1240, y: 374, rot: 180}
-        i10: {x: 280, y: 480}
-        i11: {x: 560, y: 470}
-        i12: {x: 1010, y: 440}
-        i13: {x: 1360, y: 490}
-        i20: {x: 380, y: 650}
-        i21: {x: 700, y: 610}
-        i22: {x: 880, y: 560}
-        i23: {x: 1150, y: 600}
-        i30: {x: 260, y: 790}
-        i31: {x: 560, y: 780}
-        i32: {x: 960, y: 760}
-        i33: {x: 1300, y: 760}
+        i4: {x: 280, y: 480}
+        i5: {x: 560, y: 470}
+        i6: {x: 1010, y: 440}
+        i7: {x: 1360, y: 490}
+        i8: {x: 380, y: 650}
+        i9: {x: 700, y: 610}
+        i10: {x: 880, y: 560}
+        i11: {x: 1150, y: 600}
+        i12: {x: 260, y: 790}
+        i13: {x: 560, y: 780}
+        i14: {x: 960, y: 760}
+        i15: {x: 1300, y: 760}
         w7: {x: 1300, y: 796, rot: 0}
         w8: {x: 260, y: 834, rot: 180}
       - tekst: Tjek, om du har fanget det.
@@ -285,15 +254,19 @@ scener:
       - {id: s8, element: molekyle, formel: Cl-, x: 1060, y: 450, r: 13, etiket: false, bogstaver: true, vis: 0}
       - {id: ind, element: pil, fra: [940, 600], til: [700, 600], bue: 0, farve: vand, bredde: 12, vis: 0}
       - {id: ud, element: pil, fra: [700, 600], til: [940, 600], bue: 0, farve: vand, bredde: 12, vis: 0}
+      - {id: orm, figur: regnorm, x: 1260, y: 830, skala: 1.4}
     trin:
       - tekst: Lad os zoome ind på en rod. Den er bygget af celler. Inde i cellen er vandet fyldt med opløst sukker og næring.
+        orm: {udtryk: glad}
       - tekst: "Vand vandrer altid derhen, hvor der er **mest opløst stof**. Det hedder **osmose**. Normalt er det inde i roden, så vandet siver ind."
+        orm: {udtryk: neutral}
         overgang: 0.9
         ind: {vis: 1}
         v1: {x: 560, y: 440}
         v2: {x: 460, y: 620}
         v3: {x: 640, y: 720}
       - tekst: Men nu kommer der saltvand. Pludselig er der mere opløst stof uden for roden end inde i den.
+        orm: {udtryk: overrasket}
         ind: {vis: 0}
         s1: {vis: 1}
         s2: {vis: 1}
@@ -304,6 +277,7 @@ scener:
         s7: {vis: 1}
         s8: {vis: 1}
       - tekst: Så vender strømmen. Vandet siver **ud** af roden, og planten tørster, selv om jorden er våd.
+        orm: {udtryk: bekymret, effekt: ryst}
         overgang: 0.9
         ud: {vis: 1}
         v1: {x: 1020, y: 560}
@@ -359,16 +333,21 @@ scener:
       - {id: so1, element: molekyle, formel: SO42-, x: 1250, y: 380, r: 11, vis: 0}
       - {id: vask1, element: pil, fra: [300, 480], til: [300, 800], bue: 0, farve: vand2, bredde: 10, vis: 0}
       - {id: vask2, element: pil, fra: [1300, 480], til: [1300, 800], bue: 0, farve: vand2, bredde: 10, vis: 0}
+      - {id: bo, figur: landmand, x: 1340, y: 880, skala: 1.2, flip: true}
     trin:
       - tekst: "Natrium (Na⁺) fra saltet sætter sig fast på lerkornene i jorden, fordi deres overflade er minus-ladet."
+        bo: {positur: peg}
       - tekst: Na⁺ er en dårlig lim. Jorden bliver tæt og klistret, så vand og luft har svært ved at komme ned.
+        bo: {udtryk: bekymret}
         n1: {y: 508}
       - tekst: "Bo kan sprede **gips** (calciumsulfat). I vandet giver gipsen **calcium (Ca²⁺)** med dobbelt plus-ladning, og sulfat (SO₄²⁻)."
+        bo: {positur: baer, udtryk: neutral}
         overgang: 0.8
         c1: {vis: 1, x: 615, y: 340}
         c2: {vis: 1, x: 985, y: 340}
         so1: {vis: 1}
       - tekst: Calcium holder bedre fast end natrium. Én Ca²⁺ skubber to Na⁺ væk og limer lerkornene sammen i små krummer.
+        bo: {positur: taenk, udtryk: taenksom}
         overgang: 0.9
         c1: {x: 615, y: 512}
         c2: {x: 985, y: 512}
@@ -377,6 +356,7 @@ scener:
         n3: {x: 900, y: 380}
         n4: {x: 1180, y: 400}
       - tekst: Nu kan regnvandet sive ned gennem jorden igen og tage natrium og klorid med sig, ned under rødderne.
+        bo: {positur: jubel, udtryk: begejstret}
         overgang: 0.9
         vask1: {vis: 1}
         vask2: {vis: 1}

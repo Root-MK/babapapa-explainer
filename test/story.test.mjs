@@ -111,7 +111,7 @@ test('fejl i scener og figurer', () => {
     scener: [
       'nej',
       { id: 'a', bagrund: 'x', baggrund: 'marken', kun: 'q +', tekstplads: 'midt', trin: [] },
-      { id: 'a', baggrund: 7, figurer: [null, { id: 'x' }, { id: 'y', figur: 'koo' }, { id: 'z', element: 'pill' }, { id: 'w', figur: 'ko' }, { id: 'w', figur: 'ko' }], trin: [{}] },
+      { id: 'a', baggrund: 7, figurer: [null, { id: 'x' }, { id: 'y', figur: 'k0' }, { id: 'z', element: 'pill' }, { id: 'w', figur: 'ko' }, { id: 'w', figur: 'ko' }], trin: [{}] },
     ],
   });
   assert.match(e, /Scene 1: skal være en samling/);
@@ -123,7 +123,7 @@ test('fejl i scener og figurer', () => {
   assert.match(e, /id "a" bruges af flere scener/);
   assert.match(e, /hver figur skal have et "id"/);
   assert.match(e, /angiv enten "figur" eller "element"/);
-  assert.match(e, /ukendt figur "koo".*"ko"/);
+  assert.match(e, /ukendt figur "k0".*"ko"/);
   assert.match(e, /ukendt element "pill".*"pil"/);
   assert.match(e, /id "w" bruges to gange/);
 });

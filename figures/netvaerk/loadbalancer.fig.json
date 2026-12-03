@@ -1,0 +1,129 @@
+{
+ "navn": "loadbalancer",
+ "kategori": "netvaerk",
+ "rig": "ingen",
+ "beskrivelse": "Load balancer, fx Azure Load Balancer eller Application Gateway: kasse, der deler trafikken ud på flere servere. Ankre: venstre (ind), hoejre og ud1, ud2, ud3.",
+ "description_en": "Load balancer such as Azure Load Balancer or Application Gateway: a box that spreads traffic over several servers. Anchors: venstre (in), hoejre and ud1, ud2, ud3.",
+ "hoejde": 84,
+ "ankre": {
+  "top": [
+   0,
+   -84
+  ],
+  "venstre": [
+   -75,
+   -42
+  ],
+  "hoejre": [
+   75,
+   -42
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "ud1": [
+   75,
+   -64
+  ],
+  "ud2": [
+   75,
+   -42
+  ],
+  "ud3": [
+   75,
+   -20
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -75,
+    -80,
+    150,
+    76,
+    14
+   ],
+   "c": "atomNa"
+  },
+  {
+   "line": [
+    -58,
+    -42,
+    -14,
+    -42
+   ],
+   "w": 6,
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "circle": [
+    -10,
+    -42,
+    7
+   ],
+   "c": "stroem",
+   "ns": true
+  },
+  {
+   "path": "M-6,-46 Q14,-64 42,-64",
+   "c": "hvid",
+   "kontur": 5,
+   "ns": true
+  },
+  {
+   "line": [
+    -4,
+    -42,
+    42,
+    -42
+   ],
+   "w": 5,
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "path": "M-6,-38 Q14,-20 42,-20",
+   "c": "hvid",
+   "kontur": 5,
+   "ns": true
+  },
+  {
+   "poly": [
+    42,
+    -72,
+    56,
+    -64,
+    42,
+    -56
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "poly": [
+    42,
+    -50,
+    56,
+    -42,
+    42,
+    -34
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "poly": [
+    42,
+    -28,
+    56,
+    -20,
+    42,
+    -12
+   ],
+   "c": "hvid",
+   "ns": true
+  }
+ ]
+}

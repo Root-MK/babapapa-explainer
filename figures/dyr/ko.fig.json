@@ -3,6 +3,7 @@
   "kategori": "dyr",
   "rig": "firbenet",
   "beskrivelse": "Sortbroget malkeko med horn og lyserød mule.",
+  "description_en": "Black-and-white dairy cow with horns and a pink muzzle.",
   "hoejde": 100,
   "ankre": { "mund": [47, -60], "top": [46, -100] },
   "dele": [

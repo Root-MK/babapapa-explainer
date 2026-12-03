@@ -1,0 +1,251 @@
+{
+ "navn": "firewall",
+ "kategori": "sikkerhed",
+ "rig": "ingen",
+ "beskrivelse": "Firewall, fx Azure Firewall eller en NSG: murstensmur med flammer og ansigt. Stopper trafik, reglerne ikke tillader.",
+ "description_en": "Firewall such as Azure Firewall or an NSG: a brick wall with flames and a face. Stops traffic the rules do not allow.",
+ "hoejde": 158,
+ "ankre": {
+  "top": [
+   0,
+   -158
+  ],
+  "venstre": [
+   -82.0,
+   -79.0
+  ],
+  "hoejre": [
+   82.0,
+   -79.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "mund": [
+   0,
+   -48
+  ]
+ },
+ "dele": [
+  {
+   "path": "M-34,-98 Q-44,-122 -26,-140 Q-28,-120 -12,-118 Q-6,-142 10,-158 Q8,-130 26,-122 Q34,-134 30,-148 Q48,-126 38,-98 Z",
+   "c": "varme"
+  },
+  {
+   "path": "M-18,-98 Q-22,-114 -10,-124 Q-6,-110 4,-112 Q6,-128 16,-136 Q16,-118 26,-112 Q28,-104 22,-98 Z",
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -82,
+    -98,
+    164,
+    98,
+    4
+   ],
+   "c": "mur"
+  },
+  {
+   "rect": [
+    -80,
+    -96,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -40,
+    -96,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    0,
+    -96,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    40,
+    -96,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -80,
+    -72,
+    17,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -60,
+    -72,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -20,
+    -72,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    20,
+    -72,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    60,
+    -72,
+    20,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -80,
+    -48,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -40,
+    -48,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    0,
+    -48,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    40,
+    -48,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -80,
+    -24,
+    17,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -60,
+    -24,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -20,
+    -24,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    20,
+    -24,
+    37,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    60,
+    -24,
+    20,
+    21,
+    3
+   ],
+   "c": "lade"
+  },
+  {
+   "rect": [
+    -40,
+    -88,
+    80,
+    56,
+    12
+   ],
+   "c": "mur",
+   "o": 0.95,
+   "ns": true
+  },
+  {
+   "ansigt": [
+    0,
+    -60,
+    1.25
+   ],
+   "oejne": 12
+  }
+ ]
+}

@@ -3,6 +3,7 @@
   "kategori": "dyr",
   "rig": "orm",
   "beskrivelse": "Lille stavformet jordbakterie med ansigt og svirpende hale (svøbe), set kraftigt forstørret. Fx kvælstofbindende bakterier i kløverrødder. Positur kryb svirper med halen; brug svaev til at få den til at svæve.",
+  "description_en": "Small rod-shaped soil bacterium with a face and a whipping tail (flagellum), seen greatly magnified. For example nitrogen-fixing bacteria in clover roots. Pose crawl whips the tail; use float to make it hover.",
   "hoejde": 32,
   "ankre": { "top": [12, -32], "mund": [16, -12] },
   "dele": [

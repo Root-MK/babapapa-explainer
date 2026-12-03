@@ -3,6 +3,7 @@
  "kategori": "ting",
  "rig": "ingen",
  "beskrivelse": "Smartphone med skærm og apps. Ankre: skaerm.",
+ "description_en": "Smartphone with a screen and apps. Anchors: skaerm.",
  "hoejde": 150,
  "ankre": {
   "top": [

@@ -1,0 +1,188 @@
+# Explaineren om motoren selv: fra én sætning til en animeret explainer.
+# Den engelske tvilling er explainers/about-babapapa.
+maalgruppe: voksne
+tema: software
+titel: Fra en sætning til en animeret explainer
+undertitel: Sådan bliver en kort besked til Claude til en scroll-animeret forklaring med figurer, quiz og skydere.
+intro: Sara er lærer og vil vise sin klasse, hvordan en computerchip regner. Hun har ikke tid til at tegne. Det behøver hun heller ikke.
+afslutning: "**Kort fortalt:** Claude skriver en kort YAML-fil, motoren tegner og animerer, og `tjek` finder fejlene, før nogen ser dem. Resultatet er én HTML-fil, der virker offline."
+kilder: ["github.com/Root-MK/babapapa-explainer", "docs/historieformat.md"]
+variabler: {trin: 24, ord: 30}
+beregn: {minutter: trin * (2.5 + ord / 3.3) / 60}
+
+scener:
+  - id: saetning
+    titel: 1 · Én sætning
+    baggrund: {type: inde, bord: true, tavle: true}
+    tekstplads: auto
+    figurer:
+      - {id: sara, figur: person2, x: 380, skala: 2}
+      - {id: pc, figur: laptop, x: 760, y: 520, skala: 1.1}
+      - {id: idé, element: ring, ved: pc.skaerm, r: 70, vis: 0, farve: data3}
+    trin:
+      - tekst: Det starter med én sætning. Sara skriver til Claude, hvad hun vil forklare, og hvem det er til.
+        sara: {positur: peg, siger: "Lav en explainer om, hvordan en chip regner. Til 2.g."}
+      - tekst: Claude spørger kun, hvis målgruppe eller vinkel er uklar. Her er begge dele givet, så den går i gang.
+        sara: {positur: taenk, udtryk: taenksom, siger: null}
+        pc: {effekt: pulser}
+        idé: {vis: 1}
+      - tekst: Saras eneste opgave er at vente. Kaffen kan lige nå at blive varm.
+        sara: {positur: hvile, udtryk: glad}
+        idé: {vis: 0}
+        kamera: {x: 700, zoom: 1.3}
+
+  - id: yaml
+    titel: 2 · Claude skriver en kort fil
+    baggrund: flad
+    ind: zoom
+    tekstplads: auto
+    figurer:
+      - {id: pc, figur: laptop, x: 330, y: 560, skala: 1.4}
+      - id: fil
+        element: boks
+        x: 1060
+        y: 380
+        w: 620
+        h: 420
+        titel: story.yaml
+        str: 24
+        linjer: ["titel: Hvordan en chip regner", "maalgruppe: unge", "figurer:", "  - {{id: mia, figur: ung}}", "  - {{id: chip, figur: chip}}", "trin:", "  - mia: {{positur: peg}}"]
+        vis: 0
+      - {id: skriv, element: flow, punkter: [pc.skaerm, fil.venstre], rute: vandret, form: pakke, flyd: 0}
+    trin:
+      - tekst: Claude tegner ingenting. Den skriver en kort YAML-fil, der siger, hvem der er med, hvad de gør, og hvad der står.
+        pc: {effekt: pulser}
+        skriv: {flyd: 1}
+        fil: {vis: 1, ind: skala, blid: spring}
+      - tekst: Hver linje er et valg, ikke en tegning. "mia peger" er nok. Hvordan en arm peger, ved motoren allerede.
+        kamera: {x: 1060, y: 380, zoom: 1.4}
+        skriv: {flyd: 0}
+        pc: {effekt: ingen}
+      - tekst: Ledninger og pile peger på ting i stedet for koordinater, fx batteriets plus eller chippens venstre ben. Så er der intet at regne forkert.
+        kamera: {x: 800, y: 450, zoom: 1}
+        fil: {linjer: ["titel: Hvordan en chip regner", "figurer:", "  - {{id: bat, figur: batteri}}", "  - {{id: chip, figur: chip}}", "  - element: flow", "    punkter: [bat.plus, chip.venstre]"]}
+
+  - id: motor
+    titel: 3 · Motoren tegner
+    baggrund: printplade
+    ind: panorer
+    tekstplads: auto
+    figurer:
+      - {id: mia, figur: ung, x: 330, skala: 1.5, alpha: 0}
+      - {id: bat, figur: batteri, x: 760, y: 640, skala: 1.2, alpha: 0}
+      - {id: chip, figur: chip, x: 1220, y: 560, skala: 1.6, alpha: 0}
+      - {id: strom, element: flow, punkter: [bat.plus, chip.venstre], rute: vinkel, form: elektron, flyd: 0}
+      - {id: bit, element: tekst, tekst: "1", gentag: {antal: 6, dx: 70, forskyd: 0.12}, x: 1050, y: 300, str: 44, vis: 0}
+    trin:
+      - tekst: Motoren læser filen og stiller figurerne op. Mia, batteriet og chippen findes allerede, så de kommer ind med det samme.
+        mia: {alpha: 1, ind: venstre, positur: vink}
+        bat: {alpha: 1, ind: op, forsinkelse: 0.2}
+        chip: {alpha: 1, ind: skala, blid: spring, forsinkelse: 0.4}
+      - tekst: Strømmen løber fra batteriets plus til chippens ben, fordi filen sagde det. Ingen har regnet ét eneste punkt ud.
+        strom: {flyd: 1}
+        chip: {effekt: pulser, udtryk: begejstret}
+      - tekst: Rækker af ens ting laves med én linje, her seks ettaller, der dukker op én efter én.
+        bit*: {vis: 1}
+        mia: {positur: peg, udtryk: glad, siger: "Nuller og ettaller!"}
+        kamera: {x: 900, y: 420, zoom: 1.15}
+
+  - id: genbrug
+    titel: 4 · Figurer bliver genbrugt
+    baggrund: {type: mark, sol: false}
+    ind: fade
+    tekstplads: auto
+    figurer:
+      - {id: ko, figur: ko, x: 300, gentag: {antal: 3, dx: 170, forskyd: 0.15}, alpha: 0}
+      - {id: trak, figur: traktor, x: 1050, skala: 1.2, alpha: 0}
+      - {id: sol, figur: sol, x: 1350, y: 200, skala: 0.8}
+      - {id: antal, element: taeller, x: 800, y: 260, vaerdi: 120, enhed: figurer, etiket: "i registret, klar til brug", vis: 0}
+    trin:
+      - tekst: Hver figur er tegnet og rigget én gang. Derefter kan den gå, pege, juble og skifte udtryk i alle explainere.
+        ko*: {alpha: 1, ind: venstre, positur: gaa}
+        sol: {effekt: pulser}
+      - tekst: Registret har 120 figurer, fra køer og traktorer til databaser, firewalls og containere.
+        antal: {vis: 1, ind: op}
+        trak: {alpha: 1, ind: hoejre, positur: koer}
+        ko*: {positur: graes}
+      - tekst: Mangler der en figur, laver skillen figur den i dit eget projekt. Næste explainer får den gratis.
+        trak: {positur: stille}
+        ko1: {positur: kig, udtryk: overrasket}
+        antal: {vis: 0}
+        kamera: {x: 500, y: 560, zoom: 1.6}
+
+  - id: tjek
+    titel: 5 · tjek finder fejlene
+    baggrund: {type: inde, tavle: true}
+    ind: fade
+    tekstplads: hoejre
+    figurer:
+      - {id: ing, figur: ingenioer, x: 280, skala: 1.4}
+      - id: rapport
+        element: sammenlign
+        x: 920
+        y: 360
+        w: 980
+        h: 400
+        titler: ["Første build", "Efter rettelser"]
+        venstre: ["Trin 3: boblen ligger under teksten", "Trin 5: ingen bevægelse", "Scene 4: ingen figurer"]
+        hoejre: ["0 problemer", "0 råd", "Klar til at blive vist"]
+        vis: 0
+    trin:
+      - tekst: Før nogen ser explaineren, kører Claude `tjek`. Den åbner siden i en usynlig browser og går alle trin igennem.
+        ing: {positur: forklar, udtryk: taenksom}
+        rapport: {vis: 0.5}
+      - tekst: "`tjek` finder bobler, der gemmer sig under teksten, figurer, der bliver dækket, og trin, hvor intet bevæger sig."
+        ing: {positur: peg, udtryk: bekymret, siger: "Tre ting at rette."}
+        rapport: {fremhaev: [0]}
+        kamera: {x: 700, y: 360, zoom: 1.3}
+      - tekst: Claude retter YAML-filen og kører igen, til listen er tom. Det tager sekunder og ingen skærmbilleder.
+        rapport: {vis: 1, fremhaev: [0, 1, 2]}
+        ing: {positur: jubel, udtryk: glad, siger: null}
+        kamera: {x: 800, y: 450, zoom: 1}
+
+  - id: seeren
+    titel: 6 · Eleverne scroller
+    baggrund: by
+    ind: panorer
+    tekstplads: auto
+    figurer:
+      - {id: elev, figur: ung, x: 420, skala: 1.5}
+      - {id: tlf, figur: telefon, i: {figur: elev, led: armR2}, y: 30, skala: 0.3}
+      - {id: ven, figur: person, x: 1180, skala: 1.4, flip: true, farver: {skjorte: data4}}
+      - {id: net, element: signal, ved: elev.haand, retning: -90, vis: 0}
+    trin:
+      - tekst: Resultatet er én HTML-fil. Den virker offline, kan sendes rundt og kan lægges op som en Claude-artifact.
+        elev: {positur: hold, udtryk: glad}
+        net: {vis: 1}
+      - tekst: Eleverne scroller, og figurerne bevæger sig med. Piletaster, skydere og quiz virker også på telefonen.
+        elev: {positur: gaa, x: 620, siger: "Nå, sådan regner den!"}
+        net: {vis: 0}
+      - tekst: Trykker man ▶ Auto, scroller siden selv, og hvert trin bliver stående, så længe det tager at læse det.
+        ven: {positur: vink, udtryk: begejstret, siger: "Send den til mig!"}
+        elev: {positur: peg, siger: null}
+
+  - id: proev
+    titel: 7 · Prøv selv
+    baggrund: flad
+    ind: fade
+    tekstplads: venstre
+    figurer:
+      - {id: sara, figur: person2, x: 760, skala: 1.4}
+      - {id: tid, element: taeller, x: 1250, y: 300, vaerdi: "=minutter", decimaler: 1, enhed: min., etiket: "med ▶ Auto"}
+      - {id: ur, element: maaler, x: 1250, y: 640, r: 130, min: 0, max: 40, vaerdi: "=trin", etiket: trin}
+    trin:
+      - tekst: "En explainer med {trin} trin og cirka {ord} ord pr. trin tager {fmt(minutter, 1)} minutter med ▶ Auto. Prøv at skrue på antallet."
+        widget: {type: skyder, var: trin, min: 6, max: 40, etiket: "Antal trin"}
+        sara: {positur: forklar, udtryk: glad}
+        tid: {effekt: pulser}
+      - tekst: Til sidst et lille spørgsmål. Hvad skriver Claude, når den laver en explainer?
+        sara: {positur: taenk, udtryk: taenksom}
+        tid: {effekt: ingen}
+        widget:
+          type: quiz
+          id: hvad
+          spoergsmaal: Hvad skriver Claude?
+          svar: ["SVG-tegninger og JavaScript", "En kort YAML-fil", "Et færdigt videoklip"]
+          rigtigt: 2
+          forklaring: Claude skriver kun YAML. Motoren tegner, animerer og tjekker resten.
+          reaktion: {figur: sara, rigtig: jubel, forkert: skuldertraek}

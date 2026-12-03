@@ -7,6 +7,16 @@ import { renderFigure, joints as figJoints } from './figure.js';
 import { ELEMENTS } from './elements.js';
 import { blendPoses } from './pose.js';
 import { r2 } from './util.js';
+import { stripRefs } from './refs.js';
+import { effect } from './effects.js';
+
+// farver: {skjorte: data4} på en figur bytter farvenøgler for kun den instans.
+export function instanceSkin(skin, farver) {
+  if (!farver) return skin;
+  const f = { ...skin.farver };
+  for (const k in farver) f[k] = skin.farver[farver[k]];
+  return { ...skin, farver: f };
+}
 
 export function buildActor(actor, lib, skin, pre) {
   const p = `${pre}${actor.id}:`;
@@ -17,13 +27,16 @@ export function buildActor(actor, lib, skin, pre) {
     inst.rig = lib.rigs[inst.fig.rig];
     inst.joints = figJoints(inst.fig);
     inst.last.ex = 'glad';
-    inner = renderFigure(inst.fig, skin, p);
+    inner = renderFigure(inst.fig, instanceSkin(skin, actor.farver), p);
   } else {
     inst.el = ELEMENTS[actor.element];
     // Parametre med udtryk ("=...") kendes først ved kørsel: tegn med standardværdien, og lad
     // første billede tegne elementet om, hvis udtrykket giver noget andet.
     const p0 = { ...inst.el.params, ...actor.base };
-    for (const k in p0) if (typeof p0[k] === 'string' && p0[k][0] === '=') p0[k] = inst.el.params[k];
+    for (const k in p0) {
+      if (typeof p0[k] === 'string' && p0[k][0] === '=') p0[k] = inst.el.params[k];
+      else p0[k] = stripRefs(p0[k]);
+    }
     inst.shape = shapeKey(p0, inst.el.params);
     inner = inst.el.render(p0, skin, p);
   }
@@ -54,10 +67,11 @@ export function blink(t, seed) {
   return u < 0.12 ? 0.15 : 1;
 }
 
-export function actorTransform(s, t, bob) {
+export function actorTransform(s, t, bob, fx = '') {
   const flip = s.flip ? -1 : 1;
   const y = s.y + (bob || 0) * s.skala + (s.svaev ? Math.sin(t * 1.6 + s.x * 0.01) * s.svaev : 0);
   let tr = `translate(${r2(s.x)},${r2(y)})`;
+  if (fx) tr += ` ${fx.trim()}`;
   if (s.rot) tr += ` rotate(${r2(s.rot)})`;
   if (s.skx) tr += ` skewX(${r2(s.skx)})`;
   return `${tr} scale(${r2(s.skala * flip)},${r2(s.skala * s.sy)})`;
@@ -97,8 +111,9 @@ export function applyActor(inst, refs, s, t, ctx, seed = 0) {
     }
     inst.el.update(refs, s, t, { vars: ctx.vars, skin: ctx.skin, pre: inst.pre, cache: inst.cache });
   }
-  setA(refs[`${inst.pre}root`], 'transform', (ctx.prefix || '') + actorTransform(s, t, bob));
-  setA(refs[`${inst.pre}root`], 'opacity', r2(s.alpha));
+  const [fx, fa] = effect(s.effekt, t, inst.fig ? (-inst.fig.hoejde / 2) * s.skala : 0);
+  setA(refs[`${inst.pre}root`], 'transform', (ctx.prefix || '') + actorTransform(s, t, bob, fx));
+  setA(refs[`${inst.pre}root`], 'opacity', r2(s.alpha * fa));
 }
 
 // Punkt i verden for en aktørs anker (fx "mund" til talebobler).

@@ -143,8 +143,10 @@ scener:
         linjer: ["Fabrikkerne bruger 1-2 % af al verdens energi"]
         str: 24
         vis: 0
+      - {id: ing, figur: ingenioer, x: 1430, y: 700, skala: 1.5, flip: true}
     trin:
       - tekst: Kløverens bakterier kan ikke lave kvælstof nok til hele verdens marker. Derfor har vi bygget fabrikker, der gør det samme.
+        ing: {ind: hoejre, positur: forklar, siger: "Velkommen til fabrikken!"}
       - tekst: "Fabrikken tager **N₂ fra luften** og brint (**H₂**). Brinten hentes typisk fra naturgas."
         kamera: {x: 500, zoom: 1.6}
       - tekst: Ved høj varme og højt tryk rives atomerne fra hinanden og sættes sammen på en ny måde.
@@ -152,19 +154,22 @@ scener:
         overgang: 0.95
         kamera: {x: 800, zoom: 1}
         reak: {t: 0.55}
+        ing: {positur: peg, udtryk: begejstret}
       - tekst: "Ud kommer **ammoniak (NH₃)**, grundstenen i næsten al kunstgødning. Kunstgødning er altså lavet af luft."
         overgang: 0.9
         reak: {t: 1}
+        ing: {positur: jubel}
       - tekst: Det kræver til gengæld masser af energi. Gødning er dyr, både for Bo og for klimaet.
         kamera: {y: 560}
         info: {vis: 1}
+        ing: {positur: skuldertraek, udtryk: bekymret}
 
   # ---------------------------------------------------------------- 4
   - id: jorden
     titel: 4 · I jorden bliver det til nitrat
     baggrund: jordprofil
     tekstplads: venstre
-    kamera: {x: 960, y: 440, zoom: 1.15}
+    kamera: {x: 800, y: 440, zoom: 1.15}
     figurer:
       - {id: hv1, figur: hvede, x: 1040, y: 262, skala: 2.4, positur: vind}
       - {id: hv2, figur: hvede, x: 1260, y: 262, skala: 2.6, positur: vind}
@@ -291,6 +296,8 @@ scener:
         c6: {y: 1070}
         t_nit: {vis: 1}
       - tekst: Nitrat i vandløb og fjorde virker også som gødning for alger. De bruger ilten i vandet, så fisk og bunddyr kan dø.
+        overgang: 0.9
+        c*: {x: 1500, ud: hoejre}
 
   # ---------------------------------------------------------------- 7
   - id: lattergas

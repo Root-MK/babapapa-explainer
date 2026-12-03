@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "maskine",
  "beskrivelse": "Bugseret marksprøjte set fra siden: tank på hjul med bom bagpå. Stil den bag traktoren (x - 150).",
+ "description_en": "Towed field sprayer seen from the side: a tank on wheels with a boom at the back. Put it behind the tractor (x - 150).",
  "hoejde": 110,
  "ankre": {
   "top": [

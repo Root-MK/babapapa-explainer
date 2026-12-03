@@ -3,6 +3,7 @@
  "kategori": "ting",
  "rig": "ingen",
  "beskrivelse": "Elpære. Læg elementet ring eller signal ved ankeret lys, når den lyser. Ankre: lys (glasset) og sokkel.",
+ "description_en": "Light bulb. Put the element ring or signal at the anchor lys when it is on. Anchors: lys (the glass) and sokkel (the base).",
  "hoejde": 130,
  "ankre": {
   "top": [

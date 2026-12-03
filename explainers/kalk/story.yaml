@@ -78,18 +78,19 @@ scener:
       - {id: eks4, element: tekst, tekst: "sæbe 10", x: 1010, y: 596, str: 26, vis: 0}
       - {id: hplus, element: prikker, x: 500, y: 640, gitter: [10, 4, 600, 190], froe: 5, form: prik, nummer: false, farve: data1, r: 13, vis: "=hvis"}
       - {id: hlabel, element: tekst, tekst: "H⁺-ioner i en dråbe jordvand", x: 800, y: 860, str: 26, vis: 0}
+      - {id: mette, figur: raadgiver, x: 1470, y: 780, skala: 1.3, flip: true, positur: forklar}
     trin:
       - tekst: "pH er en skala fra **0 til 14**. Midt på, ved 7, er det **neutralt** som rent vand. Under 7 er det **surt**, og over 7 er det **basisk**."
       - tekst: Et par kendte eksempler. Citronsaft er meget sur, og sæbevand er basisk. Selv regnvand er en smule surt.
-        eks1: {vis: 1}
-        eks2: {vis: 1}
-        eks3: {vis: 1}
-        eks4: {vis: 1}
+        eks*: {vis: 1}
+        mette: {positur: peg, udtryk: glad}
       - tekst: "Surt betyder, at der er mange **H⁺-ioner**: bittesmå syre-partikler. Træk i skyderen og se, hvor mange der er."
         hlabel: {vis: 1}
+        mette: {positur: tael, udtryk: begejstret}
         widget: {type: skyder, var: ph, min: 3, max: 9, trin: 0.1, etiket: "pH", decimaler: 1}
       - tekst: "Skalaen er snedig: **én enhed lavere pH betyder ti gange flere H⁺**. Bos jord med pH 5,2 er altså cirka 20 gange surere end jord med pH 6,5."
         hlabel: {vis: 1}
+        mette: {positur: taenk, udtryk: taenksom}
 
   # ---------------------------------------------------------------- 3
   - id: forsurer
@@ -148,6 +149,7 @@ scener:
       - {id: co2, element: molekyle, formel: CO2, x: 1170, y: 510, r: 24, vis: 0}
       - {id: maal, element: taeller, x: 1400, y: 300, vaerdi: 5.2, decimaler: 1, etiket: "pH", str: 72, farve: data1, vis: 0}
       - {id: maal2, element: taeller, x: 1400, y: 300, vaerdi: 5.2, decimaler: 1, etiket: "pH", str: 72, farve: data5, vis: 0}
+      - {id: bo, figur: landmand, x: 170, y: 820, skala: 1.4}
     trin:
       - tekst: "**Kalk** er knust kalksten. Kemisk hedder det **calciumcarbonat**, CaCO₃. Det er det samme stof som kridt og muslingeskaller."
       - tekst: Her er Bos sure jord set helt tæt på. Den er fuld af H⁺.
@@ -156,9 +158,11 @@ scener:
         hp: {vis: 1}
         hptekst: {vis: 1}
         maal: {vis: 1}
+        bo: {positur: peg, udtryk: bekymret}
       - tekst: Bo spreder kalk ud over marken. Regnen opløser det langsomt, og det siver ned i jorden.
         overgang: 0.9
         drys: {vis: 1, y: 640}
+        bo: {positur: baer, udtryk: neutral}
       - tekst: "Carbonat-delen af kalken **griber to H⁺ ad gangen**. Sammen bliver de til vand (H₂O) og kuldioxid (CO₂). Syren er væk."
         overgang: 0.9
         formel: {vis: 1}
@@ -166,10 +170,12 @@ scener:
         drys: {vis: 0.25}
         vand: {vis: 1, x: 640}
         co2: {vis: 1, x: 900}
+        bo: {positur: taenk, udtryk: taenksom}
       - tekst: CO₂ forsvinder op i luften, og **calcium** bliver i jorden som næring. Færre H⁺ betyder højere pH.
         co2: {y: 260, x: 1100}
         maal: {vaerdi: 6.5, vis: 0}
-        maal2: {vaerdi: 6.5, vis: 1}
+        maal2: {vaerdi: 6.5, vis: 1, effekt: pulser}
+        bo: {positur: jubel, udtryk: begejstret}
 
   # ---------------------------------------------------------------- 5
   - id: kalkning

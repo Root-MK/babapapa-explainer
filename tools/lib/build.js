@@ -6,10 +6,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseYaml } from './yaml.js';
 import { loadRegistry, pickData } from './registry.js';
+import { roots } from './roots.js';
+import { readVersion } from './version.js';
+import { koordText } from './koord.js';
 import { validateRegistry } from './validate.js';
 import { normalizeStory } from '../../engine/story.js';
 import { CSS } from '../../engine/css.js';
-import { esc } from '../../engine/util.js';
+import { esc, setLang } from '../../engine/util.js';
+import { m } from '../../engine/messages.js';
+import { ui } from '../../engine/i18n.js';
 
 const IMPORT = /^import\s*\{([^}]*)\}\s*from\s*'\.\/([\w-]+)\.js';?\s*$/;
 
@@ -72,47 +77,54 @@ export function bundle(engineDir, entries) {
 }
 
 export function storyFile(root, name) {
-  return path.join(root, 'explainers', name, 'story.yaml');
+  return path.join(roots(root).project, 'explainers', name, 'story.yaml');
 }
 
-export function loadStory(root, name, reg) {
+// lang: beskedernes sprog (sprog=en eller BABAPAPA_LANG). Uden det følger de historien.
+export function loadStory(r, name, reg, lang) {
+  setLang(lang || 'da');
+  const root = roots(r).project;
   const file = storyFile(root, name);
-  if (!fs.existsSync(file)) return { errors: [`Fandt ikke ${path.relative(root, file)}. Opret den med: npm run new -- ${name}`] };
+  if (!fs.existsSync(file)) return { errors: [m('notFound', path.relative(root, file), name)] };
   let raw;
   try {
     raw = parseYaml(fs.readFileSync(file, 'utf8'));
   } catch (e) {
     return { errors: [`${path.relative(root, file)}: ${e.message}`] };
   }
-  return normalizeStory(raw, reg);
+  return normalizeStory(raw, reg, { lang });
 }
 
-export function pageHtml({ title, description, fontsQuery, script, data, entry }) {
+export function pageHtml({ title, description, fontsQuery, script, data, entry, mount = entry === 'catalog' ? 'mountCatalog' : 'mount', version = '0.0.0', lang = 'da' }) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   // charset står først, så æ, ø og å også vises rigtigt, når filen åbnes direkte fra disken.
+  // Siden har ikke sit eget <html> (artifacts lægger et skelet om), så sproget står på #app,
+  // og runtime sætter det også på roden.
   return `<meta charset="utf-8">
 <title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="${esc(description)}">
+<meta name="generator" content="babapapa-explainer ${esc(version)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fontsQuery}&display=swap">
 <style>${CSS}</style>
-<div id="app" class="app"></div>
-<noscript><p style="padding:16px">Denne explainer kræver JavaScript.</p></noscript>
+<div id="app" class="app" lang="${esc(lang)}"></div>
+<noscript><p style="padding:16px">${esc(ui(lang).noscript)}</p></noscript>
 <script>
 (function () {
 ${script}
-__${entry}.${entry === 'catalog' ? 'mountCatalog' : 'mount'}({ doc: document, win: window }, ${json});
+__${entry}.${mount}({ doc: document, win: window }, ${json});
 })();
 </script>
 `;
 }
 
 export function buildStory(root, name, opts = {}) {
-  const reg = loadRegistry(root);
+  const R = roots(root);
+  const reg = loadRegistry(R);
   const regErrors = validateRegistry(reg);
   if (regErrors.length) return { errors: regErrors };
-  const res = loadStory(root, name, reg);
+  const res = loadStory(R, name, reg, opts.lang);
   if (res.errors.length) return { errors: res.errors };
   const story = res.story;
   if (opts.skin) {
@@ -124,14 +136,18 @@ export function buildStory(root, name, opts = {}) {
     title: story.titel,
     description: story.undertitel || story.titel,
     fontsQuery: reg.skins[story.skin].font.google,
-    script: bundle(path.join(root, 'engine'), ['runtime']),
+    script: bundle(path.join(R.engine, 'engine'), ['runtime']),
     data,
     entry: 'runtime',
+    version: readVersion(R.engine),
+    lang: story.sprog,
   });
-  const out = opts.out || path.join(root, 'dist', `${name}${opts.skin ? `-${opts.skin}` : ''}.html`);
+  const out = opts.out || path.join(R.project, 'dist', `${name}${opts.skin ? `-${opts.skin}` : ''}.html`);
   if (opts.write !== false) {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
+    // Koordinatoversigten ved siden af (se også `babapapa koord`).
+    fs.writeFileSync(out.replace(/\.html$/, '') + '.koord.txt', koordText(story, reg).text);
   }
   return { errors: [], html, out, bytes: Buffer.byteLength(html), story };
 }

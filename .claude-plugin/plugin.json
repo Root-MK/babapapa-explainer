@@ -1,0 +1,21 @@
+{
+  "name": "babapapa-explainer",
+  "displayName": "Babapapa explainer",
+  "version": "0.2.0",
+  "description": "Interaktive, scroll-animerede explainere i papirklip-stil om et hvilket som helst emne. Claude skriver én YAML-fil, motoren tegner, animerer og tjekker.",
+  "author": {
+    "name": "Root-MK",
+    "url": "https://github.com/Root-MK"
+  },
+  "homepage": "https://github.com/Root-MK/babapapa-explainer",
+  "repository": "https://github.com/Root-MK/babapapa-explainer",
+  "license": "MIT",
+  "keywords": [
+    "explainer",
+    "animation",
+    "scrollytelling",
+    "education",
+    "svg",
+    "dansk"
+  ]
+}

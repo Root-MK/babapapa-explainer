@@ -3,6 +3,7 @@
  "kategori": "ting",
  "rig": "ingen",
  "beskrivelse": "Server/datacenter-skab med blinkende lamper. Internet, cloud, data.",
+ "description_en": "Server/data centre cabinet with blinking lights. Internet, cloud, data.",
  "hoejde": 200,
  "ankre": {
   "top": [

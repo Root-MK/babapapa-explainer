@@ -1,0 +1,189 @@
+# The explainer about the engine itself: from one sentence to an animated explainer.
+# The Danish twin is explainers/om-babapapa.
+language: en
+audience: adults
+theme: software
+title: From one sentence to an animated explainer
+subtitle: How a short message to Claude becomes a scroll-animated explanation with figures, quizzes and sliders.
+intro: Sara is a teacher and wants to show her class how a computer chip computes. She has no time to draw. She doesn't need to.
+outro: "**In short:** Claude writes a short YAML file, the engine draws and animates, and `tjek` finds the mistakes before anyone sees them. The result is one HTML file that works offline."
+sources: ["github.com/Root-MK/babapapa-explainer", "docs/en/story-format.md"]
+variables: {steps: 24, words: 30}
+compute: {minutes: steps * (2.5 + words / 3.3) / 60}
+
+scenes:
+  - id: sentence
+    title: 1 · One sentence
+    background: {type: indoor, table: true, board: true}
+    caption: auto
+    figures:
+      - {id: sara, figure: person2, x: 380, scale: 2}
+      - {id: pc, figure: laptop, x: 760, y: 520, scale: 1.1}
+      - {id: idea, element: ring, at: pc.skaerm, r: 70, show: 0, color: data3}
+    steps:
+      - text: It starts with one sentence. Sara tells Claude what she wants to explain and who it is for.
+        sara: {pose: point, says: "Make an explainer about how a chip computes. For high school."}
+      - text: Claude only asks if the audience or angle is unclear. Here both are given, so it gets going.
+        sara: {pose: think, expression: thoughtful, says: null}
+        pc: {effect: pulse}
+        idea: {show: 1}
+      - text: Sara's only job is to wait. Just enough time for the coffee to get warm.
+        sara: {pose: rest, expression: happy}
+        idea: {show: 0}
+        camera: {x: 700, zoom: 1.3}
+
+  - id: yaml
+    title: 2 · Claude writes a short file
+    background: flat
+    enter: zoom
+    caption: auto
+    figures:
+      - {id: pc, figure: laptop, x: 330, y: 560, scale: 1.4}
+      - id: file
+        element: box
+        x: 1060
+        y: 380
+        w: 620
+        h: 420
+        title: story.yaml
+        size: 24
+        lines: ["title: How a chip computes", "audience: teens", "figures:", "  - {{id: mia, figure: teen}}", "  - {{id: chip, figure: chip}}", "steps:", "  - mia: {{pose: point}}"]
+        show: 0
+      - {id: write, element: flow, points: [pc.skaerm, file.venstre], route: horizontal, form: pakke, flyd: 0}
+    steps:
+      - text: Claude draws nothing. It writes a short YAML file that says who is in it, what they do and what the text says.
+        pc: {effect: pulse}
+        write: {flyd: 1}
+        file: {show: 1, enter: scale, easing: spring}
+      - text: Every line is a choice, not a drawing. "Mia points" is enough. The engine already knows how an arm points.
+        camera: {x: 1060, y: 380, zoom: 1.4}
+        write: {flyd: 0}
+        pc: {effect: none}
+      - text: Wires and arrows point at things instead of coordinates, like the battery's plus or the chip's left leg. So there is nothing to get wrong.
+        camera: {x: 800, y: 450, zoom: 1}
+        file: {lines: ["title: How a chip computes", "figures:", "  - {{id: bat, figure: battery}}", "  - {{id: chip, figure: chip}}", "  - element: flow", "    points: [bat.plus, chip.left]"]}
+
+  - id: engine
+    title: 3 · The engine draws
+    background: circuitboard
+    enter: pan
+    caption: auto
+    figures:
+      - {id: mia, figure: teen, x: 330, scale: 1.5, alpha: 0}
+      - {id: bat, figure: battery, x: 760, y: 640, scale: 1.2, alpha: 0}
+      - {id: chip, figure: chip, x: 1220, y: 560, scale: 1.6, alpha: 0}
+      - {id: current, element: flow, points: [bat.plus, chip.left], route: elbow, form: elektron, flyd: 0}
+      - {id: bit, element: text, text: "1", repeat: {count: 6, dx: 70, stagger: 0.12}, x: 1050, y: 300, size: 44, show: 0}
+    steps:
+      - text: The engine reads the file and sets up the figures. Mia, the battery and the chip already exist, so they walk straight in.
+        mia: {alpha: 1, enter: left, pose: wave}
+        bat: {alpha: 1, enter: up, delay: 0.2}
+        chip: {alpha: 1, enter: scale, easing: spring, delay: 0.4}
+      - text: The current runs from the battery's plus to the chip's leg, because the file said so. Nobody worked out a single point.
+        current: {flyd: 1}
+        chip: {effect: pulse, expression: excited}
+      - text: Rows of identical things take one line, here six ones that pop up one by one.
+        bit*: {show: 1}
+        mia: {pose: point, expression: happy, says: "Ones and zeros!"}
+        camera: {x: 900, y: 420, zoom: 1.15}
+
+  - id: reuse
+    title: 4 · Figures are reused
+    background: {type: field, sun: false}
+    enter: fade
+    caption: auto
+    figures:
+      - {id: cow, figure: cow, x: 300, repeat: {count: 3, dx: 170, stagger: 0.15}, alpha: 0}
+      - {id: trac, figure: tractor, x: 1050, scale: 1.2, alpha: 0}
+      - {id: sun, figure: sun, x: 1350, y: 200, scale: 0.8}
+      - {id: count, element: counter, x: 800, y: 260, value: 120, unit: figures, label: "in the registry, ready to use", show: 0}
+    steps:
+      - text: Each figure is drawn and rigged once. After that it can walk, point, cheer and change expression in every explainer.
+        cow*: {alpha: 1, enter: left, pose: walk}
+        sun: {effect: pulse}
+      - text: The registry has 120 figures, from cows and tractors to databases, firewalls and containers.
+        count: {show: 1, enter: up}
+        trac: {alpha: 1, enter: right, pose: drive}
+        cow*: {pose: graze}
+      - text: If a figure is missing, the figure skill makes it in your own project. The next explainer gets it for free.
+        trac: {pose: still}
+        cow1: {pose: kig, expression: surprised}
+        count: {show: 0}
+        camera: {x: 500, y: 560, zoom: 1.6}
+
+  - id: check
+    title: 5 · tjek finds the mistakes
+    background: {type: indoor, board: true}
+    enter: fade
+    caption: right
+    figures:
+      - {id: eng, figure: ingenioer, x: 280, scale: 1.4}
+      - id: report
+        element: compare
+        x: 920
+        y: 360
+        w: 980
+        h: 400
+        titles: ["First build", "After fixes"]
+        left: ["Step 3: bubble under the text", "Step 5: nothing moves", "Scene 4: no figures"]
+        right: ["0 problems", "0 advice", "Ready to be shown"]
+        show: 0
+    steps:
+      - text: Before anyone sees the explainer, Claude runs `tjek`. It opens the page in an invisible browser and goes through every step.
+        eng: {pose: explain, expression: thoughtful}
+        report: {show: 0.5}
+      - text: "`tjek` finds bubbles hiding under the text, figures that get covered and steps where nothing moves."
+        eng: {pose: point, expression: worried, says: "Three things to fix."}
+        report: {highlight: [0]}
+        camera: {x: 700, y: 360, zoom: 1.3}
+      - text: Claude fixes the YAML file and runs it again until the list is empty. It takes seconds and no screenshots.
+        report: {show: 1, highlight: [0, 1, 2]}
+        eng: {pose: celebrate, expression: happy, says: null}
+        camera: {x: 800, y: 450, zoom: 1}
+
+  - id: viewers
+    title: 6 · The class scrolls
+    background: city
+    enter: pan
+    caption: auto
+    figures:
+      - {id: kid, figure: teen, x: 420, scale: 1.5}
+      - {id: phone, figure: phone, attach: {figure: kid, joint: armR2}, y: 30, scale: 0.3}
+      - {id: friend, figure: person, x: 1180, scale: 1.4, flip: true, colors: {skjorte: data4}}
+      - {id: net, element: signal, at: kid.haand, retning: -90, show: 0}
+    steps:
+      - text: The result is one HTML file. It works offline, can be passed around and can be published as a Claude artifact.
+        kid: {pose: hold, expression: happy}
+        net: {show: 1}
+      - text: The students scroll, and the figures move along. Arrow keys, sliders and quizzes work on phones too.
+        kid: {pose: walk, x: 620, says: "So that's how it computes!"}
+        net: {show: 0}
+      - text: Press ▶ Auto and the page scrolls by itself, holding each step as long as it takes to read.
+        friend: {pose: wave, expression: excited, says: "Send it to me!"}
+        kid: {pose: point, says: null}
+
+  - id: try
+    title: 7 · Try it
+    background: flat
+    enter: fade
+    caption: left
+    figures:
+      - {id: sara, figure: person2, x: 760, scale: 1.4}
+      - {id: time, element: counter, x: 1250, y: 300, value: "=minutes", decimals: 1, unit: min, label: "with ▶ Auto"}
+      - {id: dial, element: maaler, x: 1250, y: 640, r: 130, min: 0, max: 40, value: "=steps", label: steps}
+    steps:
+      - text: "An explainer with {steps} steps and about {words} words per step takes {fmt(minutes, 1)} minutes with ▶ Auto. Try changing the number."
+        widget: {type: slider, var: steps, min: 6, max: 40, label: "Number of steps"}
+        sara: {pose: explain, expression: happy}
+        time: {effect: pulse}
+      - text: One last question. What does Claude write when it makes an explainer?
+        sara: {pose: think, expression: thoughtful}
+        time: {effect: none}
+        widget:
+          type: quiz
+          id: what
+          question: What does Claude write?
+          answers: ["SVG drawings and JavaScript", "A short YAML file", "A finished video clip"]
+          correct: 2
+          explanation: Claude only writes YAML. The engine draws, animates and checks the rest.
+          reaction: {figure: sara, correct: celebrate, wrong: shrug}

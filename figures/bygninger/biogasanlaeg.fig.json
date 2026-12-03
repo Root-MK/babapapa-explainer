@@ -3,6 +3,7 @@
  "kategori": "bygninger",
  "rig": "ingen",
  "beskrivelse": "Biogasanlæg med to grønne gaskupler og en rådnetank.",
+ "description_en": "Biogas plant with two green gas domes and a digester tank.",
  "hoejde": 190,
  "ankre": {
   "top": [

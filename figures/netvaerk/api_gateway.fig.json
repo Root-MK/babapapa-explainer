@@ -1,0 +1,151 @@
+{
+ "navn": "api_gateway",
+ "kategori": "netvaerk",
+ "rig": "maskine",
+ "beskrivelse": "API-gateway, fx Azure API Management eller Kong: billetbod med bom, der tjekker nøgler og kvoter. Bommen går op med positur foldet og ned med stille.",
+ "description_en": "API gateway such as Azure API Management or Kong: a toll booth with a barrier that checks keys and quotas. The barrier goes up with pose foldet and down with stille.",
+ "hoejde": 150,
+ "ankre": {
+  "top": [
+   0,
+   -150
+  ],
+  "venstre": [
+   -110,
+   -55
+  ],
+  "hoejre": [
+   115,
+   -62
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -110,
+    -110,
+    80,
+    110,
+    6
+   ],
+   "c": "mur"
+  },
+  {
+   "poly": [
+    -118,
+    -106,
+    -70,
+    -150,
+    -22,
+    -106
+   ],
+   "c": "tag"
+  },
+  {
+   "rect": [
+    -98,
+    -92,
+    56,
+    40,
+    4
+   ],
+   "c": "rude"
+  },
+  {
+   "rect": [
+    -98,
+    -40,
+    56,
+    8,
+    3
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -24,
+    -70,
+    18,
+    70,
+    4
+   ],
+   "c": "metal2"
+  },
+  {
+   "id": "arm",
+   "o": [
+    -15,
+    -62
+   ],
+   "indhold": [
+    {
+     "rect": [
+      0,
+      -7,
+      128,
+      14,
+      7
+     ],
+     "c": "hvid"
+    },
+    {
+     "rect": [
+      14,
+      -7,
+      16,
+      14,
+      2
+     ],
+     "c": "data1",
+     "ns": true
+    },
+    {
+     "rect": [
+      46,
+      -7,
+      16,
+      14,
+      2
+     ],
+     "c": "data1",
+     "ns": true
+    },
+    {
+     "rect": [
+      78,
+      -7,
+      16,
+      14,
+      2
+     ],
+     "c": "data1",
+     "ns": true
+    },
+    {
+     "rect": [
+      110,
+      -7,
+      16,
+      14,
+      2
+     ],
+     "c": "data1",
+     "ns": true
+    },
+    {
+     "circle": [
+      0,
+      0,
+      9
+     ],
+     "c": "metal2"
+    }
+   ]
+  }
+ ]
+}
