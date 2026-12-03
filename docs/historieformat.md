@@ -16,6 +16,8 @@ Fejl i historien vises på dansk med forslag ("mente du ...?") både i `build` o
 | nøgle | betydning |
 |---|---|
 | `titel` | Sidens titel (krævet) |
+| `maalgruppe` | `boern`, `unge`, `voksne` eller `fagfolk`. Styrer tekstgrænsen i råd (25/35/45/60 ord pr. trin) og bør styre sprog og dybde |
+| `tema` | Frit ord om området (fx `elektronik`, `biologi`, `økonomi`). Til planlægning og overblik |
 | `undertitel` | Én sætning under titlen |
 | `intro` | Tekst over første scene (markdown: `**fed**`, `*kursiv*`, tom linje = nyt afsnit) |
 | `afslutning` | Tekst efter sidste scene |
@@ -30,7 +32,8 @@ Fejl i historien vises på dansk med forslag ("mente du ...?") både i `build` o
 ```yaml
 - id: marken            # bruges i navigation; skal være unik
   titel: 1 · Bos mark   # vises som lille overskrift over første tekst
-  baggrund: mark        # mark, kort, jordprofil, flad, rum, stald  (se figures/KATALOG.md)
+  baggrund: flad        # flad (standard), inde, by, printplade, kyst, rum, mark, stald, jordprofil, kort
+                        # (se figures/KATALOG.md); med indstillinger: {type: inde, bord: true, tavle: true}
                         # jordprofil med grundvand: {type: jordprofil, grundvand: 1080}
                         # i jordprofil ligger jordoverfladen ved y 262 (mark: y 700)
   tekstplads: bund      # bund (standard), top, venstre, hoejre
@@ -180,4 +183,14 @@ Seeren scroller, eller bruger piletasterne ↓ → / ↑ ← (også PageDown, Pa
 
 ## Ny figur eller nyt element?
 
-Mangler der en figur, så lav den i registret (se `docs/ny-figur.md`). Så kan den bruges i alle fremtidige explainere. Mangler der en hel type grafik (et nyt diagram eller kort), så er det et nyt element i `engine/elements.js` med test og katalogeksempel.
+Mangler der en figur, så lav den i registret (se `docs/ny-figur.md`). Så kan den bruges i alle fremtidige explainere.
+
+Mangler der en hel type grafik, så tjek først de generelle elementer: `flow` (alt der strømmer langs en rute: strøm, vand, blod, data, varme), `boelge` (lyd, lys, radio), `maaler`, `skala`, `taeller`, `soejler`, `kurve`, `kredsloeb`, `pil`, `boks`. Er der stadig noget, der mangler, er det et nyt element i `engine/elements.js` med test og katalogeksempel. Det laves af den, der vedligeholder motoren, ikke midt i en explainer.
+
+## Råd (lint)
+
+`npm run build` og `npm run tjek` giver råd, der ikke stopper buildet, men som skal rettes, før en explainer er god:
+
+- `maalgruppe` mangler, eller et trin har flere ord end målgruppen tåler.
+- En scene har ingen figurer (kun elementer). Giv den en skuespiller.
+- Et trin ændrer intet i billedet (ingen figur, intet element, intet kamera, ingen widget).

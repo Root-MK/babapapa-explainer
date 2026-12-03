@@ -138,7 +138,7 @@ test('katalog: markdown og html', () => {
   const md = catalogMarkdown(reg);
   assert.match(md, /`landmand` \(rig: menneske, ansigt/);
   assert.match(md, /## Elementer/);
-  assert.match(md, /- `rum`\n/);
+  assert.match(md, /- `rum`: /);
   const dir = tmpRepo();
   const r = buildCatalog(dir);
   assert.deepEqual(r.errors, []);
@@ -147,7 +147,7 @@ test('katalog: markdown og html', () => {
   fs.writeFileSync(path.join(dir, 'poses', 'menneske.json'), '{"rig":"menneske","led":"x","positurer":{}}');
   assert.ok(buildCatalog(dir).errors.length > 0);
   const noAnchors = { ...reg, figures: { s: { navn: 's', kategori: 'x', rig: 'ingen', hoejde: 1, ankre: {}, beskrivelse: 'b', dele: [{ rect: [0, 0, 1, 1] }] } } };
-  assert.match(catalogMarkdown(noAnchors), /`s` \(rig: ingen, højde 1\): b/);
+  assert.match(catalogMarkdown(noAnchors), /`s` \(rig: ingen, højde 1, ankre: ingen\): b/);
 });
 
 test('dev-server bygger, viser fejl og melder version', async () => {

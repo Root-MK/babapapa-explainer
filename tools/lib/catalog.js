@@ -38,14 +38,14 @@ export function catalogMarkdown(reg) {
       L.push(`### ${cat}`);
     }
     const anchors = Object.keys(f.ankre).join(', ');
-    L.push(`- \`${f.navn}\` (rig: ${f.rig}${hasFace(f) ? ', ansigt' : ''}, højde ${f.hoejde}${anchors ? `, ankre: ${anchors}` : ''}): ${f.beskrivelse}`);
+    L.push(`- \`${f.navn}\` (rig: ${f.rig}${hasFace(f) ? ', ansigt' : ''}, højde ${f.hoejde}, ankre: ${anchors || 'ingen'}): ${f.beskrivelse}`);
   }
   L.push('');
   L.push('## Elementer');
   for (const [n, e] of Object.entries(ELEMENTS)) L.push(`- \`${n}\`: ${e.beskrivelse} Parametre: ${Object.entries(e.params).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(', ')}`);
   L.push('');
   L.push('## Baggrunde');
-  for (const [n, b] of Object.entries(BACKGROUNDS)) L.push(`- \`${n}\`${Object.keys(b.params).length ? ` (${Object.entries(b.params).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(', ')})` : ''}`);
+  for (const [n, b] of Object.entries(BACKGROUNDS)) L.push(`- \`${n}\`${Object.keys(b.params).length ? ` (${Object.entries(b.params).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(', ')})` : ''}: ${b.beskrivelse}`);
   L.push('');
   return L.join('\n');
 }

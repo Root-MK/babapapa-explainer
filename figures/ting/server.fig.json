@@ -1,0 +1,229 @@
+{
+ "navn": "server",
+ "kategori": "ting",
+ "rig": "ingen",
+ "beskrivelse": "Server/datacenter-skab med blinkende lamper. Internet, cloud, data.",
+ "hoejde": 200,
+ "ankre": {
+  "top": [
+   0,
+   -200
+  ],
+  "front": [
+   0,
+   -100
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -60,
+    -200,
+    120,
+    200,
+    10
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -50,
+    -188,
+    100,
+    30,
+    5
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -36,
+    -173,
+    4
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -24,
+    -173,
+    4
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    0,
+    -176,
+    40,
+    6,
+    3
+   ],
+   "c": "blaek",
+   "o": 0.5,
+   "ns": true
+  },
+  {
+   "rect": [
+    -50,
+    -150,
+    100,
+    30,
+    5
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -36,
+    -135,
+    4
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -24,
+    -135,
+    4
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    0,
+    -138,
+    40,
+    6,
+    3
+   ],
+   "c": "blaek",
+   "o": 0.5,
+   "ns": true
+  },
+  {
+   "rect": [
+    -50,
+    -112,
+    100,
+    30,
+    5
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -36,
+    -97,
+    4
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -24,
+    -97,
+    4
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    0,
+    -100,
+    40,
+    6,
+    3
+   ],
+   "c": "blaek",
+   "o": 0.5,
+   "ns": true
+  },
+  {
+   "rect": [
+    -50,
+    -74,
+    100,
+    30,
+    5
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -36,
+    -59,
+    4
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -24,
+    -59,
+    4
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    0,
+    -62,
+    40,
+    6,
+    3
+   ],
+   "c": "blaek",
+   "o": 0.5,
+   "ns": true
+  },
+  {
+   "rect": [
+    -50,
+    -36,
+    100,
+    30,
+    5
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -36,
+    -21,
+    4
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -24,
+    -21,
+    4
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    0,
+    -24,
+    40,
+    6,
+    3
+   ],
+   "c": "blaek",
+   "o": 0.5,
+   "ns": true
+  }
+ ]
+}

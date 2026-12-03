@@ -113,6 +113,25 @@
     "atomCl": "#6fae5a",
     "atomS": "#e0b93c",
     "atomMg": "#9fb7a0",
-    "atomP": "#e08a3c"
+    "atomP": "#e08a3c",
+    "plade": "#4f8a6b",
+    "plade2": "#3e7259",
+    "kobber": "#d9a05b",
+    "stroem": "#f2c94c",
+    "varme": "#e07a5f",
+    "kulde": "#7fb7d9",
+    "vaeg": "#ebe3d4",
+    "vaeg2": "#d9cfbc",
+    "gulv": "#c2a27c",
+    "bygning": "#c9bfae",
+    "bygning2": "#a8b3bd",
+    "vindue": "#f6e7b0",
+    "sand": "#ecd9a8",
+    "hav": "#6fa9c4",
+    "hav2": "#4f8aa8",
+    "vej": "#8d8a84",
+    "jakke": "#5f86a8",
+    "haar2": "#d8b26a",
+    "graa": "#d6d3cc"
   }
 }

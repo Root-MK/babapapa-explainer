@@ -10,6 +10,7 @@ import { startDev } from './dev.js';
 import { newStory, newFigure } from './scaffold.js';
 import { installSkills } from './install.js';
 import fs from 'node:fs';
+import { lintStory } from './lint.js';
 
 export function parseArgs(argv) {
   const pos = [];
@@ -49,6 +50,8 @@ export async function run(cmd, argv, io = console, root = process.cwd()) {
     const r = buildStory(root, pos[0], { skin: flags.skin, out: flags.ud });
     if (r.errors.length) return fail(io, r.errors);
     io.log(`Bygget: ${path.relative(root, r.out)} (${Math.round(r.bytes / 1024)} KB)`);
+    const raad = lintStory(r.story);
+    if (raad.length) io.log([`${raad.length} råd (ret dem, før du leverer):`, ...raad.map((x) => `  - ${x}`)].join(String.fromCharCode(10)));
     return 0;
   }
   if (cmd === 'validate') {

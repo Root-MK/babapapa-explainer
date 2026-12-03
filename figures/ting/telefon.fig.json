@@ -1,0 +1,148 @@
+{
+ "navn": "telefon",
+ "kategori": "ting",
+ "rig": "ingen",
+ "beskrivelse": "Smartphone med skærm og apps. Ankre: skaerm.",
+ "hoejde": 150,
+ "ankre": {
+  "top": [
+   0,
+   -150
+  ],
+  "skaerm": [
+   0,
+   -78
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -40,
+    -150,
+    80,
+    150,
+    14
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -34,
+    -140,
+    68,
+    124,
+    6
+   ],
+   "c": "himmel1",
+   "ns": true
+  },
+  {
+   "rect": [
+    -26,
+    -130,
+    14,
+    14,
+    4
+   ],
+   "c": "data1",
+   "ns": true
+  },
+  {
+   "rect": [
+    -6,
+    -130,
+    14,
+    14,
+    4
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    14,
+    -130,
+    14,
+    14,
+    4
+   ],
+   "c": "data3",
+   "ns": true
+  },
+  {
+   "rect": [
+    -26,
+    -108,
+    14,
+    14,
+    4
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    -6,
+    -108,
+    14,
+    14,
+    4
+   ],
+   "c": "data5",
+   "ns": true
+  },
+  {
+   "rect": [
+    14,
+    -108,
+    14,
+    14,
+    4
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    -26,
+    -86,
+    14,
+    14,
+    4
+   ],
+   "c": "data1",
+   "ns": true
+  },
+  {
+   "rect": [
+    -6,
+    -86,
+    14,
+    14,
+    4
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    14,
+    -86,
+    14,
+    14,
+    4
+   ],
+   "c": "data3",
+   "ns": true
+  },
+  {
+   "circle": [
+    0,
+    -8,
+    4
+   ],
+   "c": "metal",
+   "ns": true
+  }
+ ]
+}

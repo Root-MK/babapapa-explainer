@@ -133,5 +133,5 @@ export function buildStory(root, name, opts = {}) {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
   }
-  return { errors: [], html, out, bytes: Buffer.byteLength(html) };
+  return { errors: [], html, out, bytes: Buffer.byteLength(html), story };
 }

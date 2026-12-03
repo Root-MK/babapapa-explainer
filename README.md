@@ -1,6 +1,6 @@
 # Babapapa anim-explainer
 
-En lokal motor til interaktive, scroll-animerede explainere. Den bruger genbrugelige, riggede figurer i en flad, landbrugsfaglig tegnestil. En historie er én YAML-fil, og resultatet er én selvstændig HTML-fil, der virker lokalt, kan sendes rundt og kan publiceres direkte som Claude-artifact.
+En lokal motor til interaktive, scroll-animerede explainere. Den bruger genbrugelige, riggede figurer i en flad, venlig papirklip-stil og kan forklare alt fra computerchips og hjertet til renter og landbrug. En historie er én YAML-fil, og resultatet er én selvstændig HTML-fil, der virker lokalt, kan sendes rundt og kan publiceres direkte som Claude-artifact.
 
 Computeren laver det tunge arbejde: tegning, animation, overgange, kamera, bobler, widgets og validering. Derfor skal en AI (eller et menneske) kun skrive en kort YAML-fil.
 
@@ -26,10 +26,10 @@ npm run install-skills                      # installér Claude-skills globalt (
 | mappe | indhold |
 |---|---|
 | `engine/` | Motoren (rene ES-moduler, ingen afhængigheder): figurer, rigs, ansigter, skind, baggrunde, elementer, tidslinje, runtime |
-| `figures/` | Figurregistret (40+ figurer i kategorier) og det autogenererede `KATALOG.md` |
+| `figures/` | Figurregistret (60+ figurer: personer, ting og elektronik, dyr, maskiner, bygninger, planter, natur) og det autogenererede `KATALOG.md` |
 | `poses/` | Rigs og positurer: menneske, firbenet, fugl, maskine, flyver, plante, orm |
 | `skins/` | `papirklip` (standard) og `nattemark` (backup) |
-| `explainers/` | Historier. `praecisionssproejtning` er den første serie |
+| `explainers/` | Eksempler: kemi (fotosyntese, forbrænding, salt, biogas, kalk, kvælstof), landbrug (præcisionssprøjtning) og software (motor-2) |
 | `tools/` | Byg, dev-server, katalog, validering, skabeloner og installation af skills. `tools/browser/` er en lille Chrome DevTools-klient til tjek, ark og måling (testes ved brug, ikke i coverage) |
 | `skill/` | Claude-skills: `explainer` (lav en explainer) og `figur` (udvid registret) |
 | `docs/` | Formater: historie, figur, skind og ny figur |
@@ -44,7 +44,7 @@ npm run install-skills                      # installér Claude-skills globalt (
 
 ## Med Claude
 
-Når `npm run install-skills` er kørt, kan man i et hvilket som helst projekt bede om fx "lav en explainer om kvælstofudvaskning". Skillen `explainer` læser kataloget, skriver YAML, bygger, retter fejl og tilbyder at publicere. Mangler der en figur, laver skillen `figur` den i registret, så den kan genbruges næste gang.
+Når `npm run install-skills` er kørt, kan man i et hvilket som helst projekt bede om fx "lav en explainer om hvordan en computerchip virker". Skillen `explainer` spørger om målgruppe og vinkel, hvis den ikke kan udlede dem, læser kataloget, skriver YAML, bygger, retter fejl og råd og tilbyder at publicere. Den ændrer ikke motoren. Mangler der en figur, laver skillen `figur` den i registret, så den kan genbruges næste gang.
 
 ## Ydelse
 

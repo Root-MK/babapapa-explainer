@@ -26,7 +26,9 @@ export function normalizeStory(raw, lib) {
   const err = (m) => errors.push(m);
   const used = new Set();
   if (!isObj(raw)) return { story: null, errors: ['Historien skal være en samling af nøgler (titel, scener, ...)'], used: [] };
-  const known = ['titel', 'undertitel', 'intro', 'afslutning', 'kilder', 'skin', 'variabler', 'beregn', 'scener'];
+  const known = ['titel', 'undertitel', 'intro', 'afslutning', 'kilder', 'skin', 'variabler', 'beregn', 'scener', 'tema', 'maalgruppe'];
+  const groups = ['boern', 'unge', 'voksne', 'fagfolk'];
+  if (raw.maalgruppe !== undefined && !groups.includes(raw.maalgruppe)) err(`"maalgruppe" skal være ${groups.join(', ')}.${hint(raw.maalgruppe, groups)}`);
   for (const k in raw) if (!known.includes(k)) err(`Ukendt nøgle "${k}" øverst i historien.${hint(k, known)}`);
   if (!raw.titel) err('Historien mangler en "titel"');
   const vars = isObj(raw.variabler) ? { ...raw.variabler } : {};
@@ -85,7 +87,7 @@ export function normalizeStory(raw, lib) {
     const id = sc.id || `scene${si + 1}`;
     if (ids.has(id)) err(`${sw}: id "${id}" bruges af flere scener`);
     ids.add(id);
-    const bgRaw = typeof sc.baggrund === 'string' ? { type: sc.baggrund } : isObj(sc.baggrund) ? sc.baggrund : { type: 'mark' };
+    const bgRaw = typeof sc.baggrund === 'string' ? { type: sc.baggrund } : isObj(sc.baggrund) ? sc.baggrund : { type: 'flad' };
     if (!BACKGROUNDS[bgRaw.type]) err(`${sw}: ukendt baggrund "${bgRaw.type}".${hint(bgRaw.type, Object.keys(BACKGROUNDS))}`);
     if (sc.kun !== undefined) checkExpr(String(sc.kun), `${sw}, kun`);
     if (sc.tekstplads !== undefined && !TEXT_PLACES.includes(sc.tekstplads)) err(`${sw}: tekstplads skal være ${TEXT_PLACES.join(', ')}.${hint(sc.tekstplads, TEXT_PLACES)}`);
@@ -227,6 +229,8 @@ export function normalizeStory(raw, lib) {
 
   const story = {
     titel: raw.titel || '',
+    tema: raw.tema || '',
+    maalgruppe: raw.maalgruppe || '',
     undertitel: raw.undertitel || '',
     intro: raw.intro || '',
     afslutning: raw.afslutning || '',

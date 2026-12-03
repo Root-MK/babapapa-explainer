@@ -1,0 +1,31 @@
+{
+ "navn": "hjerte",
+ "kategori": "ting",
+ "rig": "ingen",
+ "beskrivelse": "Hjerte (organ, forenklet) med ansigt. Pulserer med positur slag hvis rig plante bruges; ellers brug svaev/skala.",
+ "hoejde": 110,
+ "ankre": {
+  "top": [
+   0,
+   -110
+  ],
+  "mund": [
+   0,
+   -52
+  ]
+ },
+ "dele": [
+  {
+   "path": "M0,0 C-70,-50 -60,-110 -28,-110 C-12,-110 0,-96 0,-86 C0,-96 12,-110 28,-110 C60,-110 70,-50 0,0 Z",
+   "c": "data1"
+  },
+  {
+   "ansigt": [
+    0,
+    -62,
+    1
+   ],
+   "oejne": 9
+  }
+ ]
+}

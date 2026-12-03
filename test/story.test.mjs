@@ -32,7 +32,7 @@ test('gyldig historie normaliseres med standardværdier', () => {
   const sc = r.story.scener[0];
   assert.equal(r.story.skin, 'papirklip');
   assert.deepEqual(r.used.sort(), ['landmand', 'traktor']);
-  assert.equal(sc.baggrund.type, 'mark');
+  assert.equal(sc.baggrund.type, 'flad');
   assert.equal(sc.laengde, 1 + 0.9 * 2);
   assert.deepEqual(sc.kamera, CAMERA);
   assert.equal(sc.tekstplads, 'bund');

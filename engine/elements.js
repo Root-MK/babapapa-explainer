@@ -968,6 +968,206 @@ const skala = {
   },
 };
 
+// ---------- flow: noget der strømmer langs en rute ----------
+// Strøm i ledninger, vand i rør, blod i årer, data i kabler, varme, ioner, trafik ...
+// Ruten (punkter) er verdenskoordinater som i sti. Partiklerne løber selv; fart er i enheder pr. sekund.
+const FLOW_FORMS = ['elektron', 'prik', 'draabe', 'pakke', 'pil'];
+function flowParticle(skin, p, i, pre) {
+  const r = p.r;
+  const fill = color(skin, p.farve);
+  const shape =
+    p.form === 'elektron'
+      ? [h('circle', { r, fill }), txt(0, r2(r * 0.42), r2(r * 1.4), color(skin, 'blaek'), '−', { 'font-family': 'var(--tekst)', 'font-weight': 800 })]
+      : p.form === 'draabe'
+        ? h('path', { d: `M${r2(r * 1.3)},0 C${r2(r * 0.4)},${r2(-r)} ${r2(-r)},${r2(-r)} ${r2(-r)},0 C${r2(-r)},${r2(r)} ${r2(r * 0.4)},${r2(r)} ${r2(r * 1.3)},0 Z`, fill })
+        : p.form === 'pakke'
+          ? [h('rect', { x: -r * 1.3, y: -r * 0.9, width: r * 2.6, height: r * 1.8, rx: r * 0.4, fill }), h('path', { d: `M${-r * 1.3},${-r * 0.9} L0,${r2(r * 0.2)} L${r * 1.3},${-r * 0.9}`, fill: 'none', stroke: color(skin, 'blaek'), 'stroke-width': r2(r * 0.18), opacity: 0.6 })]
+          : p.form === 'pil'
+            ? h('path', { d: `M${-r},${-r} L${r},0 L${-r},${r}`, fill: 'none', stroke: fill, 'stroke-width': r2(r * 0.55), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+            : h('circle', { r, fill });
+  return h('g', { ref: `${pre}f${i}` }, shape);
+}
+function polyMeasure(pts) {
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return cum;
+}
+function pointAt(pts, cum, d) {
+  let i = 1;
+  while (i < pts.length - 1 && cum[i] < d) i++;
+  const seg = cum[i] - cum[i - 1] || 1;
+  const u = (d - cum[i - 1]) / seg;
+  const a = pts[i - 1];
+  const b = pts[i];
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, Math.atan2(b[1] - a[1], b[0] - a[0])];
+}
+const flow = {
+  beskrivelse: `Noget der strømmer langs en rute: strøm i ledninger (form: elektron), vand i rør (draabe), data i kabler (pakke), varme eller blod (prik), retning (pil). Former: ${FLOW_FORMS.join(', ')}. punkter er verdenskoordinater (x og y er 0) som i sti. leder: true tegner ledningen/røret (tyk, lederfarve). fart er enheder pr. sekund (negativ = baglæns, 0 = står stille). flyd (0-1) styrer hvor stor en del af partiklerne der løber, så strømmen kan tændes og slukkes. vis tegner ledningen frem.`,
+  params: { x: 0, y: 0, punkter: [[0, 0], [400, 0]], leder: true, tyk: 16, lederfarve: 'metal2', farve: 'stroem', form: 'elektron', antal: 12, fart: 120, r: 9, flyd: 1, vis: 1 },
+  tjek: (p) => (FLOW_FORMS.includes(p.form) ? [] : [`flow kender ikke formen "${p.form}". Brug ${FLOW_FORMS.join(', ')}.${hint(p.form, FLOW_FORMS)}`]),
+  render(p, skin, pre) {
+    return h(
+      'g',
+      null,
+      p.leder ? h('path', { ref: `${pre}l`, d: pathD(p.punkter), fill: 'none', stroke: color(skin, p.lederfarve), 'stroke-width': p.tyk, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': '1 1' }) : null,
+      Array.from({ length: p.antal }, (_, i) => flowParticle(skin, p, i, pre))
+    );
+  },
+  update(refs, p, t, ctx) {
+    const key = p.punkter.flat().join();
+    if (ctx.cache.key !== key) Object.assign(ctx.cache, { key, cum: polyMeasure(p.punkter) });
+    const cum = ctx.cache.cum;
+    const L = cum[cum.length - 1] || 1;
+    const v = clamp(p.vis);
+    if (p.leder) setA(refs[`${ctx.pre}l`], 'stroke-dashoffset', r2(1 - v));
+    const on = clamp(p.flyd) * p.antal;
+    for (let i = 0; i < p.antal; i++) {
+      const u = (((i / p.antal + (t * p.fart) / L) % 1) + 1) % 1;
+      const [x, y, a] = pointAt(p.punkter, cum, u * L);
+      const el = refs[`${ctx.pre}f${i}`];
+      // Partikler vises kun på den del af ruten, der er tegnet, og kun så mange som flyd siger.
+      const show = u <= v ? clamp(on - i) : 0;
+      // Kun dråber og pile peger i strømmens retning; elektroner og pakker står altid ret.
+      const rot = p.form === 'draabe' || p.form === 'pil' ? ` rotate(${r2((a * 180) / Math.PI)})` : '';
+      setA(el, 'transform', `translate(${r2(x)},${r2(y)})${rot} scale(${r2(show)})`);
+    }
+  },
+};
+
+// ---------- bølge: lyd, lys, radio, vand ----------
+const boelge = {
+  beskrivelse: 'Bølge fra fra til til (verdenskoordinater, x og y er 0): lyd, lys, radio, vandbølger, svingninger. amplitude og boelgelaengde i enheder, fart = bølgelængder pr. sekund (0 = står stille). vis tegner bølgen frem fra start.',
+  params: { x: 0, y: 0, fra: [0, 0], til: [600, 0], amplitude: 40, boelgelaengde: 120, fart: 1, farve: 'signal', bredde: 6, vis: 1 },
+  render: (p, skin, pre) => h('path', { ref: `${pre}p`, fill: 'none', stroke: color(skin, p.farve), 'stroke-width': p.bredde, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+  update(refs, p, t, ctx) {
+    const [x0, y0] = p.fra;
+    const dx = p.til[0] - x0;
+    const dy = p.til[1] - y0;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+    const n = Math.max(2, Math.ceil((len * clamp(p.vis)) / 8));
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const d = (i / n) * len * clamp(p.vis);
+      const w = Math.sin(((d / (p.boelgelaengde || 1)) - t * p.fart) * Math.PI * 2) * p.amplitude;
+      pts.push([x0 + (dx / len) * d + nx * w, y0 + (dy / len) * d + ny * w]);
+    }
+    setA(refs[`${ctx.pre}p`], 'd', pathD(pts));
+    setA(refs[`${ctx.pre}p`], 'opacity', p.vis > 0.02 ? 1 : 0);
+  },
+};
+
+// ---------- måler: viser med nål ----------
+const maaler = {
+  beskrivelse: 'Rund måler med nål (speedometer, voltmeter, tryk, temperatur). vaerdi kan være et udtryk, så nålen følger en skyder. Midten (nålens akse) ligger i (x, y). farver går fra lav til høj.',
+  params: { min: 0, max: 100, vaerdi: 50, r: 120, enhed: '', etiket: '', decimaler: 0, farver: ['data5', 'data3', 'data1'], str: 30, vis: 1 },
+  render(p, skin, pre) {
+    const arc = (a0, a1, rr) => {
+      const P = (a) => [r2(Math.cos(a) * rr), r2(Math.sin(a) * rr)];
+      const [x0, y0] = P(a0);
+      const [x1, y1] = P(a1);
+      return `M${x0},${y0} A${rr},${rr} 0 0 1 ${x1},${y1}`;
+    };
+    const n = p.farver.length;
+    return h(
+      'g',
+      { ref: `${pre}g` },
+      h('path', { d: `${arc(Math.PI, 2 * Math.PI, p.r)} L${p.r},${p.r * 0.18} L${-p.r},${p.r * 0.18} Z`, ...paint(skin, 'panel') }),
+      p.farver.map((f, i) => h('path', { d: arc(Math.PI + (i / n) * Math.PI, Math.PI + ((i + 1) / n) * Math.PI, p.r * 0.8), fill: 'none', stroke: color(skin, f), 'stroke-width': p.r * 0.16 })),
+      h('g', { ref: `${pre}n` }, h('path', { d: `M0,${-p.r * 0.05} L${p.r * 0.78},0 L0,${p.r * 0.05} Z`, fill: color(skin, 'blaek') })),
+      h('circle', { r: p.r * 0.09, fill: color(skin, 'blaek') }),
+      txt(0, r2(p.r * 0.18 + p.str * 1.2), p.str, color(skin, 'tekst'), '', { ref: `${pre}v`, 'font-weight': 700 }),
+      p.etiket ? txt(0, r2(p.r * 0.18 + p.str * 2.2), p.str * 0.7, color(skin, 'tekst'), p.etiket, { ref: `${pre}e`, 'font-family': 'var(--tekst)' }) : null
+    );
+  },
+  update(refs, p, t, ctx) {
+    const u = clamp((p.vaerdi - p.min) / (p.max - p.min || 1));
+    setA(refs[`${ctx.pre}n`], 'transform', `rotate(${r2(180 + u * 180)})`);
+    setT(refs[`${ctx.pre}v`], fmt(p.vaerdi, p.decimaler) + (p.enhed ? ' ' + p.enhed : ''));
+    if (p.etiket) setT(refs[`${ctx.pre}e`], template(p.etiket, ctx.vars));
+    setA(refs[`${ctx.pre}g`], 'opacity', r2(clamp(p.vis)));
+  },
+};
+
+// ---------- logisk port: OG, ELLER, IKKE, XOR, NAND, NOR ----------
+const GATES = { OG: (a, b) => a && b, ELLER: (a, b) => a || b, IKKE: (a) => !a, XOR: (a, b) => a !== b, NAND: (a, b) => !(a && b), NOR: (a, b) => !(a || b) };
+const gateBody = (type) => {
+  if (type === 'OG' || type === 'NAND') return 'M-40,-40 H0 A40,40 0 0 1 0,40 H-40 Z';
+  if (type === 'IKKE') return 'M-40,-36 L32,0 L-40,36 Z';
+  return 'M-46,-40 Q-20,-40 0,-30 Q30,-16 44,0 Q30,16 0,30 Q-20,40 -46,40 Q-30,0 -46,-40 Z';
+};
+const port = {
+  beskrivelse: `Logisk port med standardsymbol: type ${Object.keys(GATES).join(', ')}. a og b er indgange (0 eller 1, gerne udtryk); udgangen regnes ud. Ledninger med 1 lyser (farve), 0 er grå. Midten i (x, y); indgange i (x-80, y-20) og (x-80, y+20) (IKKE: (x-80, y)), udgang i (x+80, y) ved skala 1, så flow-ledninger kan sættes på.`,
+  params: { type: 'OG', a: 0, b: 0, farve: 'stroem', etiket: true, vis: 1 },
+  tjek: (p) => (GATES[p.type] ? [] : [`port kender ikke typen "${p.type}". Brug ${Object.keys(GATES).join(', ')}.${hint(p.type, Object.keys(GATES))}`]),
+  render(p, skin, pre) {
+    const one = p.type === 'IKKE';
+    const ins = one ? [0] : [-20, 20];
+    const neg = ['IKKE', 'NAND', 'NOR'].includes(p.type);
+    const wire = (ref, d) => h('path', { ref, d, fill: 'none', stroke: color(skin, 'metal2'), 'stroke-width': 7, 'stroke-linecap': 'round' });
+    return h(
+      'g',
+      { ref: `${pre}g` },
+      ins.map((y, i) => wire(`${pre}i${i}`, `M-80,${y} H-36`)),
+      wire(`${pre}o`, `M${neg ? 54 : 40},0 H80`),
+      h('path', { d: gateBody(p.type), ...paint(skin, 'panel') }),
+      p.type === 'XOR' ? h('path', { d: 'M-56,-40 Q-40,0 -56,40', fill: 'none', stroke: color(skin, 'blaek'), 'stroke-width': 4 }) : null,
+      neg ? h('circle', { cx: one ? 39 : 47, r: 7, ...paint(skin, 'panel') }) : null,
+      p.etiket ? txt(one ? -10 : -6, 7, 18, color(skin, 'tekst'), p.type, { 'font-family': 'var(--tekst)', 'font-weight': 800 }) : null,
+      [...ins.map((y, i) => [`${pre}vi${i}`, -92, y]), [`${pre}vo`, 92, 0]].map(([ref, x, y]) => txt(x, y + 7, 20, color(skin, 'tekst'), '', { ref, 'font-weight': 700 }))
+    );
+  },
+  update(refs, p, t, ctx) {
+    const a = p.a > 0.5;
+    const b = p.b > 0.5;
+    const o = GATES[p.type](a, b);
+    const on = color(ctx.skin, p.farve);
+    const off = color(ctx.skin, 'metal2');
+    const vals = p.type === 'IKKE' ? [a] : [a, b];
+    vals.forEach((v, i) => {
+      setA(refs[`${ctx.pre}i${i}`], 'stroke', v ? on : off);
+      setT(refs[`${ctx.pre}vi${i}`], v ? '1' : '0');
+    });
+    setA(refs[`${ctx.pre}o`], 'stroke', o ? on : off);
+    setT(refs[`${ctx.pre}vo`], o ? '1' : '0');
+    setA(refs[`${ctx.pre}g`], 'opacity', r2(clamp(p.vis)));
+  },
+};
+
+// ---------- glød: lys fra en pære, en skærm, en stjerne ----------
+const gloed = {
+  beskrivelse: 'Blødt lysskær (radial glød) med midten i (x, y), fx en pære der tænder (læg den ved pærens anker lys), en skærm eller en stjerne. styrke 0-1 tænder og slukker; puls får lyset til at blafre/pulsere.',
+  params: { r: 110, farve: 'lys', styrke: 1, puls: 0 },
+  render(p, skin, pre) {
+    const id = `${pre}glow`.replace(/[^\w-]/g, '_');
+    return h('g', null, h('defs', null, h('radialGradient', { id }, h('stop', { offset: 0, 'stop-color': color(skin, p.farve), 'stop-opacity': 0.95 }), h('stop', { offset: 0.45, 'stop-color': color(skin, p.farve), 'stop-opacity': 0.45 }), h('stop', { offset: 1, 'stop-color': color(skin, p.farve), 'stop-opacity': 0 }))), h('circle', { ref: `${pre}c`, r: p.r, fill: `url(#${id})` }));
+  },
+  update(refs, p, t, ctx) {
+    const k = clamp(p.styrke) * (1 - p.puls * 0.25 * (1 + Math.sin(t * 6)));
+    setA(refs[`${ctx.pre}c`], 'opacity', r2(k));
+    setA(refs[`${ctx.pre}c`], 'transform', `scale(${r2(0.6 + 0.4 * clamp(p.styrke))})`);
+  },
+};
+
+// ---------- kontakt: afbryder der åbner og lukker ----------
+const kontakt = {
+  beskrivelse: 'Afbryder (kontakt) mellem to poler: taendt 0 = åben (armen løftet), 1 = lukket. Glider mellem trin. Polerne ligger i (x - laengde/2, y) og (x + laengde/2, y), så flow-ledninger kan sættes på; lad flyd følge taendt.',
+  params: { taendt: 0, laengde: 90, farve: 'metal2', vis: 1 },
+  render: (p, skin, pre) =>
+    h(
+      'g',
+      { ref: `${pre}g` },
+      h('circle', { cx: -p.laengde / 2, r: 9, ...paint(skin, p.farve) }),
+      h('circle', { cx: p.laengde / 2, r: 9, ...paint(skin, p.farve) }),
+      h('g', { ref: `${pre}arm`, transform: `translate(${-p.laengde / 2},0)` }, h('rect', { x: 0, y: -5, width: p.laengde, height: 10, rx: 5, ...paint(skin, p.farve) }))
+    ),
+  update(refs, p, t, ctx) {
+    setA(refs[`${ctx.pre}arm`], 'transform', `translate(${-p.laengde / 2},0) rotate(${r2(-35 * (1 - clamp(p.taendt)))})`);
+    setA(refs[`${ctx.pre}g`], 'opacity', r2(clamp(p.vis)));
+  },
+};
+
 const krystal = {
   beskrivelse: 'Ionkrystal som gitter af to ioner på skift, fx salt (a: Na+, b: Cl-). kol × raek ioner med midten i (x, y). oploes (0-1) lader ionerne løsne sig udefra og drive væk, som når salt opløses i vand.',
   params: { a: 'Na+', b: 'Cl-', kol: 5, raek: 5, r: 18, afstand: 2.5, oploes: 0, spred: 9, froe: 2, ladning: true, vis: 1 },
@@ -1014,4 +1214,4 @@ function latticeCells(p) {
   return cells;
 }
 
-export const ELEMENTS = { afgroede, tekst, boks, pil, sti, taeller, soejler, kurve, molekyle, reaktion, kredsloeb, regn, straale, signal, spray, ring, prikker, zonekort, sproejtekort, roedder, skala, krystal };
+export const ELEMENTS = { afgroede, tekst, boks, pil, sti, taeller, soejler, kurve, molekyle, reaktion, kredsloeb, regn, straale, signal, spray, ring, prikker, zonekort, sproejtekort, roedder, skala, krystal, flow, boelge, maaler, port, gloed, kontakt };

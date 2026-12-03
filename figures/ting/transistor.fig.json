@@ -1,0 +1,25 @@
+{
+  "navn": "transistor",
+  "kategori": "ting",
+  "rig": "ingen",
+  "beskrivelse": "Transistor (elektronisk kontakt) med ansigt: sort krop, ben til venstre (ind) og højre (ud) og et styreben (gate) på toppen. Tænd/sluk vises med flow gennem benene og udtryk. Ankre: venstre, hoejre og gate til flow-ledninger.",
+  "hoejde": 104,
+  "ankre": {
+    "top": [0, -112],
+    "mund": [0, -34],
+    "venstre": [-62, -38],
+    "hoejre": [62, -38],
+    "gate": [0, -104]
+  },
+  "dele": [
+    { "rect": [-6, -102, 12, 26, 3], "c": "kobber" },
+    { "rect": [-24, -108, 48, 9, 4], "c": "metal" },
+    { "rect": [-62, -44, 26, 12, 4], "c": "kobber" },
+    { "rect": [36, -44, 26, 12, 4], "c": "kobber" },
+    { "rect": [-42, -82, 84, 76, 16], "c": "skaerm" },
+    { "rect": [-30, -74, 60, 8, 4], "c": "metal2", "ns": true },
+    { "rect": [-18, -8, 36, 8, 3], "c": "metal2" },
+    { "rect": [-30, -62, 60, 46, 10], "c": "metal2", "ns": true },
+    { "ansigt": [0, -40, 0.95], "oejne": 9 }
+  ]
+}

@@ -1,6 +1,8 @@
 # Snydeark: story.yaml
 
 ```yaml
+maalgruppe: unge            # boern | unge | voksne | fagfolk (styrer sprog, dybde og tekstlængde)
+tema: elektronik            # frit ord: hvilket område emnet hører til
 titel: Kort titel
 undertitel: Hvad seeren lærer.
 intro: Én-to linjer over første scene.
@@ -12,19 +14,22 @@ beregn: {sparet: ha * (1 - andel / 100)}
 scener:
   - id: start                 # unik
     titel: 1 · Overskrift
-    baggrund: mark            # mark | kort | jordprofil | flad | rum | stald  ({type: jordprofil, grundvand: 1080})
+    baggrund: flad            # flad | inde | by | printplade | kyst | rum | mark | stald | jordprofil | kort
+                              # {type: inde, bord: true, tavle: true}, {type: kyst, hav: 1000}, {type: jordprofil, grundvand: 1080}
     tekstplads: bund          # bund | top | venstre | hoejre
     kamera: {x: 800, y: 450, zoom: 1}
     figurer:
-      - {id: bo, figur: landmand, x: 500, skala: 1.6, siger: "Hej!"}
-      - {id: ko, figur: ko, x: 1300, flip: true, detalje: "Klik-info"}
+      - {id: mia, figur: ung, x: 500, skala: 1.6, siger: "Hej!"}
+      - {id: chip, figur: chip, x: 1200, y: 600, skala: 1.5, detalje: "Klik-info"}
+      - {id: strom, element: flow, punkter: [[700, 400], [1107, 400], [1107, 519]], form: elektron, flyd: 0}
       - {id: p, element: pil, fra: [600, 400], til: [900, 300], bue: 40, vis: 0}
-      - {id: bor, figur: jordbor, i: {figur: bo, led: armR2}, skala: 0.8}
+      - {id: tlf, figur: telefon, i: {figur: mia, led: armR2}, y: 30, skala: 0.3}
       - {id: dr, figur: drone, x: 300, y: 200, langs: {punkter: [[0,0],[800,0]], t: 0, drej: false}}
     trin:
       - tekst: Første pointe.
       - tekst: Næste pointe.
-        bo: {positur: peg, udtryk: begejstret, siger: "Se der!"}
+        mia: {positur: peg, udtryk: begejstret, siger: "Se der!"}
+        strom: {flyd: 1}
         p: {vis: 1}
         dr: {langs: {t: 1}}
         kamera: {x: 900, zoom: 1.5}
@@ -56,9 +61,9 @@ Jorden ligger ved y 700. Himlen går op til y -1800, og rummet fra cirka y -3000
 
 **Flag i PowerShell:** skriv `skin=nattemark` og `mobil` i stedet for `--skin nattemark` og `--mobil`.
 
-**Hægt på en figur:** `i: {figur: bo, led: armR2}` følger et led (hånd, arm); `i: {figur: traktor, anker: udstoedning}` følger et anker (se "ankre" i kataloget). x, y, rot og skala er en forskydning.
+**Hægt på en figur:** `i: {figur: mia, led: armR2}` følger et led (hånd, arm); `i: {figur: traktor, anker: udstoedning}` følger et anker (se "ankre" i kataloget). x, y, rot og skala er en forskydning.
 
-**Taleboble væk igen:** `bo: {siger: null}` (ellers gælder `siger` kun i det trin, den står i).
+**Taleboble væk igen:** `mia: {siger: null}` (ellers gælder `siger` kun i det trin, den står i).
 
 **Reserverede id'er:** tekst, widget, kamera, overgang og vaegt.
 

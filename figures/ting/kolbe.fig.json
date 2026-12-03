@@ -1,0 +1,59 @@
+{
+ "navn": "kolbe",
+ "kategori": "ting",
+ "rig": "ingen",
+ "beskrivelse": "Laboratoriekolbe med væske (farve kemi). Til kemi, forsøg, opløsninger.",
+ "hoejde": 140,
+ "ankre": {
+  "top": [
+   0,
+   -146
+  ],
+  "aabning": [
+   0,
+   -140
+  ]
+ },
+ "dele": [
+  {
+   "path": "M-12,-140 L12,-140 L12,-90 L50,-10 Q55,0 44,0 L-44,0 Q-55,0 -50,-10 L-12,-90 Z",
+   "c": "hvid",
+   "o": 0.75
+  },
+  {
+   "path": "M-30,-46 L30,-46 L50,-10 Q55,0 44,0 L-44,0 Q-55,0 -50,-10 Z",
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "circle": [
+    -10,
+    -26,
+    5
+   ],
+   "c": "hvid",
+   "o": 0.6,
+   "ns": true
+  },
+  {
+   "circle": [
+    12,
+    -18,
+    3.5
+   ],
+   "c": "hvid",
+   "o": 0.6,
+   "ns": true
+  },
+  {
+   "rect": [
+    -16,
+    -146,
+    32,
+    10,
+    4
+   ],
+   "c": "metal"
+  }
+ ]
+}

@@ -8,13 +8,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { launch } from './browser/chrome.mjs';
 import { parseArgs } from './lib/cli.js';
+import { loadStory } from './lib/build.js';
+import { loadRegistry } from './lib/registry.js';
+import { lintStory } from './lib/lint.js';
 
 const { pos, flags } = parseArgs(process.argv.slice(2));
 // Første ord kan være tilstanden (package.json bruger "tjek" og "ark"), så navnet aldrig
 // forveksles med en værdi til et flag.
 const mode = pos[0] === 'ark' || flags.ark ? 'ark' : 'tjek';
 // "mobil" kan også skrives uden bindestreger (PowerShell lader npm æde --mobil).
-const names = pos.filter((x, i) => !(i === 0 && (x === 'ark' || x === 'tjek')) && x !== 'mobil');
+const names = pos.filter((x, i) => !(i === 0 && (x === 'ark' || x === 'tjek')) && x !== 'mobil' && x !== 'stor');
 if (!names.length) {
   console.error(`Angiv en historie: npm run ${mode} -- <navn>`);
   process.exit(1);
@@ -72,7 +75,7 @@ async function walk(page, name, shots) {
   if (!fs.existsSync(file)) throw new Error(`${file} findes ikke. Byg først: npm run build -- ${name}`);
   await page.open(file);
   // navn=værdi på kommandolinjen sætter variabler, fx salt=9 for at se skyderens yderpunkt.
-  for (const [k, v] of Object.entries(flags)) if (!['ark', 'mobil'].includes(k)) await page.eval(`__explainer.setVar(${JSON.stringify(k)}, ${JSON.stringify(v !== '' && !isNaN(v) ? Number(v) : v)}), true`);
+  for (const [k, v] of Object.entries(flags)) if (!['ark', 'mobil', 'stor'].includes(k)) await page.eval(`__explainer.setVar(${JSON.stringify(k)}, ${JSON.stringify(v !== '' && !isNaN(v) ? Number(v) : v)}), true`);
   // Først sporet med standardvalgene, derefter hvert andet valg i hvert spor, så scener med
   // "kun:" også bliver gennemgået. Hvert spor sættes tilbage, før det næste prøves.
   const plan = await page.eval(`__explainer.S.recs.map((r, i) => r.el.hidden ? null : [i, r.sc.trin.length, null]).filter(Boolean)`);
@@ -109,10 +112,12 @@ async function walk(page, name, shots) {
 
 async function sheets(page, name, steps) {
   fs.mkdirSync('dist/ark', { recursive: true });
-  const per = 12;
-  const cols = mobil ? 6 : 4;
-  const tw = mobil ? 195 : 320;
-  const th = mobil ? 422 : 180;
+  // stor: 6 trin pr. ark i dobbelt størrelse, til små detaljer som ansigter og tal.
+  const stor = !!flags.stor || pos.includes('stor');
+  const per = stor ? 6 : 12;
+  const cols = stor ? (mobil ? 3 : 2) : mobil ? 6 : 4;
+  const tw = (mobil ? 195 : 320) * (stor ? 2 : 1);
+  const th = (mobil ? 422 : 180) * (stor ? 2 : 1);
   const files = [];
   for (let s = 0; s < steps.length; s += per) {
     const part = steps.slice(s, s + per);
@@ -142,7 +147,10 @@ try {
     console.log(`${name}: ${steps.length} trin gennemgået${mobil ? ' (mobil)' : ''}, ${probs.length} med problemer${page.errors.length ? `, ${page.errors.length} JavaScript-fejl` : ''}`);
     for (const x of probs) for (const p of [...new Set(x.problems)]) console.log(`  - ${x.scene}, trin ${x.k + 1}: ${p}`);
     for (const e of page.errors) console.log(`  - JavaScript-fejl: ${e}`);
-    bad += probs.length + page.errors.length;
+    // Råd uden browser: målgruppe, tekstlængde, trin uden bevægelse, scener uden figurer.
+    const raad = lintStory(loadStory(process.cwd(), name, loadRegistry(process.cwd())).story);
+    for (const r of raad) console.log(`  - råd: ${r}`);
+    bad += probs.length + page.errors.length + raad.length;
     page.errors.length = 0;
     if (mode === 'ark') for (const f of await sheets(page, name, steps)) console.log(`  ark: ${f}`);
   }

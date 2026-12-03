@@ -1,0 +1,254 @@
+maalgruppe: unge
+tema: elektronik
+titel: Hvordan en chip regner
+undertitel: Fra strøm i en ledning til 0 og 1 og et rigtigt plusstykke.
+intro: Mia taster 7 + 5 på sin telefon, og svaret står der med det samme. Men hvordan kan en lille flad sten af silicium regne? Svaret er strøm, kontakter og en masse 0 og 1.
+afslutning: "**Kort fortalt:** En chip er milliarder af transistorer: små kontakter, som strøm tænder og slukker. Strøm er 1, ingen strøm er 0. Sætter man kontakterne sammen til porte, kan de lægge bits sammen, og med mange af dem kan chippen regne alt."
+kilder:
+  - "Apple A17 Pro (2023): ca. 19 milliarder transistorer; moderne telefon-chips kører med 3-4 GHz"
+  - "Halv-adder: sum = A XOR B, mente = A OG B (standard digital logik)"
+  - "Et menneskehår er ca. 70 mikrometer tykt; en moderne transistor er nogle få titals nanometer"
+
+variabler: {n: 5}
+
+scener:
+  - id: start
+    titel: 1 · Hvem regner?
+    baggrund: {type: inde, bord: false, vindue: true}
+    figurer:
+      - {id: mia, figur: ung, x: 520, skala: 2, positur: hold}
+      - {id: tlf, figur: telefon, i: {figur: mia, led: armR2}, y: 30, skala: 0.3}
+      - {id: chip, figur: chip, x: 1120, y: 620, skala: 2.4, alpha: 0, detalje: "En chip (mikroprocessor) er en flad skive silicium på størrelse med en fingernegl."}
+    trin:
+      - tekst: Det her er **Mia**. Hun taster 7 + 5 på sin telefon, og svaret står der med det samme.
+        mia: {udtryk: glad, siger: "12. Nemt!"}
+      - tekst: Men hvem regner egentlig? Inde i telefonen sidder en **chip**, ikke større end en fingernegl.
+        mia: {positur: taenk, udtryk: taenksom}
+        kamera: {x: 620, y: 500, zoom: 1.8}
+      - tekst: Chippen har ingen hjerne og ingen fingre. Den har kun **strøm**. Lad os se, hvordan det kan blive til et svar.
+        chip: {alpha: 1, udtryk: begejstret, siger: "Det er mig!"}
+        mia: {positur: peg, udtryk: overrasket}
+        kamera: {x: 900, y: 480, zoom: 1.2}
+
+  - id: stroem
+    titel: 2 · Strøm i en ledning
+    baggrund: flad
+    figurer:
+      - {id: kontakt, element: sti, punkter: [[700, 330], [760, 330]], stiplet: false, bredde: 14, farve: metal2}
+      - {id: led1, element: flow, punkter: [[380, 460], [380, 330], [700, 330]], flyd: 0, fart: 140, antal: 6}
+      - {id: led2, element: flow, punkter: [[760, 330], [1100, 330], [1100, 660], [1260, 660], [1260, 780], [380, 780], [380, 645]], flyd: 0, fart: 140, antal: 16}
+      - {id: bat, figur: batteri, x: 380, y: 640, skala: 1.5, detalje: "Batteriet skubber elektronerne ud fra minus og trækker dem ind ved plus. Det skub kaldes spænding."}
+      - {id: paere, figur: paere, x: 1180, y: 640, skala: 1.5}
+      - {id: lys, element: ring, x: 1180, y: 514, r: 80, farve: sol, vis: 0}
+      - {id: mia, figur: ung, x: 1440, y: 700, skala: 1.5, flip: true}
+    trin:
+      - tekst: Alt i chippen bygger på **elektrisk strøm**. Ledningen er fuld af små ladede partikler, **elektroner**.
+        mia: {positur: peg, udtryk: neutral}
+        kamera: {x: 800, y: 500, zoom: 1}
+      - tekst: Batteriet skubber elektronerne rundt i ledningen. Når kredsen er lukket, løber strømmen, og pæren lyser.
+        led1: {flyd: 1}
+        led2: {flyd: 1}
+        lys: {vis: 1}
+        mia: {positur: juble, udtryk: begejstret}
+      - tekst: Åbn kontakten, og strømmen stopper. **Strøm eller ingen strøm**, tændt eller slukket. Mere skal chippen faktisk ikke bruge.
+        kontakt: {punkter: [[700, 330], [745, 285]]}
+        led1: {flyd: 0}
+        led2: {flyd: 0}
+        lys: {vis: 0}
+        mia: {positur: taenk, udtryk: taenksom}
+
+  - id: transistor
+    titel: 3 · Transistoren er en kontakt
+    baggrund: printplade
+    figurer:
+      - {id: hoved, element: flow, punkter: [[150, 509], [1450, 509]], flyd: 0, fart: 160, antal: 16}
+      - {id: styr, element: flow, punkter: [[800, 120], [800, 350]], flyd: 0, fart: 120, antal: 5, farve: signal}
+      - {id: tr, figur: transistor, x: 800, y: 600, skala: 2.4, udtryk: ligeglad, detalje: "En transistor i en chip er lavet af silicium og har ingen bevægelige dele. Den skifter ved hjælp af et elektrisk felt."}
+      - {id: ind, element: tekst, tekst: "ind", x: 250, y: 460, str: 36, vis: 0}
+      - {id: ud, element: tekst, tekst: "ud", x: 1350, y: 460, str: 36, vis: 0}
+      - {id: gatetekst, element: tekst, tekst: "gate (styreben)", x: 590, y: 200, str: 34, vis: 0}
+      - {id: bit, element: tekst, tekst: "0", x: 1150, y: 700, str: 110, vis: 0}
+    trin:
+      - tekst: Chippens vigtigste del er **transistoren**. Den er en kontakt uden bevægelige dele. Strømmen kan løbe fra **ind** til **ud**.
+        ind: {vis: 1}
+        ud: {vis: 1}
+        tr: {udtryk: neutral}
+      - tekst: Kontakten styres af det tredje ben, **gaten**. Er der ingen spænding på gaten, er kontakten åben. Intet løber igennem.
+        gatetekst: {vis: 1}
+        bit: {vis: 1}
+        tr: {udtryk: ligeglad}
+        kamera: {x: 800, y: 420, zoom: 1.15}
+      - tekst: Sæt spænding på gaten, og kontakten lukker. Nu løber strømmen. En lille strøm styrer en anden strøm.
+        styr: {flyd: 1}
+        hoved: {flyd: 1}
+        bit: {tekst: "1"}
+        tr: {udtryk: begejstret}
+      - tekst: Tjek dig selv, før vi bygger videre.
+        widget:
+          type: quiz
+          id: q1
+          spoergsmaal: Hvad bestemmer, om strømmen løber igennem transistoren?
+          svar: ["Spændingen på gaten", "Hvor varm den er", "Hvor stor den er"]
+          rigtigt: 1
+          forklaring: "Gaten er styrebenet. Spænding på gaten lukker kontakten, og så løber strømmen fra ind til ud."
+          reaktion: {figur: tr, rigtig: begejstret, forkert: bekymret}
+
+  - id: bits
+    titel: 4 · Tal af 0 og 1
+    baggrund: flad
+    figurer:
+      - {id: p8, figur: paere, x: 380, y: 600, skala: 1.2}
+      - {id: p4, figur: paere, x: 620, y: 600, skala: 1.2}
+      - {id: p2, figur: paere, x: 860, y: 600, skala: 1.2}
+      - {id: p1, figur: paere, x: 1100, y: 600, skala: 1.2}
+      - {id: r8, element: ring, x: 380, y: 499, r: 60, farve: sol, vis: "=floor(n / 8) % 2"}
+      - {id: r4, element: ring, x: 620, y: 499, r: 60, farve: sol, vis: "=floor(n / 4) % 2"}
+      - {id: r2, element: ring, x: 860, y: 499, r: 60, farve: sol, vis: "=floor(n / 2) % 2"}
+      - {id: r1, element: ring, x: 1100, y: 499, r: 60, farve: sol, vis: "=n % 2"}
+      - {id: c8, element: tekst, tekst: "{floor(n / 8) % 2}", x: 380, y: 380, str: 64, vis: 0}
+      - {id: c4, element: tekst, tekst: "{floor(n / 4) % 2}", x: 620, y: 380, str: 64, vis: 0}
+      - {id: c2, element: tekst, tekst: "{floor(n / 2) % 2}", x: 860, y: 380, str: 64, vis: 0}
+      - {id: c1, element: tekst, tekst: "{n % 2}", x: 1100, y: 380, str: 64, vis: 0}
+      - {id: v8, element: tekst, tekst: "8", x: 380, y: 680, str: 36, farve: pil, vis: 0}
+      - {id: v4, element: tekst, tekst: "4", x: 620, y: 680, str: 36, farve: pil, vis: 0}
+      - {id: v2, element: tekst, tekst: "2", x: 860, y: 680, str: 36, farve: pil, vis: 0}
+      - {id: v1, element: tekst, tekst: "1", x: 1100, y: 680, str: 36, farve: pil, vis: 0}
+      - {id: tal, element: taeller, vaerdi: "=n", etiket: "tallet", x: 740, y: 200, vis: 0}
+      - {id: mia, figur: ung, x: 1420, y: 700, skala: 1.5, flip: true}
+    trin:
+      - tekst: Chippen bruger strøm som tal. Strøm er **1**, ingen strøm er **0**. Én plads med 0 eller 1 hedder en **bit**.
+        c8: {vis: 1}
+        c4: {vis: 1}
+        c2: {vis: 1}
+        c1: {vis: 1}
+        mia: {positur: peg, udtryk: glad, siger: "Lys er 1, mørk er 0."}
+      - tekst: Hver plads er dobbelt så meget værd som pladsen til højre, **8, 4, 2 og 1**. Fire bits kan derfor skrive alle tal fra 0 til 15.
+        v8: {vis: 1}
+        v4: {vis: 1}
+        v2: {vis: 1}
+        v1: {vis: 1}
+        mia: {positur: taenk, udtryk: taenksom}
+      - tekst: Her lyser pladserne for 4 og 1. 4 + 1 = **5**, så 5 skrives **0101** på chip-sprog. Det kaldes **binære tal**.
+        tal: {vis: 1}
+        mia: {positur: juble, udtryk: begejstret}
+        kamera: {x: 760, y: 430, zoom: 1.05}
+      - tekst: "Prøv selv: træk i skyderen, og se hvilke pærer der tænder. Tallet **{fmt(n)}** skrives {floor(n / 8) % 2}{floor(n / 4) % 2}{floor(n / 2) % 2}{n % 2}."
+        mia: {positur: hvile, udtryk: glad}
+        widget: {type: skyder, var: n, min: 0, max: 15, trin: 1, etiket: "Tal", decimaler: 0}
+
+  - id: port
+    titel: 5 · To kontakter bliver en port
+    baggrund: printplade
+    figurer:
+      - {id: hoved, element: flow, punkter: [[200, 504], [1300, 504], [1300, 640], [1460, 640], [1460, 760], [200, 760], [200, 665]], flyd: 0, fart: 160, antal: 20, vis: 0}
+      - {id: ga, element: flow, punkter: [[620, 250], [620, 404]], flyd: 0, fart: 120, antal: 4, farve: signal}
+      - {id: gb, element: flow, punkter: [[1000, 250], [1000, 404]], flyd: 0, fart: 120, antal: 4, farve: signal}
+      - {id: bat, figur: batteri, x: 200, y: 660, skala: 1.3}
+      - {id: ta, figur: transistor, x: 620, y: 560, skala: 1.5, udtryk: ligeglad}
+      - {id: tb, figur: transistor, x: 1000, y: 560, skala: 1.5, udtryk: ligeglad}
+      - {id: paere, figur: paere, x: 1380, y: 620, skala: 1.2}
+      - {id: lys, element: ring, x: 1380, y: 519, r: 60, farve: sol, vis: 0}
+      - {id: ta_t, element: tekst, tekst: "A = 0", x: 620, y: 215, str: 38}
+      - {id: tb_t, element: tekst, tekst: "B = 0", x: 1000, y: 215, str: 38}
+    trin:
+      - tekst: Sæt to transistorer efter hinanden i samme ledning. Strømmen skal igennem **begge** for at nå pæren.
+        hoved: {vis: 1}
+        kamera: {x: 820, y: 470, zoom: 1}
+      - tekst: Gaten på A får spænding, så A = 1. Den første kontakt lukker. Men B er stadig 0, så pæren er slukket.
+        ga: {flyd: 1}
+        ta_t: {tekst: "A = 1"}
+        ta: {udtryk: begejstret}
+        tb: {udtryk: bekymret}
+      - tekst: Først når A **og** B er 1, lyser pæren. Det hedder en **OG-port**. Af porte som den bygger chippen alle sine regneregler.
+        gb: {flyd: 1}
+        tb_t: {tekst: "B = 1"}
+        hoved: {flyd: 1}
+        lys: {vis: 1}
+        tb: {udtryk: begejstret}
+      - tekst: Hvad tror du?
+        widget:
+          type: quiz
+          id: q2
+          spoergsmaal: A = 1 og B = 0. Lyser pæren ved en OG-port?
+          svar: ["Ja", "Nej"]
+          rigtigt: 2
+          forklaring: "Nej. B er en åben kontakt, så strømmen kan ikke komme igennem. En OG-port giver kun 1, når begge indgange er 1."
+          reaktion: {figur: ta, rigtig: begejstret, forkert: bekymret}
+
+  - id: regn
+    titel: 6 · Chippen regner 1 + 1
+    baggrund: flad
+    figurer:
+      - {id: a_xor, element: flow, punkter: [[300, 320], [650, 320]], flyd: 0, antal: 5}
+      - {id: a_og, element: flow, punkter: [[300, 320], [470, 320], [470, 555], [650, 555]], flyd: 0, antal: 7}
+      - {id: b_og, element: flow, punkter: [[300, 590], [650, 590]], flyd: 0, antal: 5}
+      - {id: b_xor, element: flow, punkter: [[300, 590], [540, 590], [540, 350], [650, 350]], flyd: 0, antal: 7}
+      - {id: sumled, element: flow, punkter: [[950, 335], [1180, 335]], flyd: 0, antal: 4, vis: 0}
+      - {id: menteled, element: flow, punkter: [[950, 575], [1180, 575]], flyd: 0, antal: 4, vis: 0}
+      - {id: a_t, element: tekst, tekst: "A = 1", x: 200, y: 320, str: 40}
+      - {id: b_t, element: tekst, tekst: "B = 1", x: 200, y: 590, str: 40}
+      - {id: xor, element: boks, x: 800, y: 335, w: 300, h: 130, titel: "XOR-port", linjer: ["1 hvis præcis én er 1"], str: 24}
+      - {id: og, element: boks, x: 800, y: 575, w: 300, h: 130, titel: "OG-port", linjer: ["1 hvis begge er 1"], str: 24}
+      - {id: sum_t, element: tekst, tekst: "sum = 0", x: 1330, y: 335, str: 40, vis: 0}
+      - {id: mente_t, element: tekst, tekst: "mente = 1", x: 1330, y: 575, str: 40, vis: 0}
+      - {id: svar, element: tekst, tekst: "1 + 1 = 10 (binært) = 2", x: 800, y: 760, str: 52, vis: 0}
+      - {id: chip, figur: chip, x: 800, y: 215, skala: 1.3, udtryk: taenksom}
+    trin:
+      - tekst: Nu regner vi **1 + 1**. Hvert tal er én bit, så A = 1 og B = 1. Begge sender strøm ind i to porte.
+        a_xor: {flyd: 1}
+        a_og: {flyd: 1}
+        b_og: {flyd: 1}
+        b_xor: {flyd: 1}
+      - tekst: "**XOR-porten** giver 1, når præcis én indgang er 1. Her er begge 1, så **summen er 0**. Ingen strøm ud."
+        sumled: {vis: 1}
+        sum_t: {vis: 1}
+        chip: {udtryk: overrasket}
+      - tekst: "**OG-porten** giver 1, fordi begge er 1. Det er **menten**, ligesom når du har 1 i mente i et plusstykke."
+        menteled: {vis: 1, flyd: 1}
+        mente_t: {vis: 1}
+        chip: {udtryk: glad}
+      - tekst: Skriv menten foran summen, og du får **10**. Det er binært for 2. Chippen har regnet 1 + 1 = 2!
+        svar: {vis: 1}
+        chip: {udtryk: begejstret, siger: "2!"}
+        kamera: {x: 800, y: 480, zoom: 0.95}
+      - tekst: Nu kan du være chip.
+        chip: {udtryk: taenksom}
+        kamera: {x: 1080, y: 470, zoom: 0.8}
+        widget:
+          type: quiz
+          id: q3
+          spoergsmaal: Hvad giver de to porte for 1 + 0?
+          svar: ["Sum 1, mente 0", "Sum 0, mente 1", "Sum 0, mente 0"]
+          rigtigt: 1
+          forklaring: "Præcis én indgang er 1, så XOR giver sum 1. Ikke begge er 1, så OG giver mente 0. Svaret er 01, altså 1."
+          reaktion: {figur: chip, rigtig: begejstret, forkert: bekymret}
+
+  - id: milliarder
+    titel: 7 · Milliarder af kontakter
+    baggrund: {type: inde, bord: false, vindue: false}
+    kamera: {x: 1130, y: 470, zoom: 1.5}
+    figurer:
+      - {id: mia, figur: ung, x: 420, skala: 2, positur: hold, udtryk: taenksom}
+      - {id: tlf, figur: telefon, i: {figur: mia, led: armR2}, y: 30, skala: 0.3}
+      - {id: chip, figur: chip, x: 1130, y: 660, skala: 1.6, udtryk: glad}
+      - {id: regning, element: tekst, tekst: "0111 + 0101 = 1100", x: 1130, y: 330, str: 48}
+      - {id: forklar, element: tekst, tekst: "7 + 5 = 12", x: 1130, y: 400, str: 36, farve: pil}
+      - {id: antal, element: taeller, vaerdi: 20, enhed: " mia.", etiket: "transistorer i én telefon-chip", str: 60, x: 1130, y: 180, vis: 0}
+      - {id: fart, element: taeller, vaerdi: 3, enhed: " mia.", etiket: "skift i sekundet", str: 60, x: 1130, y: 180, vis: 0}
+    trin:
+      - tekst: Én kæde af porte lægger én bit sammen. Sæt fire af dem i træk, og chippen kan regne Mias **7 + 5**.
+        chip: {udtryk: begejstret}
+      - tekst: En telefon-chip har omkring **20 milliarder** transistorer. Hver er over tusind gange tyndere end et hår.
+        regning: {alpha: 0}
+        forklar: {alpha: 0}
+        antal: {vis: 1}
+        kamera: {x: 800, y: 450, zoom: 1}
+        mia: {udtryk: overrasket}
+      - tekst: Og de skifter mellem 0 og 1 omkring **3 milliarder** gange i sekundet. Derfor står svaret der, før du når at blinke.
+        antal: {alpha: 0}
+        fart: {vis: 1}
+        chip: {udtryk: begejstret}
+        mia: {positur: peg, udtryk: begejstret}
+      - tekst: Strøm eller ikke strøm, 0 eller 1, porte og plusstykker. Det er hele hemmeligheden bag en chip.
+        mia: {positur: juble, siger: "Min telefon er bare en kæmpe masse kontakter!"}
+        chip: {udtryk: glad}

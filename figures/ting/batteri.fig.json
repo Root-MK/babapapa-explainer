@@ -1,0 +1,73 @@
+{
+ "navn": "batteri",
+ "kategori": "ting",
+ "rig": "ingen",
+ "beskrivelse": "Batteri med plus og minus. Ankre: plus (top) og minus (bund) til flow-ledninger.",
+ "hoejde": 120,
+ "ankre": {
+  "top": [
+   0,
+   -120
+  ],
+  "plus": [
+   0,
+   -120
+  ],
+  "minus": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -10,
+    -120,
+    20,
+    12,
+    3
+   ],
+   "c": "metal"
+  },
+  {
+   "rect": [
+    -30,
+    -110,
+    60,
+    110,
+    10
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -30,
+    -110,
+    60,
+    38,
+    10
+   ],
+   "c": "stroem"
+  },
+  {
+   "text": [
+    0,
+    -82,
+    26
+   ],
+   "t": "+",
+   "c": "blaek",
+   "ns": true
+  },
+  {
+   "text": [
+    0,
+    -22,
+    26
+   ],
+   "t": "−",
+   "c": "hvid",
+   "ns": true
+  }
+ ]
+}

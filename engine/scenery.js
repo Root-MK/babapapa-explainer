@@ -185,13 +185,111 @@ function stald(skin) {
   };
 }
 
+// ---------- generelle baggrunde (ikke kun landbrug) ----------
+function by(skin) {
+  const r = rng(17);
+  const row = (y, f, n, w0, hmin, hmax, c, win) => {
+    const out = [];
+    for (let x = X0, i = 0; x < X1; i++) {
+      const w = w0 + r() * w0 * 0.8;
+      const hh = hmin + r() * (hmax - hmin);
+      out.push(h('rect', { x: Math.round(x), y: Math.round(y - hh), width: Math.round(w), height: Math.round(hh + 600), rx: 6, ...paint(skin, c) }));
+      if (win) for (let wy = y - hh + 24; wy < y - 30; wy += 42) for (let wx = x + 16; wx < x + w - 24; wx += 34) if (r() > 0.35) out.push(h('rect', { x: Math.round(wx), y: Math.round(wy), width: 16, height: 22, rx: 3, fill: color(skin, 'vindue'), opacity: 0.85 }));
+      x += w + 14 + r() * 30;
+    }
+    return { f, node: h('g', null, out) };
+  };
+  const sky = h('rect', { x: X0, y: -4400, width: X1 - X0, height: 5200, fill: color(skin, 'himmel1') });
+  return {
+    fill: color(skin, 'himmel1'),
+    layers: [
+      { f: 0.3, node: h('g', null, sky, cloud(skin, 200, 120, 1), cloud(skin, 1100, 70, 0.8), h('circle', { cx: 1300, cy: 140, r: 44, ...paint(skin, 'sol') })) },
+      row(560, 0.55, 0, 110, 120, 330, 'bygning2', false),
+      row(650, 0.8, 0, 140, 140, 300, 'bygning', true),
+      { f: 1, node: h('g', null, h('rect', { x: X0, y: 690, width: X1 - X0, height: 1500, ...paint(skin, 'vej') }), h('rect', { x: X0, y: 680, width: X1 - X0, height: 22, fill: color(skin, 'beton') }), h('path', { d: `M${X0},790 H${X1}`, stroke: color(skin, 'hvid'), 'stroke-width': 6, 'stroke-dasharray': '50 40', opacity: 0.7 })) },
+    ],
+  };
+}
+
+function inde(skin, o) {
+  // Et rum indendørs: væg, gulv ved y 700, vindue og (valgfrit) et bord. Godt til klasselokale, kontor, lab og køkken.
+  return {
+    fill: color(skin, 'vaeg'),
+    layers: [
+      {
+        f: 1,
+        node: h(
+          'g',
+          null,
+          h('rect', { x: X0, y: -3000, width: X1 - X0, height: 7000, fill: color(skin, 'vaeg') }),
+          h('rect', { x: X0, y: 600, width: X1 - X0, height: 100, fill: color(skin, 'vaeg2') }),
+          o.vindue ? h('g', null, h('rect', { x: 1120, y: 150, width: 300, height: 220, rx: 12, ...paint(skin, 'himmel1') }), h('rect', { x: 1264, y: 150, width: 12, height: 220, fill: color(skin, 'vaeg2') }), h('rect', { x: 1120, y: 254, width: 300, height: 12, fill: color(skin, 'vaeg2') })) : null,
+          o.tavle ? h('g', null, h('rect', { x: 220, y: 140, width: 560, height: 300, rx: 10, ...paint(skin, 'skaerm') }), h('rect', { x: 236, y: 156, width: 528, height: 268, rx: 6, fill: color(skin, 'blad2'), opacity: 0.55 })) : null,
+          o.hylder ? [180, 300].map((y) => h('g', null, h('rect', { x: 140, y, width: 380, height: 14, rx: 4, ...paint(skin, 'tag') }), [0, 1, 2, 3, 4].map((i) => h('rect', { x: 160 + i * 70, y: y - 54 + (i % 2) * 12, width: 34, height: 54 - (i % 2) * 12, rx: 6, ...paint(skin, ['data1', 'kemi', 'data3', 'data4', 'data2'][i]) })))) : null,
+          h('rect', { x: X0, y: 700, width: X1 - X0, height: 1500, ...paint(skin, 'gulv') }),
+          o.bord ? h('g', null, h('rect', { x: 420, y: 520, width: 760, height: 26, rx: 8, ...paint(skin, 'tag') }), h('rect', { x: 460, y: 546, width: 22, height: 154, ...paint(skin, 'tag') }), h('rect', { x: 1118, y: 546, width: 22, height: 154, ...paint(skin, 'tag') })) : null
+        ),
+      },
+    ],
+  };
+}
+
+function printplade(skin) {
+  // Et printkort set oppefra: kobberbaner og loddeøer. Godt til elektronik, chips og data.
+  const r = rng(23);
+  const traces = [];
+  for (let i = 0; i < 40; i++) {
+    let x = Math.round(-600 + r() * 2800);
+    let y = Math.round(-400 + r() * 1700);
+    let d = `M${x},${y}`;
+    for (let k = 0; k < 3; k++) {
+      if (k % 2) y += Math.round((r() - 0.5) * 500);
+      else x += Math.round((r() - 0.5) * 700);
+      d += ` L${x},${y}`;
+    }
+    traces.push(h('path', { d, fill: 'none', stroke: color(skin, 'kobber'), 'stroke-width': 6, 'stroke-linejoin': 'round', opacity: 0.45 }), h('circle', { cx: x, cy: y, r: 9, fill: color(skin, 'kobber'), opacity: 0.6 }));
+  }
+  return {
+    fill: color(skin, 'plade'),
+    layers: [
+      { f: 1, node: h('g', null, h('rect', { x: X0, y: -3000, width: X1 - X0, height: 7000, fill: color(skin, 'plade') }), traces) },
+    ],
+  };
+}
+
+function kyst(skin, o) {
+  // Strand og hav: land til venstre, hav fra x = o.hav og ud. Vandlinjen ligger ved y 700.
+  const hx = o.hav;
+  return {
+    fill: color(skin, 'himmel2'),
+    layers: [
+      { f: 0.3, node: h('g', null, h('rect', { x: X0, y: -4400, width: X1 - X0, height: 5200, fill: color(skin, 'himmel1') }), cloud(skin, 300, 100, 1), cloud(skin, 1200, 160, 0.8), h('circle', { cx: 1350, cy: 130, r: 44, ...paint(skin, 'sol') })) },
+      { f: 0.7, node: h('path', { d: `M${X0},640 Q${hx - 400},600 ${hx - 100},650 L${X1},650 V2000 H${X0} Z`, ...paint(skin, 'bakke2') }) },
+      {
+        f: 1,
+        node: h(
+          'g',
+          null,
+          h('rect', { x: X0, y: 680, width: X1 - X0, height: 1500, ...paint(skin, 'sand') }),
+          h('path', { d: `M${hx},660 Q${hx + 200},640 ${hx + 400},660 T${hx + 800},660 T${X1},660 V2000 H${hx - 200} Z`, ...paint(skin, 'hav') }),
+          h('path', { d: `M${hx + 120},740 Q${hx + 260},720 ${hx + 400},740 T${hx + 900},740 T${X1},740`, fill: 'none', stroke: color(skin, 'hav2'), 'stroke-width': 8, 'stroke-linecap': 'round', opacity: 0.6 })
+        ),
+      },
+    ],
+  };
+}
+
 export const BACKGROUNDS = {
-  mark: { params: { lade: true }, render: mark },
-  kort: { params: { mark: [200, 130, 1200, 620], lade: true }, render: kort },
-  jordprofil: { params: { grundvand: null }, render: jordprofil },
-  flad: { params: { farve: 'himmel2' }, render: flad },
-  rum: { params: {}, render: rum },
-  stald: { params: {}, render: stald },
+  mark: { beskrivelse: 'Mark med bakker, himmel, sol og skyer; himlen fortsætter op i rummet (y -4200). Jorden ved y 700.', params: { lade: true }, render: mark },
+  kort: { beskrivelse: 'Mark set oppefra med træer og vej.', params: { mark: [200, 130, 1200, 620], lade: true }, render: kort },
+  jordprofil: { beskrivelse: 'Snit gennem jorden: græs ved y 262, muld, jordlag og sten; grundvand: y giver et vandlag.', params: { grundvand: null }, render: jordprofil },
+  flad: { beskrivelse: 'Rolig ensfarvet flade (standard). Godt til diagrammer, molekyler og alt det abstrakte.', params: { farve: 'himmel2' }, render: flad },
+  rum: { beskrivelse: 'Verdensrummet med stjerner og Jorden.', params: {}, render: rum },
+  stald: { beskrivelse: 'Inde i en stald: bjælker, vindue og halm på gulvet (y 680).', params: {}, render: stald },
+  by: { beskrivelse: 'By med huse og vinduer i to lag, fortov og vej ved y 700.', params: {}, render: by },
+  inde: { beskrivelse: 'Et rum indendørs: væg, gulv ved y 700; vindue, bord (bordplade y 520), tavle og hylder kan slås til. Klasselokale, kontor, lab, køkken.', params: { vindue: true, bord: false, tavle: false, hylder: false }, render: inde },
+  printplade: { beskrivelse: 'Printkort set oppefra med kobberbaner. Elektronik, chips, data.', params: {}, render: printplade },
+  kyst: { beskrivelse: 'Strand med hav fra x = hav og ud; sand og vand ved y 700.', params: { hav: 1000 }, render: kyst },
 };
 
 export function renderBackground(bg, skin, id) {

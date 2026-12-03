@@ -1,0 +1,156 @@
+{
+ "navn": "chip",
+ "kategori": "ting",
+ "rig": "ingen",
+ "beskrivelse": "Computerchip (mikroprocessor) med ben på siderne og ansigt; kan være glad, stresset osv. Ankre: venstre og hoejre (benene) til flow-ledninger.",
+ "hoejde": 110,
+ "ankre": {
+  "top": [
+   0,
+   -110
+  ],
+  "mund": [
+   0,
+   -46
+  ],
+  "venstre": [
+   -62,
+   -54
+  ],
+  "hoejre": [
+   62,
+   -54
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -62,
+    -88,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    48,
+    -88,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    -62,
+    -70,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    48,
+    -70,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    -62,
+    -52,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    48,
+    -52,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    -62,
+    -34,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    48,
+    -34,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    -62,
+    -16,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    48,
+    -16,
+    14,
+    6,
+    2
+   ],
+   "c": "kobber"
+  },
+  {
+   "rect": [
+    -50,
+    -104,
+    100,
+    100,
+    12
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -34,
+    -88,
+    68,
+    68,
+    6
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "ansigt": [
+    0,
+    -54,
+    1.1
+   ],
+   "oejne": 9
+  }
+ ]
+}
