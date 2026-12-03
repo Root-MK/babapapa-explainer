@@ -45,6 +45,7 @@ Alle vigtige ændringer i babapapa-explainer. Formatet følger [Keep a Changelog
 - `figures/CATALOG.md` og `dist/catalog.html` på engelsk, `description_en` på alle figurer, `docs/en/`, `skills/explainer/cheatsheet.md` og eksemplet `demo-en`. README er nu engelsk, og den danske ligger i `README.da.md`.
 
 ### Ændret
+- Skillen `explainer` spørger altid om målgruppe og vinkel først, medmindre brugeren selv har nævnt begge. Tidligere "arbejd uden at spørge" gælder ikke en ny explainer.
 - `tekstplads: hoejre` lægger kortet over knapperne (▶ Auto, tempo, pile) i stedet for oven på dem.
 - Kataloget siger nu, at `kurve` har y-aksen ved x (venstre kant), mens `soejler` er centreret.
 - `tjek` melder små elementer (tekst, tal, molekyler, porte ...), som tekstkortet eller en widget dækker mere end 20 %, og figurer over 35 %.

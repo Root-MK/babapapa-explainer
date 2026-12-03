@@ -1,5 +1,7 @@
 # Cheat sheet: story.yaml (English)
 
+**Before anything else:** unless the user named both audience and angle, ask for both (SKILL.md section 0).
+
 The Danish sister is `snydeark.md`. English and Danish names can be mixed; every English name is in `figures/CATALOG.md`.
 
 ```yaml

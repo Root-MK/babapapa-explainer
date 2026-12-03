@@ -1,5 +1,7 @@
 # Snydeark: story.yaml
 
+**Før alt andet:** har brugeren ikke selv nævnt målgruppe og vinkel, så spørg om begge (SKILL.md afsnit 0).
+
 ```yaml
 maalgruppe: unge            # boern | unge | voksne | fagfolk (styrer sprog, dybde og tekstlængde)
 tema: elektronik            # frit ord: hvilket område emnet hører til

@@ -5,6 +5,8 @@ description: Lav en interaktiv, scroll-animeret explainer om et hvilket som hels
 
 # Explainer
 
+> **Første handling, altid:** spørg brugeren om **målgruppe** og **vinkel** (afsnit 0), før du læser filer, planlægger eller skriver YAML. Spring det kun over, hvis brugerens egen besked selv nævner begge. Det gælder også midt i en lang session, hvor du har fået lov at arbejde uden at spørge: den tilladelse gælder ikke en ny explainer. / **First action, always:** ask the user for **audience** and **angle** (section 0) before reading files, planning or writing YAML, unless the user's own message names both.
+
 Motoren ligger i `${CLAUDE_PLUGIN_ROOT}`. Explaineren laves i **brugerens projekt** (den mappe, I står i): `explainers/<navn>/story.yaml`, `dist/` og evt. egne figurer i `figures/`. Alle kommandoer køres derfra med
 ```
 node "${CLAUDE_PLUGIN_ROOT}/tools/babapapa.mjs" <kommando>
@@ -20,17 +22,19 @@ Skriv explaineren på **brugerens sprog**. Skriver brugeren engelsk, så:
 - fejl og råd kommer på engelsk, fordi historien er engelsk. Målgrupperne hedder `kids`, `teens`, `adults` og `experts`.
 - svar brugeren på engelsk.
 
-In short, for English users: write `language: en` and English keys, read `CATALOG.md`, `cheatsheet.md` and `docs/en/story-format.md`, and reply in English. The steps below are the same in both languages.
+In short, for English users: first ask for audience and angle (section 0), then write `language: en` and English keys, read `CATALOG.md`, `cheatsheet.md` and `docs/en/story-format.md`, and reply in English. The steps below are the same in both languages.
 
-## 0. Afklar tema og målgruppe først
+## 0. Spørg om målgruppe og vinkel (obligatorisk)
 
-To ting bestemmer alt andet: **hvilket område** emnet hører til (figurer, baggrunde, eksempler, fagord) og **hvem det er til** (sprog, dybde, tal).
+To ting bestemmer alt andet: **hvem det er til** (sprog, dybde, tal, fagord) og **hvilken vinkel** emnet får (hvad historien handler om, og hvad den udelader). De er brugerens valg, ikke dine.
 
-- Kan du udlede begge med sikkerhed fra brugerens besked ("forklar min 8-årige hvordan …", "til vores ingeniørteam …"), så gå videre.
-- Ellers: spørg i **ét** `AskUserQuestion`-kald med to spørgsmål, før du skriver noget:
-  1. **Målgruppe**: Børn (6-11), Unge (12-18), Voksne, Fagfolk.
+- **Spring kun over**, når brugerens egen besked nævner begge, fx "forklar min 8-årige, hvordan en chip regner" eller "til vores ingeniørteam: hvordan vores eval scorer". Kontekst tæller ikke: at emnet er brugerens eget system, eller at brugeren er udvikler, siger ikke, hvem explaineren er til.
+- **Ellers spørg** i **ét** `AskUserQuestion`-kald med to spørgsmål, som det første, du gør (før katalog, kode og planlægning):
+  1. **Målgruppe**: Børn (6-11), Unge (12-18), Voksne, Fagfolk. Sig gerne, hvem du ville gætte på, og hvorfor.
   2. **Vinkel/område**: 2-3 konkrete bud ud fra emnet (fx for "computerchips": "Hvordan en chip regner med strøm", "Hvordan chips bliver lavet", "Chips i hverdagen"), plus brugerens eget.
   Gæt aldrig landbrug, bare fordi eksemplerne i repoet handler om det.
+- **Tilladelser til at arbejde uden at spørge** fra tidligere i samtalen gælder ikke her. En ny explainer er en ny opgave.
+- Har du intet `AskUserQuestion`-værktøj (fx som subagent), så spørg i tekst og stop. Er der ingen at spørge, så vælg selv, og skriv øverst i afrapporteringen: "Målgruppe og vinkel er gættet, ikke valgt af brugeren".
 - Skriv svaret øverst i historien: `maalgruppe: unge` og `tema: elektronik`. Build og tjek bruger det.
 
 | målgruppe | sprog og dybde | tal | ord pr. trin (tjekkes) |
@@ -89,18 +93,19 @@ Personer: `person`, `person2`, `ung`, `barn`, `aeldre`, `laerer`, `ingenioer`, `
 
 ## 3. Arbejdsgang
 
-0. **Version** (ét kald): `bp version`. Skriv motorversionen i din afrapportering. Viser den nyheder fra CHANGELOG, som er relevante, så brug dem. Siger den, at skills er forældede, så sig det til brugeren.
-1. **Læs registret** (ét opslag): `${CLAUDE_PLUGIN_ROOT}/figures/KATALOG.md` lister de indbyggede figurer, positurer, udtryk, elementer og baggrunde. Har projektet egne figurer (`figures/` i projektet), så kør `bp catalog` og læs projektets `figures/KATALOG.md`, der viser begge dele. Formatet står i `${CLAUDE_PLUGIN_ROOT}/docs/historieformat.md`, og `snydeark.md` ligger ved siden af denne fil.
-2. **Planlæg** 5-10 scener med 2-5 trin. Én pointe pr. trin. Start konkret (en person med et problem eller et spørgsmål), zoom ind i mekanismen, zoom ud til konsekvensen. Brug interaktion, hvor den hjælper forståelsen: skyder til tal, quiz til at tjekke forståelse, spor til valg.
-3. **Opret og skriv** (i projektmappen):
+0. **Målgruppe og vinkel** er afklaret med brugeren (afsnit 0). Er de ikke, så stop og spørg nu.
+1. **Version** (ét kald): `bp version`. Skriv motorversionen i din afrapportering. Viser den nyheder fra CHANGELOG, som er relevante, så brug dem. Siger den, at skills er forældede, så sig det til brugeren.
+2. **Læs registret** (ét opslag): `${CLAUDE_PLUGIN_ROOT}/figures/KATALOG.md` lister de indbyggede figurer, positurer, udtryk, elementer og baggrunde. Har projektet egne figurer (`figures/` i projektet), så kør `bp catalog` og læs projektets `figures/KATALOG.md`, der viser begge dele. Formatet står i `${CLAUDE_PLUGIN_ROOT}/docs/historieformat.md`, og `snydeark.md` ligger ved siden af denne fil.
+3. **Planlæg** 5-10 scener med 2-5 trin. Én pointe pr. trin. Start konkret (en person med et problem eller et spørgsmål), zoom ind i mekanismen, zoom ud til konsekvensen. Brug interaktion, hvor den hjælper forståelsen: skyder til tal, quiz til at tjekke forståelse, spor til valg.
+4. **Opret og skriv** (i projektmappen):
    ```
    bp new <navn>                   # explainers/<navn>/story.yaml (+ .gitignore med dist/)
    ```
-4. **Byg og ret**, til der hverken er fejl eller råd:
+5. **Byg og ret**, til der hverken er fejl eller råd:
    ```
    bp build <navn>                 # dist/<navn>.html; fejl og råd på historiens sprog med forslag
    ```
-5. **Tjek og se den, billigt.** Brug ikke browser-panelet trin for trin.
+6. **Tjek og se den, billigt.** Brug ikke browser-panelet trin for trin.
    ```
    bp tjek <navn>                  # layoutfejl uden billeder + råd: bobler under tekst, figurer og molekyler
                                    # dækket af tekst, trin uden bevægelse, scener uden figurer, for lange tekster
@@ -112,7 +117,7 @@ Personer: `person`, `person2`, `ung`, `barn`, `aeldre`, `laerer`, `ingenioer`, `
    bp video <navn> [trin=1-6]      # animeret GIF til README, mail eller chat → dist/video/<navn>.gif
    ```
    Alle spor (`kun:`) gennemgås automatisk. Ret, til `tjek` er tomt, og læs så arkene med Read og ret det, der ser forkert ud.
-6. **Levér.** Fortæl hvor filen ligger, hvilken motorversion den er bygget med, og tilbyd at publicere den som artifact (`file_path` = `dist/<navn>.html`). Nævn nye figurer, du har lagt i projektets `figures/`, og eventuelle "Mangler i motoren". Hvis brugeren har bedt dig om ikke at publicere, så lad være. Flag skrives som `navn=værdi` eller bare ord (`mobil`), fordi PowerShell lader npm æde `--flag`.
+7. **Levér.** Fortæl hvor filen ligger, hvilken målgruppe og vinkel brugeren valgte, hvilken motorversion den er bygget med, og tilbyd at publicere den som artifact (`file_path` = `dist/<navn>.html`). Nævn nye figurer, du har lagt i projektets `figures/`, og eventuelle "Mangler i motoren". Hvis brugeren har bedt dig om ikke at publicere, så lad være. Flag skrives som `navn=værdi` eller bare ord (`mobil`), fordi PowerShell lader npm æde `--flag`.
 
 ## Stil
 
