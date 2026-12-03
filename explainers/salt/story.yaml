@@ -1,0 +1,432 @@
+titel: Salt i vand
+undertitel: Fra ioner i et saltkorn til visne planter på en kystmark, og hvad landmanden kan gøre ved det.
+intro: |
+  En animeret explainer om **salt og saltskader** i otte korte scener. Scroll ned, eller brug piletasterne.
+  Vi starter helt inde i et saltkorn, ser vandet trække det fra hinanden, og zoomer så ud på Bos mark ved kysten.
+afslutning: |
+  **Kort fortalt:** Salt (NaCl) er natrium-ioner (Na⁺) og klorid-ioner (Cl⁻), der holder fast i hinanden, fordi plus og minus tiltrækker hinanden. Vandmolekyler er lidt negative i ilt-enden og lidt positive i brint-enderne, så de kan trække ionerne fra hinanden. Saltet bliver usynligt, men det er der stadig.
+
+  Kommer havvand eller vejsalt ud på marken, bliver jordvandet saltere end vandet inde i rødderne. Så siver vandet den forkerte vej (osmose), og planten tørster i våd jord. Bo kan sprede gips, så calcium skubber natrium af lerkornene, sørge for dræn, så regnen kan skylle saltet ud, og så afgrøder, der tåler salt. Tallene for afgrøderne er afrundede tommelfingerregler.
+kilder:
+  - "Køkkensalt er natriumklorid, NaCl: et krystalgitter af Na⁺ og Cl⁻"
+  - "Havvand indeholder cirka 35 g salt pr. liter (Nordsøen), indre danske farvande mindre"
+  - "Salttolerance for afgrøder: Maas & Hoffman (1977). Tærskel og fald i udbytte omregnet fra dS/m til g salt pr. liter (1 dS/m ≈ 0,64 g/l)"
+  - "Gips (calciumsulfat) bruges til natriumholdig jord: Ca²⁺ erstatter Na⁺ på lerkornene, og natrium vaskes ud med drænvand"
+
+variabler:
+  salt: 4
+beregn:
+  udb_majs: clamp(100 - max(0, salt - 1.1) * 18.8, 0, 100)
+  udb_hvede: clamp(100 - max(0, salt - 3.8) * 11.1, 0, 100)
+  udb_roe: clamp(100 - max(0, salt - 4.5) * 9.2, 0, 100)
+
+scener:
+  # ---------------------------------------------------------------- 1
+  - id: kysten
+    titel: 1 · Syg hvede ved stranden
+    baggrund: {type: mark, lade: false}
+    tekstplads: top
+    figurer:
+      - {id: hav, element: boks, x: 1520, y: 770, w: 420, h: 150, farve: vand, kant: vand2}
+      - {id: havtekst, element: tekst, x: 1500, y: 780, tekst: "Havet", str: 34, farve: hvid}
+      - {id: h1, figur: hvede, x: 820, y: 716, skala: 2.2, positur: vind}
+      - {id: h2, figur: hvede, x: 960, y: 716, skala: 2.2, positur: vind}
+      - {id: h3, figur: hvede, x: 1100, y: 716, skala: 2.2, positur: visne}
+      - {id: h4, figur: hvede, x: 1230, y: 716, skala: 2.2, positur: visne}
+      - {id: bo, figur: landmand, x: 330, y: 716, skala: 2}
+      - {id: barn, figur: barn, x: 560, y: 716, skala: 2, flip: true}
+      - {id: flod, element: pil, fra: [1450, 660], til: [1120, 640], bue: -60, farve: vand2, bredde: 10, vis: 0}
+    trin:
+      - tekst: Det her er **Bo**. Hans mark går helt ned til havet. Nabopigen **Ida** er med ude.
+        bo: {positur: vink, siger: "Kom og se min hvede!"}
+      - tekst: Men hveden tættest på stranden ser syg ud. Bladene hænger, selv om jorden er våd.
+        bo: {positur: peg, udtryk: bekymret, siger: "Den er helt slap derovre."}
+        barn: {udtryk: taenksom}
+        kamera: {x: 860, zoom: 1.2}
+      - tekst: I vinter stod havvand ind over den nederste del af marken under en stormflod.
+        flod: {vis: 1}
+        kamera: {x: 960, zoom: 1.2}
+        barn: {positur: peg, siger: "Så det er saltet?"}
+      - tekst: Gæt med, før vi zoomer helt ind i saltet.
+        kamera: {x: 800, zoom: 1}
+        bo: {positur: taenk, udtryk: taenksom}
+        widget:
+          type: quiz
+          id: gaet
+          spoergsmaal: Hvorfor har hveden det skidt i salt jord?
+          svar: ["Saltet gør vandet så tungt, at det ikke kan stige op", "Saltet gør det svært for rødderne at få vand", "Saltet fryser jorden til"]
+          rigtigt: 2
+          forklaring: "Saltet stjæler vandet fra rødderne. Det ser vi på om lidt. I store mængder er natrium og klorid også direkte giftige for planten."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: overrasket}
+
+  # ---------------------------------------------------------------- 2
+  - id: krystal
+    titel: 2 · Inde i et saltkorn
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1.6}
+    figurer:
+      - {id: korn, element: boks, x: 800, y: 470, w: 84, h: 84, farve: hvid, kant: sky}
+      - {id: k11, element: molekyle, formel: Na+, x: 774, y: 444, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k12, element: molekyle, formel: Cl-, x: 787, y: 444, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k13, element: molekyle, formel: Na+, x: 800, y: 444, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k14, element: molekyle, formel: Cl-, x: 813, y: 444, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k15, element: molekyle, formel: Na+, x: 826, y: 444, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k21, element: molekyle, formel: Cl-, x: 774, y: 457, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k22, element: molekyle, formel: Na+, x: 787, y: 457, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k23, element: molekyle, formel: Cl-, x: 800, y: 457, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k24, element: molekyle, formel: Na+, x: 813, y: 457, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k25, element: molekyle, formel: Cl-, x: 826, y: 457, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k31, element: molekyle, formel: Na+, x: 774, y: 470, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k32, element: molekyle, formel: Cl-, x: 787, y: 470, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k33, element: molekyle, formel: Na+, x: 800, y: 470, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k34, element: molekyle, formel: Cl-, x: 813, y: 470, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k35, element: molekyle, formel: Na+, x: 826, y: 470, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k41, element: molekyle, formel: Cl-, x: 774, y: 483, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k42, element: molekyle, formel: Na+, x: 787, y: 483, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k43, element: molekyle, formel: Cl-, x: 800, y: 483, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k44, element: molekyle, formel: Na+, x: 813, y: 483, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k45, element: molekyle, formel: Cl-, x: 826, y: 483, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k51, element: molekyle, formel: Na+, x: 774, y: 496, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k52, element: molekyle, formel: Cl-, x: 787, y: 496, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k53, element: molekyle, formel: Na+, x: 800, y: 496, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k54, element: molekyle, formel: Cl-, x: 813, y: 496, r: 4.5, etiket: false, bogstaver: true}
+      - {id: k55, element: molekyle, formel: Na+, x: 826, y: 496, r: 4.5, etiket: false, bogstaver: true}
+      - {id: lna, element: tekst, x: 762, y: 434, tekst: "Na⁺\nnatrium", str: 6, anker: end, vis: 0}
+      - {id: lcl, element: tekst, x: 838, y: 448, tekst: "Cl⁻\nklorid", str: 6, anker: start, vis: 0}
+      - {id: pna, element: pil, fra: [763, 438], til: [771, 442], farve: pil, bredde: 0.8, vis: 0}
+      - {id: pcl, element: pil, fra: [838, 446], til: [830, 444], farve: pil, bredde: 0.8, vis: 0}
+    trin:
+      - tekst: Her er ét saltkorn fra køkkenet. Det er kun en halv millimeter bredt. Lad os zoome ind.
+      - tekst: Saltkornet er bygget af to slags små kugler i et perfekt mønster. Sådan et mønster hedder en **krystal**.
+        overgang: 0.9
+        kamera: {x: 800, y: 466, zoom: 7}
+      - tekst: "Kuglerne er **ioner**: atomer med en elektrisk ladning. **Natrium (Na⁺)** er plus-ladet, og **klorid (Cl⁻)** er minus-ladet."
+        lna: {vis: 1}
+        lcl: {vis: 1}
+        pna: {vis: 1}
+        pcl: {vis: 1}
+      - tekst: Plus og minus tiltrækker hinanden, ligesom to magneter. Derfor sidder hver Na⁺ klemt inde mellem Cl⁻, og omvendt. Saltkornet er hårdt.
+        lna: {vis: 0}
+        lcl: {vis: 0}
+        pna: {vis: 0}
+        pcl: {vis: 0}
+        kamera: {zoom: 5}
+
+  # ---------------------------------------------------------------- 3
+  - id: oploesning
+    titel: 3 · Vandet trækker saltet fra hinanden
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 460, zoom: 1.25}
+    figurer:
+      - {id: i00, element: molekyle, formel: Na+, x: 722, y: 392, r: 16, etiket: false, bogstaver: true}
+      - {id: i01, element: molekyle, formel: Cl-, x: 774, y: 392, r: 16, etiket: false, bogstaver: true}
+      - {id: i02, element: molekyle, formel: Na+, x: 826, y: 392, r: 16, etiket: false, bogstaver: true}
+      - {id: i03, element: molekyle, formel: Cl-, x: 878, y: 392, r: 16, etiket: false, bogstaver: true}
+      - {id: i10, element: molekyle, formel: Cl-, x: 722, y: 444, r: 16, etiket: false, bogstaver: true}
+      - {id: i11, element: molekyle, formel: Na+, x: 774, y: 444, r: 16, etiket: false, bogstaver: true}
+      - {id: i12, element: molekyle, formel: Cl-, x: 826, y: 444, r: 16, etiket: false, bogstaver: true}
+      - {id: i13, element: molekyle, formel: Na+, x: 878, y: 444, r: 16, etiket: false, bogstaver: true}
+      - {id: i20, element: molekyle, formel: Na+, x: 722, y: 496, r: 16, etiket: false, bogstaver: true}
+      - {id: i21, element: molekyle, formel: Cl-, x: 774, y: 496, r: 16, etiket: false, bogstaver: true}
+      - {id: i22, element: molekyle, formel: Na+, x: 826, y: 496, r: 16, etiket: false, bogstaver: true}
+      - {id: i23, element: molekyle, formel: Cl-, x: 878, y: 496, r: 16, etiket: false, bogstaver: true}
+      - {id: i30, element: molekyle, formel: Cl-, x: 722, y: 548, r: 16, etiket: false, bogstaver: true}
+      - {id: i31, element: molekyle, formel: Na+, x: 774, y: 548, r: 16, etiket: false, bogstaver: true}
+      - {id: i32, element: molekyle, formel: Cl-, x: 826, y: 548, r: 16, etiket: false, bogstaver: true}
+      - {id: i33, element: molekyle, formel: Na+, x: 878, y: 548, r: 16, etiket: false, bogstaver: true}
+      - {id: w0, element: molekyle, formel: H2O, x: 300, y: 380, r: 34, etiket: false, bogstaver: true}
+      - {id: dm, element: tekst, x: 300, y: 326, tekst: "δ−", str: 40, farve: atomO}
+      - {id: dp1, element: tekst, x: 228, y: 470, tekst: "δ+", str: 40, farve: pil}
+      - {id: dp2, element: tekst, x: 372, y: 470, tekst: "δ+", str: 40, farve: pil}
+      - {id: w1, element: molekyle, formel: H2O, x: 420, y: 700, r: 11, etiket: false}
+      - {id: w2, element: molekyle, formel: H2O, x: 560, y: 380, r: 11, etiket: false, rot: 40}
+      - {id: w3, element: molekyle, formel: H2O, x: 520, y: 800, r: 11, etiket: false, rot: -60}
+      - {id: w4, element: molekyle, formel: H2O, x: 1250, y: 300, r: 11, etiket: false, rot: 120}
+      - {id: w5, element: molekyle, formel: H2O, x: 1350, y: 520, r: 11, etiket: false, rot: 30}
+      - {id: w6, element: molekyle, formel: H2O, x: 1180, y: 700, r: 11, etiket: false, rot: -100}
+      - {id: w7, element: molekyle, formel: H2O, x: 1050, y: 820, r: 11, etiket: false, rot: 60}
+      - {id: w8, element: molekyle, formel: H2O, x: 700, y: 830, r: 11, etiket: false, rot: 160}
+    trin:
+      - tekst: "Nu kommer saltet i vand. Vandmolekylet (H₂O) er skævt: ilt-enden er en smule minus (δ−), og de to brint-ender er en smule plus (δ+)."
+      - tekst: Vandmolekylerne drejer sig mod krystallen. Minus-enden vender mod Na⁺, og plus-enderne vender mod Cl⁻.
+        overgang: 0.9
+        w0: {vis: 0}
+        dm: {vis: 0}
+        dp1: {vis: 0}
+        dp2: {vis: 0}
+        w1: {x: 686, y: 392, rot: 90}
+        w2: {x: 722, y: 356, rot: 180}
+        w3: {x: 680, y: 444, rot: -90}
+        w4: {x: 878, y: 350, rot: 0}
+        w5: {x: 922, y: 392, rot: 90}
+        w6: {x: 914, y: 444, rot: -90}
+        w7: {x: 878, y: 584, rot: 0}
+        w8: {x: 722, y: 592, rot: 180}
+      - tekst: Mange små træk giver et stort træk. Ionerne på hjørnerne bliver revet løs, og vandmolekylerne følger med som en lille sky.
+        overgang: 0.9
+        i00: {x: 450, y: 420}
+        w1: {x: 414, y: 420, rot: 90}
+        w2: {x: 450, y: 384, rot: 180}
+        w3: {x: 450, y: 456, rot: 0}
+        i03: {x: 1150, y: 420}
+        w4: {x: 1150, y: 378, rot: 0}
+        w5: {x: 1194, y: 420, rot: 90}
+        w6: {x: 1150, y: 464, rot: 180}
+      - tekst: Til sidst er hele krystallen opløst. Saltet er usynligt, men det er der stadig, som frie ioner, der svømmer rundt i vandet.
+        overgang: 0.95
+        vaegt: 1.4
+        i00: {x: 400, y: 400}
+        w1: {x: 364, y: 400, rot: 90}
+        w2: {x: 400, y: 364, rot: 180}
+        w3: {x: 400, y: 436, rot: 0}
+        i01: {x: 660, y: 380}
+        i02: {x: 900, y: 310}
+        i03: {x: 1240, y: 330}
+        w4: {x: 1240, y: 288, rot: 0}
+        w5: {x: 1284, y: 330, rot: 90}
+        w6: {x: 1240, y: 374, rot: 180}
+        i10: {x: 280, y: 480}
+        i11: {x: 560, y: 470}
+        i12: {x: 1010, y: 440}
+        i13: {x: 1360, y: 490}
+        i20: {x: 380, y: 650}
+        i21: {x: 700, y: 610}
+        i22: {x: 880, y: 560}
+        i23: {x: 1150, y: 600}
+        i30: {x: 260, y: 790}
+        i31: {x: 560, y: 780}
+        i32: {x: 960, y: 760}
+        i33: {x: 1300, y: 760}
+        w7: {x: 1300, y: 796, rot: 0}
+        w8: {x: 260, y: 834, rot: 180}
+      - tekst: Tjek, om du har fanget det.
+        kamera: {x: 700, y: 330, zoom: 1.05}
+        widget:
+          type: quiz
+          id: vandq
+          spoergsmaal: Hvilken ende af vandmolekylet vender mod natrium (Na⁺)?
+          svar: ["Ilt-enden, der er lidt minus", "Brint-enderne, der er lidt plus", "Det er ligegyldigt"]
+          rigtigt: 1
+          forklaring: "Na⁺ er plus, så den trækker i vandets minus-ende: ilten. Cl⁻ er minus og trækker i brint-enderne."
+
+  # ---------------------------------------------------------------- 4
+  - id: marken
+    titel: 4 · Zoom ud til marken
+    baggrund: {type: mark, lade: false}
+    tekstplads: top
+    kamera: {x: 1006, y: 850, zoom: 11}
+    figurer:
+      - {id: vej, element: boks, x: 170, y: 760, w: 380, h: 70, farve: beton, kant: metal2}
+      - {id: hav, element: boks, x: 1520, y: 770, w: 420, h: 150, farve: vand, kant: vand2}
+      - {id: havtekst, element: tekst, x: 1500, y: 780, tekst: "Havet", str: 34, farve: hvid}
+      - {id: spreder, figur: kalkspreder, x: 80, y: 716, skala: 1.1, detalje: "En spreder med vejsalt. Kommunen salter vejene, når det fryser."}
+      - {id: trak, figur: traktor, x: 278, y: 716, skala: 1.1}
+      - {id: h1, figur: hvede, x: 540, y: 716, skala: 2, positur: vind}
+      - {id: h2, figur: hvede, x: 680, y: 716, skala: 2, positur: vind}
+      - {id: h3, figur: hvede, x: 820, y: 716, skala: 2, positur: vind}
+      - {id: h4, figur: hvede, x: 960, y: 716, skala: 2, positur: vind}
+      - {id: h5, figur: hvede, x: 1100, y: 716, skala: 2, positur: vind}
+      - {id: h6, figur: hvede, x: 1240, y: 716, skala: 2, positur: vind}
+      - {id: z1, element: molekyle, formel: Na+, x: 1000, y: 852, r: 1.6, etiket: false}
+      - {id: z2, element: molekyle, formel: Cl-, x: 1013, y: 848, r: 1.6, etiket: false}
+      - {id: z3, element: molekyle, formel: H2O, x: 994, y: 844, r: 1.2, etiket: false}
+      - {id: z4, element: molekyle, formel: H2O, x: 1019, y: 855, r: 1.2, etiket: false, rot: 120}
+      - {id: flod, element: pil, fra: [1440, 680], til: [1110, 650], bue: -70, farve: vand2, bredde: 10, vis: 0}
+      - {id: stænk, element: pil, fra: [260, 690], til: [520, 690], bue: -50, farve: sten, bredde: 8, stiplet: true, vis: 0}
+    trin:
+      - tekst: De samme ioner findes ude i Bos mark. De svømmer rundt i det tynde lag vand mellem jordkornene.
+      - tekst: Zoom ud. Det her er Bos mark mellem vejen og havet. Saltet kan komme ind fra begge sider.
+        overgang: 0.95
+        vaegt: 1.3
+        kamera: {x: 800, y: 470, zoom: 1}
+      - tekst: "**Havvand:** ved stormflod skyller havet ind over lave marker. Én liter havvand har cirka 35 gram salt."
+        flod: {vis: 1}
+        h5: {positur: visne}
+        h6: {positur: visne}
+        kamera: {x: 1150, y: 560, zoom: 1.4}
+      - tekst: "**Vejsalt:** om vinteren saltes vejene. Smeltevand og sprøjt fra bilerne ender i rabatten og de nærmeste meter af marken."
+        spreder: {positur: arbejd}
+        stænk: {vis: 1}
+        h1: {positur: visne}
+        kamera: {x: 450, y: 560, zoom: 1.4}
+      - tekst: Salt fordamper ikke, når vandet gør. Det bliver i jorden, indtil regnen skyller det ned forbi rødderne.
+        spreder: {positur: stille}
+        kamera: {x: 800, y: 470, zoom: 1}
+
+  # ---------------------------------------------------------------- 5
+  - id: osmose
+    titel: 5 · Saltet stjæler vandet
+    baggrund: {type: flad, farve: jord2}
+    tekstplads: top
+    kamera: {x: 800, y: 500, zoom: 1}
+    figurer:
+      - {id: celle, element: boks, x: 520, y: 560, w: 480, h: 400, farve: straa, kant: straa2, titel: "Rodcelle", str: 30}
+      - {id: jordtekst, element: tekst, x: 1180, y: 420, tekst: "Jordvand", str: 34, farve: hvid}
+      - {id: su1, element: molekyle, formel: C6H12O6, x: 430, y: 560, r: 5, etiket: false}
+      - {id: su2, element: molekyle, formel: C6H12O6, x: 610, y: 650, r: 5, etiket: false}
+      - {id: su3, element: molekyle, formel: NO3-, x: 620, y: 530, r: 10, etiket: false}
+      - {id: su4, element: molekyle, formel: NO3-, x: 420, y: 680, r: 10, etiket: false}
+      - {id: v1, element: molekyle, formel: H2O, x: 960, y: 520, r: 13, etiket: false}
+      - {id: v2, element: molekyle, formel: H2O, x: 1080, y: 620, r: 13, etiket: false, rot: 60}
+      - {id: v3, element: molekyle, formel: H2O, x: 1000, y: 720, r: 13, etiket: false, rot: -40}
+      - {id: v4, element: molekyle, formel: H2O, x: 1300, y: 540, r: 13, etiket: false, rot: 150}
+      - {id: v5, element: molekyle, formel: H2O, x: 1380, y: 700, r: 13, etiket: false, rot: 90}
+      - {id: s1, element: molekyle, formel: Na+, x: 1140, y: 520, r: 13, etiket: false, bogstaver: true, vis: 0}
+      - {id: s2, element: molekyle, formel: Cl-, x: 1220, y: 600, r: 13, etiket: false, bogstaver: true, vis: 0}
+      - {id: s3, element: molekyle, formel: Na+, x: 1420, y: 600, r: 13, etiket: false, bogstaver: true, vis: 0}
+      - {id: s4, element: molekyle, formel: Cl-, x: 1160, y: 760, r: 13, etiket: false, bogstaver: true, vis: 0}
+      - {id: s5, element: molekyle, formel: Na+, x: 1290, y: 800, r: 13, etiket: false, bogstaver: true, vis: 0}
+      - {id: s6, element: molekyle, formel: Cl-, x: 1460, y: 480, r: 13, etiket: false, bogstaver: true, vis: 0}
+      - {id: s7, element: molekyle, formel: Na+, x: 940, y: 820, r: 13, etiket: false, bogstaver: true, vis: 0}
+      - {id: s8, element: molekyle, formel: Cl-, x: 1060, y: 450, r: 13, etiket: false, bogstaver: true, vis: 0}
+      - {id: ind, element: pil, fra: [940, 600], til: [700, 600], bue: 0, farve: vand, bredde: 12, vis: 0}
+      - {id: ud, element: pil, fra: [700, 600], til: [940, 600], bue: 0, farve: vand, bredde: 12, vis: 0}
+    trin:
+      - tekst: Lad os zoome ind på en rod. Den er bygget af celler. Inde i cellen er vandet fyldt med opløst sukker og næring.
+      - tekst: "Vand vandrer altid derhen, hvor der er **mest opløst stof**. Det hedder **osmose**. Normalt er det inde i roden, så vandet siver ind."
+        overgang: 0.9
+        ind: {vis: 1}
+        v1: {x: 560, y: 440}
+        v2: {x: 460, y: 620}
+        v3: {x: 640, y: 720}
+      - tekst: Men nu kommer der saltvand. Pludselig er der mere opløst stof uden for roden end inde i den.
+        ind: {vis: 0}
+        s1: {vis: 1}
+        s2: {vis: 1}
+        s3: {vis: 1}
+        s4: {vis: 1}
+        s5: {vis: 1}
+        s6: {vis: 1}
+        s7: {vis: 1}
+        s8: {vis: 1}
+      - tekst: Så vender strømmen. Vandet siver **ud** af roden, og planten tørster, selv om jorden er våd.
+        overgang: 0.9
+        ud: {vis: 1}
+        v1: {x: 1020, y: 560}
+        v2: {x: 1120, y: 690}
+        v3: {x: 900, y: 660}
+        celle: {sy: 0.94, farve: straa2}
+
+  # ---------------------------------------------------------------- 6
+  - id: taalegraense
+    titel: 6 · Hvor meget kan planterne tåle?
+    baggrund: {type: mark, lade: false}
+    tekstplads: top
+    figurer:
+      - {id: bo, figur: landmand, x: 170, y: 716, skala: 2}
+      - id: graf
+        element: soejler
+        x: 640
+        y: 640
+        w: 540
+        h: 300
+        max: 100
+        enhed: "%"
+        data:
+          - {etiket: "Majs", vaerdi: "=udb_majs", farve: data3}
+          - {etiket: "Hvede", vaerdi: "=udb_hvede", farve: data4}
+          - {etiket: "Roer", vaerdi: "=udb_roe", farve: data5}
+      - {id: majs, figur: majs, x: 1060, y: 716, skala: 1.5, positur: "=udb_majs < 60 ? 'visne' : 'vind'"}
+      - {id: hvede, figur: hvede, x: 1260, y: 716, skala: 2.6, positur: "=udb_hvede < 60 ? 'visne' : 'vind'"}
+      - {id: roe, figur: roe, x: 1450, y: 716, skala: 2.4, positur: "=udb_roe < 60 ? 'visne' : 'vind'"}
+    trin:
+      - tekst: Planter er ikke lige følsomme. Søjlerne viser, hvor stor en høst de tre afgrøder giver, sammenlignet med en normal høst.
+        bo: {positur: peg}
+      - tekst: "Skru op for saltet. Ved **{fmt(salt, 1)} g salt** pr. liter jordvand giver majs {fmt(udb_majs)} %, hvede {fmt(udb_hvede)} % og roer {fmt(udb_roe)} % af en normal høst."
+        bo: {positur: hvile, udtryk: "=udb_hvede < 60 ? 'bekymret' : 'glad'"}
+        widget: {type: skyder, var: salt, min: 0, max: 12, trin: 0.5, etiket: "Salt i jordvandet", enhed: "g/l", decimaler: 1}
+      - tekst: Til sammenligning har havvand cirka 35 gram salt pr. liter. Selv en lille smule havvand i jorden er altså meget.
+        bo: {positur: taenk, udtryk: taenksom, siger: "Roerne klarer sig bedst."}
+
+  # ---------------------------------------------------------------- 7
+  - id: gips
+    titel: 7 · Gips skubber natrium væk
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 540, zoom: 1.3}
+    figurer:
+      - {id: ler, element: boks, x: 800, y: 590, w: 760, h: 110, farve: jord, kant: jord2, titel: "Lerkorn (minus-ladet overflade)", tekstfarve: hvid, str: 24}
+      - {id: n1, element: molekyle, formel: Na+, x: 540, y: 512, r: 15, etiket: false, bogstaver: true}
+      - {id: n2, element: molekyle, formel: Na+, x: 690, y: 512, r: 15, etiket: false, bogstaver: true}
+      - {id: n3, element: molekyle, formel: Na+, x: 910, y: 512, r: 15, etiket: false, bogstaver: true}
+      - {id: n4, element: molekyle, formel: Na+, x: 1060, y: 512, r: 15, etiket: false, bogstaver: true}
+      - {id: c1, element: molekyle, formel: Ca2+, x: 520, y: 260, r: 15, bogstaver: true, vis: 0}
+      - {id: c2, element: molekyle, formel: Ca2+, x: 1080, y: 260, r: 15, bogstaver: true, vis: 0}
+      - {id: so1, element: molekyle, formel: SO42-, x: 1250, y: 380, r: 11, vis: 0}
+      - {id: vask1, element: pil, fra: [300, 480], til: [300, 800], bue: 0, farve: vand2, bredde: 10, vis: 0}
+      - {id: vask2, element: pil, fra: [1300, 480], til: [1300, 800], bue: 0, farve: vand2, bredde: 10, vis: 0}
+    trin:
+      - tekst: "Natrium (Na⁺) fra saltet sætter sig fast på lerkornene i jorden, fordi deres overflade er minus-ladet."
+      - tekst: Na⁺ er en dårlig lim. Jorden bliver tæt og klistret, så vand og luft har svært ved at komme ned.
+        n1: {y: 508}
+      - tekst: "Bo kan sprede **gips** (calciumsulfat). I vandet giver gipsen **calcium (Ca²⁺)** med dobbelt plus-ladning, og sulfat (SO₄²⁻)."
+        overgang: 0.8
+        c1: {vis: 1, x: 615, y: 340}
+        c2: {vis: 1, x: 985, y: 340}
+        so1: {vis: 1}
+      - tekst: Calcium holder bedre fast end natrium. Én Ca²⁺ skubber to Na⁺ væk og limer lerkornene sammen i små krummer.
+        overgang: 0.9
+        c1: {x: 615, y: 512}
+        c2: {x: 985, y: 512}
+        n1: {x: 420, y: 400}
+        n2: {x: 700, y: 380}
+        n3: {x: 900, y: 380}
+        n4: {x: 1180, y: 400}
+      - tekst: Nu kan regnvandet sive ned gennem jorden igen og tage natrium og klorid med sig, ned under rødderne.
+        overgang: 0.9
+        vask1: {vis: 1}
+        vask2: {vis: 1}
+        n1: {x: 330, y: 820}
+        n2: {x: 260, y: 760}
+        n3: {x: 1340, y: 760}
+        n4: {x: 1270, y: 820}
+
+  # ---------------------------------------------------------------- 8
+  - id: bos_plan
+    titel: 8 · Bos plan
+    baggrund: jordprofil
+    tekstplads: top
+    kamera: {x: 800, y: 300, zoom: 1}
+    figurer:
+      - {id: bo, figur: landmand, x: 200, y: 262, skala: 1.6}
+      - {id: spreder, figur: kalkspreder, x: 430, y: 262, skala: 1.3}
+      - {id: trak, figur: traktor, x: 664, y: 262, skala: 1.3}
+      - {id: dræn, element: sti, punkter: [[300, 640], [1500, 640]], farve: metal2, bredde: 22, stiplet: false, vis: 0}
+      - {id: draentekst, element: tekst, x: 900, y: 700, tekst: "Drænrør", str: 32, farve: hvid, vis: 0}
+      - {id: ned1, element: pil, fra: [700, 330], til: [700, 610], farve: vand2, bredde: 9, stiplet: true, vis: 0}
+      - {id: ned2, element: pil, fra: [1100, 330], til: [1100, 610], farve: vand2, bredde: 9, stiplet: true, vis: 0}
+      - {id: r1, figur: roe, x: 1050, y: 262, skala: 1.8, alpha: 0}
+      - {id: r2, figur: roe, x: 1220, y: 262, skala: 1.8, alpha: 0}
+      - {id: r3, figur: roe, x: 1390, y: 262, skala: 1.8, alpha: 0}
+    trin:
+      - tekst: Tilbage hos Bo. Han har tre ting, han kan gøre ved den salte del af marken.
+        bo: {positur: peg, udtryk: glad, siger: "Nu har jeg en plan!"}
+      - tekst: "**1. Gips.** Den spredes ligesom kalk. Almindelig kalk giver også calcium, men virker langsommere og bedst på sur jord."
+        overgang: 0.9
+        spreder: {positur: arbejd, x: 830}
+        trak: {positur: koer, x: 1064}
+        bo: {positur: hvile, siger: null}
+      - tekst: "**2. Dræn.** Rør i jorden leder vandet væk. Så kan regnen skylle saltet ned forbi rødderne og ud, i stedet for at det salte vand bliver stående."
+        spreder: {positur: koer, x: 1800}
+        trak: {positur: koer, x: 2034}
+        dræn: {vis: 1}
+        draentekst: {vis: 1}
+        ned1: {vis: 1}
+        ned2: {vis: 1}
+      - tekst: "**3. Afgrøder, der tåler salt.** De første år sår Bo roer og byg nærmest kysten. De klarer sig langt bedre end majs og kartofler."
+        r1: {alpha: 1}
+        r2: {alpha: 1}
+        r3: {alpha: 1}
+        bo: {positur: juble, udtryk: begejstret}
+      - tekst: Sidste spørgsmål.
+        bo: {positur: hvile, udtryk: taenksom}
+        widget:
+          type: quiz
+          id: slut
+          spoergsmaal: Hvorfor tørster planten i salt jord, selv om jorden er våd?
+          svar: ["Saltet stopper regnen", "Vandet siver ud af rødderne mod det salte jordvand", "Saltet spiser rødderne op"]
+          rigtigt: 2
+          forklaring: "Osmose: vandet vandrer derhen, hvor der er mest opløst stof. Når jordvandet er saltere end roden, går vandet den forkerte vej."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: bekymret}

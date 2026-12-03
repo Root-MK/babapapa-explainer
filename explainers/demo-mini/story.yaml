@@ -1,0 +1,32 @@
+titel: Mød Bo
+undertitel: En lille prøve på motoren med tre scener.
+intro: Bo er landmand. Her ser du, hvordan figurer, bobler og kamera arbejder sammen.
+
+scener:
+  - id: hej
+    titel: Hej
+    baggrund: mark
+    figurer:
+      - id: bo
+        figur: landmand
+        x: 520
+      - id: ko
+        figur: ko
+        x: 1500
+        flip: true
+      - id: traktor
+        figur: traktor
+        x: 1150
+        skala: 1.3
+    trin:
+      - tekst: Det her er **Bo**. Han har en mark, en ko og en traktor.
+        bo: {positur: vink, siger: "Hej med dig!"}
+      - tekst: Koen kommer gående ind på marken.
+        ko: {x: 900, positur: gaa}
+        bo: {positur: peg, udtryk: begejstret}
+      - tekst: Bo kigger op. Hvad er der deroppe?
+        ko: {positur: graes}
+        bo: {positur: kig_op, udtryk: overrasket, siger: "Hvad er det?"}
+        kamera: {y: -1400, zoom: 0.8}
+      - tekst: Helt oppe i rummet, langt over skyerne.
+        kamera: {y: -3200, zoom: 1}

@@ -1,0 +1,49 @@
+{
+ "navn": "jordbor",
+ "kategori": "maskiner",
+ "rig": "ingen",
+ "beskrivelse": "Jordbor til jordprøver. Origo er håndtaget, så det kan sidde i en hånd (i: {figur, led: armR2, y: 23}).",
+ "hoejde": 110,
+ "ankre": {
+  "top": [
+   0,
+   -10
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -18,
+    -6,
+    36,
+    10,
+    5
+   ],
+   "c": "sproejte2"
+  },
+  {
+   "rect": [
+    -3,
+    0,
+    6,
+    96,
+    2
+   ],
+   "c": "metal"
+  },
+  {
+   "path": "M-5,96 L5,96 L0,110 Z",
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -5,
+    70,
+    10,
+    26,
+    3
+   ],
+   "c": "metal2"
+  }
+ ]
+}

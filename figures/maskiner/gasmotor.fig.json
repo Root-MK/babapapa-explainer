@@ -1,0 +1,35 @@
+{
+  "navn": "gasmotor",
+  "kategori": "maskiner",
+  "rig": "maskine",
+  "beskrivelse": "Gasmotor med generator (kraftvarmeenhed) i en container: skorsten på taget, svinghjul der snurrer (positur koer eller arbejd), lyn-skilt for strøm og et rødt varmerør. Brænder biogas eller naturgas og laver strøm og varme. Ankre: skorsten (røgen ud), gas (gasrøret ind til venstre), varme (varmerøret til højre).",
+  "hoejde": 190,
+  "ankre": {
+    "top": [0, -190],
+    "skorsten": [70, -190],
+    "gas": [-130, -40],
+    "varme": [130, -30]
+  },
+  "dele": [
+    { "rect": [-132, -46, 30, 12, 4], "c": "graes2" },
+    { "rect": [102, -36, 30, 12, 4], "c": "data1" },
+    { "id": "body", "o": [0, 0], "indhold": [
+      { "rect": [-110, -130, 220, 130, 10], "c": "metal" },
+      { "rect": [-110, -10, 220, 10, 3], "c": "metal2" },
+      { "rect": [60, -190, 20, 66, 4], "c": "metal2" },
+      { "rect": [56, -194, 28, 10, 3], "c": "daek" },
+      { "rect": [-96, -116, 100, 92, 10], "c": "panel2" },
+      { "id": "rotor", "o": [-46, -70], "indhold": [
+        { "circle": [0, 0, 36], "c": "daek" },
+        { "circle": [0, 0, 28], "c": "metal2" },
+        { "rect": [-26, -4, 52, 8, 3], "c": "daek", "ns": true },
+        { "rect": [-4, -26, 8, 52, 3], "c": "daek", "ns": true },
+        { "circle": [0, 0, 8], "c": "nav" }
+      ] },
+      { "rect": [20, -112, 76, 76, 10], "c": "panel" },
+      { "poly": [64, -104, 40, -72, 56, -72, 48, -44, 76, -80, 60, -80, 70, -104], "c": "sol" },
+      { "circle": [36, -24, 5], "c": "signal", "ns": true },
+      { "circle": [52, -24, 5], "c": "lys", "ns": true }
+    ] }
+  ]
+}

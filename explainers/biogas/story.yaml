@@ -1,0 +1,328 @@
+titel: Fra gylle til strøm
+undertitel: Sådan laver bakterier uden ilt gylle om til biogas, og hvorfor det er godt for klimaet.
+intro: |
+  En animeret explainer om **biogas** i syv korte scener. Scroll ned, eller brug piletasterne.
+  Du følger gyllen fra stalden over rådnetanken til gasmotoren, regner selv på Bos køer og vælger, hvad han skal gøre med gyllen.
+afslutning: |
+  **Kort fortalt:** Gylle er fuld af rester fra foderet. I en lukket tank uden ilt spiser bakterier resterne og laver dem om til **biogas**: cirka to tredjedele metan (CH₄) og en tredjedel kuldioxid (CO₂). Gassen brændes i en gasmotor, som driver en generator. Det giver strøm og varme.
+
+  Uden biogasanlæg går en del af den samme metan direkte op i luften fra gyllelageret. Metan er en meget stærkere drivhusgas end CO₂. Når metanen i stedet bliver brændt, bliver den til CO₂ og vand, og CO₂'en er kulstof, som planterne lige har taget fra luften. Den afgassede gylle kan stadig bruges som gødning på marken.
+
+  Tallene er afrundede eksempler: 22 tons gylle pr. ko om året, 14 m³ metan pr. ton gylle, 10 kWh pr. m³ metan, 40 % til strøm og 45 % til varme.
+kilder:
+  - "Forenklet nedbrydning uden ilt: C₆H₁₂O₆ → 3 CH₄ + 3 CO₂"
+  - "Forbrænding af metan: CH₄ + 2 O₂ → CO₂ + 2 H₂O"
+  - "Biogas: cirka 60-65 % metan, resten mest CO₂. Metan indeholder cirka 10 kWh pr. m³"
+  - "Kvæggylle: cirka 20-25 tons pr. malkeko om året og cirka 20-25 m³ biogas pr. ton"
+  - "Gasmotor med generator: cirka 40 % strøm og 45 % varme"
+  - "Metan er cirka 28 gange stærkere drivhusgas end CO₂ (100 år, IPCC AR5)"
+  - "En dansk husstand bruger cirka 4.000 kWh strøm om året"
+  - "Udledning fra lageret er sat til 1,5 kg metan pr. ton ubehandlet gylle og 0,5 kg for afgasset gylle (forenklet eksempel)"
+
+variabler:
+  koer: 150
+  lager: biogas
+beregn:
+  gylle: koer * 22
+  metan: gylle * 14
+  energi: metan * 10
+  el: energi * 0.4
+  varme: energi * 0.45
+  huse: el / 4000
+  lager_uden: gylle * 1.5
+  lager_med: gylle * 0.5
+  co2e_uden: lager_uden * 28 / 1000
+  co2e_med: lager_med * 28 / 1000
+  co2e_sparet: co2e_uden - co2e_med
+
+scener:
+  # ---------------------------------------------------------------- 1
+  - id: stalden
+    titel: 1 · Masser af gylle
+    baggrund: {type: mark, lade: false}
+    tekstplads: top
+    figurer:
+      - {id: stald, figur: stald, x: 420, y: 700, skala: 1.3}
+      - {id: tank, figur: gylletank, x: 1180, y: 712, skala: 1.4}
+      - {id: ko1, figur: ko, x: 260, y: 720, skala: 1.5, positur: graes}
+      - {id: ko2, figur: ko, x: 560, y: 724, skala: 1.5, flip: true}
+      - {id: bo, figur: landmand, x: 820, y: 726, skala: 2}
+      - {id: roer, element: pil, fra: [700, 680], til: [1010, 600], bue: 30, farve: jord2, bredde: 12, hoved: false, vis: 0}
+      - {id: m1, element: molekyle, formel: CH4, x: 1120, y: 560, r: 16, vis: 0}
+      - {id: m2, element: molekyle, formel: CH4, x: 1240, y: 560, r: 16, vis: 0}
+      - {id: m3, element: molekyle, formel: CH4, x: 1180, y: 560, r: 16, vis: 0, bogstaver: true}
+    trin:
+      - tekst: Det her er **Bo**. Han har 150 malkekøer. Køerne spiser, og det, der kommer ud i den anden ende, hedder **gylle**.
+        bo: {positur: vink, udtryk: glad, siger: "Mine køer laver flere tusind tons gylle om året!"}
+      - tekst: Gyllen pumpes ud fra stalden til en stor, åben beholder, **gyllelageret**. Her står den i måneder, til den skal ud på marken som gødning.
+        overgang: 0.8
+        roer: {vis: 1}
+        bo: {positur: peg, udtryk: neutral}
+        kamera: {x: 1000, y: 520, zoom: 1.4}
+      - tekst: "Mens gyllen står der, bobler der usynlig gas op. En stor del af den er **metan (CH₄)**: ét kulstof (C) med fire brint (H)."
+        overgang: 0.9
+        kamera: {x: 1180, y: 450, zoom: 2}
+        m1: {vis: 1, y: 380}
+        m2: {vis: 1, y: 300}
+        m3: {vis: 1, y: 330, r: 26}
+      - tekst: Metan er en kraftig drivhusgas. Men den kan også brænde. Gæt med, før vi kigger ned i gyllen.
+        kamera: {x: 800, y: 450, zoom: 1}
+        bo: {positur: taenk, udtryk: taenksom, siger: "Hvem laver egentlig den gas?"}
+        widget:
+          type: quiz
+          id: gaet
+          spoergsmaal: Hvor kommer metanen fra gyllen fra?
+          svar: ["Den var i foderet fra starten", "Bakterier i gyllen laver den", "Den kommer fra luften"]
+          rigtigt: 2
+          forklaring: "Bittesmå bakterier spiser resterne af foderet i gyllen. Metanen er deres affald. Det ser vi på nu."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: overrasket}
+
+  # ---------------------------------------------------------------- 2
+  - id: vejen
+    titel: 2 · Stald, tank og motor
+    baggrund: {type: mark, lade: false}
+    tekstplads: top
+    kamera: {x: 800, y: 450, zoom: 1}
+    figurer:
+      - {id: stald, figur: stald, x: 250, y: 700, skala: 0.75}
+      - {id: anlaeg, figur: biogasanlaeg, x: 800, y: 708, skala: 1.15}
+      - {id: motor, figur: gasmotor, x: 1360, y: 712, skala: 1.1}
+      - {id: p1, element: pil, fra: [430, 640], til: [550, 640], bue: 0, farve: jord2, bredde: 10, vis: 0}
+      - {id: p2, element: pil, fra: [1050, 600], til: [1210, 640], bue: 30, farve: graes2, bredde: 10, vis: 0}
+      - {id: l1, element: tekst, x: 250, y: 790, tekst: "Stald", str: 34}
+      - {id: l2, element: tekst, x: 800, y: 790, tekst: "Rådnetank", str: 34, vis: 0}
+      - {id: l3, element: tekst, x: 1360, y: 790, tekst: "Gasmotor", str: 34, vis: 0}
+      - {id: bo, figur: landmand, x: 120, y: 716, skala: 1.4, alpha: 0}
+    trin:
+      - tekst: I stedet for at lade gassen slippe ud, kan Bo fange den. Det sker i tre stop.
+        kamera: {x: 250, y: 560, zoom: 1.8}
+        bo: {alpha: 1, siger: "Først kommer gyllen ud af stalden."}
+      - tekst: "Gyllen pumpes ind i en **rådnetank**. Den er helt lukket, så der hverken kommer ilt ind eller gas ud. Kuplerne på taget samler gassen."
+        overgang: 0.8
+        kamera: {x: 760, y: 560, zoom: 1.5}
+        p1: {vis: 1}
+        l2: {vis: 1}
+      - tekst: "Gassen kaldes **biogas**. Den ledes videre i et rør til en **gasmotor**, der laver strøm og varme."
+        overgang: 0.8
+        kamera: {x: 1300, y: 560, zoom: 1.6}
+        p2: {vis: 1}
+        l3: {vis: 1}
+        motor: {positur: koer}
+      - tekst: Hele vejen fra stald til stikkontakt. Lad os kigge ind i tanken.
+        kamera: {x: 800, y: 500, zoom: 1}
+
+  # ---------------------------------------------------------------- 3
+  - id: tanken
+    titel: 3 · Inde i tanken uden ilt
+    baggrund: {type: flad, farve: jord2}
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: skilt, element: boks, x: 800, y: 300, w: 640, h: 110, titel: "Ingen ilt (O₂) herinde", linjer: ["Mørkt og varmt: cirka 38 °C"], str: 26}
+      - {id: bak1, figur: jordbakterie, x: 420, y: 720, skala: 2.6, positur: kryb, svaev: 8}
+      - {id: bak2, figur: jordbakterie, x: 1180, y: 740, skala: 2.2, positur: kryb, flip: true, svaev: 10}
+      - {id: bak3, figur: jordbakterie, x: 800, y: 780, skala: 2.4, positur: kryb, svaev: 6}
+      - id: reak
+        element: reaktion
+        x: 800
+        y: 520
+        r: 20
+        afstand: 820
+        fra: [[C6H12O6, 1]]
+        til: [[CH4, 3], [CO2, 3]]
+        piltekst: "bakterier uden ilt"
+        t: 0
+        vis: 0
+    trin:
+      - tekst: Rådnetanken er mørk, varm og lukket. Der er ingen ilt. Det er lige, hvad en særlig slags bakterier kan lide.
+        bak1: {udtryk: glad, siger: "Endelig fred for ilten!"}
+      - tekst: "Gyllen er fuld af rester fra foderet: sukker, stivelse og plantefibre. Det er stoffer af **kulstof (C), brint (H) og ilt (O)**. Vi viser dem som sukker, C₆H₁₂O₆."
+        overgang: 0.8
+        skilt: {vis: 0}
+        reak: {vis: 1}
+        kamera: {x: 480, y: 520, zoom: 1.5}
+      - tekst: Bakterierne skiller molekylerne ad og bruger lidt af energien selv. Atomerne bytter plads.
+        vaegt: 2
+        overgang: 0.95
+        kamera: {x: 800, y: 520, zoom: 1}
+        reak: {t: 0.55}
+        bak3: {udtryk: begejstret, siger: "Nam, sukker!"}
+      - tekst: "Ud kommer **metan (CH₄)** og **kuldioxid (CO₂)**. Tæl efter: der er lige mange af hvert atom før og efter. Biogas er cirka to tredjedele metan."
+        overgang: 0.9
+        reak: {t: 1}
+        kamera: {x: 1080, y: 520, zoom: 1.4}
+      - tekst: Test dig selv.
+        kamera: {x: 760, y: 380, zoom: 0.95}
+        widget:
+          type: quiz
+          id: ilt
+          spoergsmaal: Hvorfor skal tanken være helt lukket for ilt?
+          svar: ["Ellers eksploderer den", "Med ilt laver andre bakterier CO₂ og vand i stedet for metan", "Ilt gør gyllen kold"]
+          rigtigt: 2
+          forklaring: "Med ilt ånder bakterierne ligesom os og laver CO₂ og vand. Så er der ingen metan at brænde. Uden ilt bliver kulstoffet til metan."
+          reaktion: {figur: bak2, rigtig: begejstret, forkert: bekymret}
+
+  # ---------------------------------------------------------------- 4
+  - id: motoren
+    titel: 4 · Metan bliver til strøm og varme
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: motor, figur: gasmotor, x: 400, y: 780, skala: 2}
+      - {id: ild, figur: flamme, x: 1060, y: 420, skala: 1, positur: blafre, alpha: 0}
+      - id: reak
+        element: reaktion
+        x: 1060
+        y: 520
+        r: 19
+        afstand: 620
+        fra: [[CH4, 1], [O2, 2]]
+        til: [[CO2, 1], [H2O, 2]]
+        piltekst: "brænder"
+        t: 0
+      - {id: el, element: boks, x: 860, y: 640, w: 360, h: 120, titel: "Strøm: 40 %", linjer: ["til elnettet"], farve: panel, str: 26, vis: 0}
+      - {id: varme, element: boks, x: 1240, y: 640, w: 330, h: 120, titel: "Varme: 45 %", linjer: ["til fjernvarme og tanken"], tekstfarve: data1, str: 26, vis: 0}
+    trin:
+      - tekst: Biogassen ledes til gasmotoren. Den virker som en stor bilmotor, der driver en **generator**.
+        motor: {positur: koer}
+        kamera: {x: 420, y: 560, zoom: 1.5}
+      - tekst: "I motoren brænder metanen sammen med ilt fra luften: **CH₄ + 2 O₂ → CO₂ + 2 H₂O**."
+        vaegt: 1.5
+        overgang: 0.95
+        kamera: {x: 800, y: 470, zoom: 1}
+        reak: {t: 1}
+        ild: {alpha: 1, y: 380}
+      - tekst: Varmen fra flammen skubber motorens stempler. Generatoren laver omkring 40 % af energien om til strøm.
+        el: {vis: 1}
+        ild: {alpha: 0}
+        reak: {y: 440}
+      - tekst: Resten er mest varme. Den bruges til at holde rådnetanken lun og til fjernvarme i byen.
+        varme: {vis: 1}
+
+  # ---------------------------------------------------------------- 5
+  - id: regn
+    titel: 5 · Regn selv på Bos køer
+    baggrund: {type: mark, lade: false}
+    tekstplads: top
+    kamera: {x: 800, y: 450, zoom: 1}
+    figurer:
+      - {id: ko1, figur: ko, x: 150, y: 720, skala: 1.3, positur: graes}
+      - {id: ko2, figur: ko, x: 400, y: 726, skala: 1.3, flip: true}
+      - {id: bo, figur: landmand, x: 1450, y: 726, skala: 1.8, flip: true}
+      - {id: t_gylle, element: taeller, x: 560, y: 360, vaerdi: "=gylle", enhed: "t", etiket: "gylle om året", str: 54}
+      - {id: t_metan, element: taeller, x: 1060, y: 360, vaerdi: "=metan", enhed: "m³", etiket: "metan om året", str: 54, farve: data3, vis: 0}
+      - {id: t_el, element: taeller, x: 560, y: 560, vaerdi: "=el / 1000", enhed: "MWh", etiket: "strøm om året", str: 54, farve: data5, vis: 0}
+      - {id: t_huse, element: taeller, x: 1060, y: 560, vaerdi: "=huse", enhed: "huse", etiket: "kan få strøm hele året", str: 54, farve: data4, vis: 0}
+    trin:
+      - tekst: "En malkeko laver cirka **22 tons gylle** om året. Bos {fmt(koer)} køer laver altså {fmt(gylle)} tons."
+      - tekst: "Hvert ton gylle giver cirka **14 m³ metan** i rådnetanken. Det er {fmt(gylle)} × 14 = {fmt(metan)} m³."
+        t_metan: {vis: 1}
+      - tekst: "En m³ metan indeholder cirka **10 kWh**, og 40 % bliver til strøm. En familie bruger cirka 4.000 kWh om året. Prøv med flere eller færre køer."
+        t_el: {vis: 1}
+        t_huse: {vis: 1}
+        bo: {positur: peg, udtryk: begejstret}
+        widget: {type: skyder, var: koer, min: 20, max: 600, trin: 10, etiket: "Antal køer", enhed: "køer"}
+      - tekst: "Med {fmt(koer)} køer giver gyllen strøm til cirka **{fmt(huse)} familier**. Og så er der varmen oveni. Nu skal du bestemme."
+        bo: {positur: taenk, udtryk: taenksom, siger: "Skal jeg bygge et biogasanlæg?"}
+        widget:
+          type: spor
+          var: lager
+          spoergsmaal: Hvad skal Bo gøre med gyllen?
+          valg:
+            - {vaerdi: biogas, tekst: "Køre gyllen gennem et biogasanlæg først"}
+            - {vaerdi: aaben, tekst: "Lade den gå direkte i gyllelageret, som altid"}
+
+  # ---------------------------------------------------------------- 6a
+  - id: lager_aaben
+    titel: 6 · Gyllelageret
+    kun: "lager == 'aaben'"
+    baggrund: {type: mark, lade: false}
+    tekstplads: top
+    figurer:
+      - {id: tank, figur: gylletank, x: 760, y: 712, skala: 2}
+      - {id: bo, figur: landmand, x: 1300, y: 726, skala: 2, flip: true}
+      - {id: m1, element: molekyle, formel: CH4, x: 620, y: 470, r: 18, vis: 0}
+      - {id: m2, element: molekyle, formel: CH4, x: 760, y: 470, r: 18, vis: 0}
+      - {id: m3, element: molekyle, formel: CH4, x: 900, y: 470, r: 18, vis: 0}
+      - {id: m4, element: molekyle, formel: CH4, x: 690, y: 470, r: 18, vis: 0}
+      - {id: m5, element: molekyle, formel: CH4, x: 830, y: 470, r: 18, vis: 0}
+      - {id: t_ud, element: boks, x: 1140, y: 300, w: 560, h: 150, titel: "Metan fra lageret", linjer: ["{fmt(lager_uden)} kg om året", "svarer til {fmt(co2e_uden)} tons CO₂"], tekstfarve: data1, str: 26, vis: 0}
+    trin:
+      - tekst: Bo lader gyllen gå direkte i det åbne gyllelager. Bakterierne i gyllen går alligevel i gang, især når det er varmt om sommeren.
+        bo: {positur: hvile, udtryk: ligeglad}
+      - tekst: Metanen bobler op og forsvinder ud i luften. Ingen fanger den.
+        overgang: 0.9
+        m1: {vis: 1, y: 160}
+        m2: {vis: 1, y: 230}
+        m3: {vis: 1, y: 190}
+        m4: {vis: 1, y: 330}
+        m5: {vis: 1, y: 280}
+        kamera: {y: 400}
+      - tekst: "Metan er cirka **28 gange** stærkere drivhusgas end CO₂. Bos lager sender hvert år det, der svarer til **{fmt(co2e_uden)} tons CO₂**, op i luften."
+        t_ud: {vis: 1}
+        bo: {udtryk: bekymret, siger: "Og den gas kunne have været strøm..."}
+
+  # ---------------------------------------------------------------- 6b
+  - id: lager_biogas
+    titel: 6 · Gyllelageret efter biogas
+    kun: "lager == 'biogas'"
+    baggrund: {type: mark, lade: false}
+    tekstplads: top
+    figurer:
+      - {id: anlaeg, figur: biogasanlaeg, x: 400, y: 708, skala: 1.2}
+      - {id: tank, figur: gylletank, x: 1000, y: 712, skala: 1.6}
+      - {id: bo, figur: landmand, x: 1400, y: 726, skala: 2, flip: true}
+      - {id: p1, element: pil, fra: [640, 620], til: [790, 580], bue: 20, farve: jord2, bredde: 10, vis: 0}
+      - {id: m1, element: molekyle, formel: CH4, x: 1000, y: 520, r: 18, vis: 0}
+      - {id: t_ud, element: boks, x: 1140, y: 300, w: 560, h: 150, titel: "Metan fra lageret", linjer: ["{fmt(lager_med)} kg om året", "svarer til {fmt(co2e_med)} tons CO₂"], tekstfarve: data5, str: 26, vis: 0}
+    trin:
+      - tekst: Bo kører gyllen gennem biogasanlægget først. Bagefter hedder den **afgasset gylle** og ryger ud i lageret.
+        overgang: 0.8
+        p1: {vis: 1}
+        bo: {positur: peg, udtryk: glad}
+      - tekst: Bakterierne har allerede spist det meste af det, der kan blive til metan. Derfor bobler der meget mindre op fra lageret.
+        overgang: 0.9
+        m1: {vis: 1, y: 300}
+      - tekst: "Lageret sender nu kun, hvad der svarer til **{fmt(co2e_med)} tons CO₂** op om året. Næringsstofferne er der stadig, så gyllen er lige så god gødning."
+        t_ud: {vis: 1}
+        bo: {udtryk: begejstret, siger: "Strøm, varme og mindre metan. Det kan jeg lide!"}
+
+  # ---------------------------------------------------------------- 7
+  - id: klima
+    titel: 7 · Hvorfor er det godt for klimaet?
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - id: soejler
+        element: soejler
+        x: 800
+        y: 760
+        w: 640
+        h: 320
+        max: "=co2e_uden * 1.15"
+        enhed: "t CO₂"
+        data:
+          - {etiket: "Uden biogas", vaerdi: "=co2e_uden", farve: data1}
+          - {etiket: "Med biogas", vaerdi: "=co2e_med", farve: data5}
+      - {id: ring, element: kredsloeb, x: 800, y: 500, r: 210, noder: ["CO₂ i luften", "Græs og korn", "Ko og gylle", "Biogas brændes"], str: 24, vis: 0}
+      - {id: barn, figur: barn, x: 1440, y: 800, skala: 1.8, flip: true, alpha: 0}
+    trin:
+      - tekst: "Uanset hvad du valgte: Her er Bos {fmt(koer)} køer med og uden biogas. Forskellen er cirka **{fmt(co2e_sparet)} tons CO₂** om året fra lageret alene."
+      - tekst: "Men motoren laver jo også CO₂? Ja. Men kulstoffet kom fra græs og korn, som køerne spiste. Planterne tog det fra luften sidste sommer."
+        overgang: 0.9
+        soejler: {vis: 0}
+        ring: {vis: 1}
+      - tekst: Så CO₂'en fra biogas går bare en runde i kredsløbet. Og den strøm, Bo laver, skal ikke laves af kul eller naturgas.
+        barn: {alpha: 1, udtryk: begejstret, siger: "Så slipper der både mindre metan ud, og vi får grøn strøm!"}
+      - tekst: Test dig selv.
+        barn: {udtryk: taenksom}
+        widget:
+          type: quiz
+          id: slut
+          spoergsmaal: Hvorfor mindsker biogas udledningen fra gyllelageret?
+          svar: ["Gyllen bliver kold", "Metanen bliver fanget og brændt, før den kan slippe ud af lageret", "Bakterierne dør af strømmen"]
+          rigtigt: 2
+          forklaring: "Bakterierne laver metanen i den lukkede tank, hvor den fanges og brændes til CO₂ og vand. Metan er cirka 28 gange stærkere drivhusgas end CO₂."
+          reaktion: {figur: barn, rigtig: begejstret, forkert: bekymret}

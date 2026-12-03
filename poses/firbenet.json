@@ -1,0 +1,13 @@
+{
+  "rig": "firbenet",
+  "beskrivelse": "Firbenet dyr, set fra siden, hovedet mod højre. F = forben, B = bagben, 1 = nær side, 2 = fjern side.",
+  "led": ["root", "head", "tail", "legF1", "legF2", "legB1", "legB2"],
+  "positurer": {
+    "stille": {},
+    "hvile": { "tail": [0, 18, 3], "head": [0, 5, 1.1] },
+    "gaa": { "legF1": [0, 22, 5], "legB2": [0, 22, 5], "legF2": [0, 22, 5, 3.14], "legB1": [0, 22, 5, 3.14], "tail": [0, 15, 3], "head": [0, 4, 5], "bob": [0, 1, 10] },
+    "loeb": { "legF1": [0, 38, 10], "legB2": [0, 38, 10], "legF2": [0, 38, 10, 3.14], "legB1": [0, 38, 10, 3.14], "tail": [-30, 10, 10], "head": [-6, 5, 10], "bob": [-2, 3, 20] },
+    "graes": { "head": [55, 3, 2], "tail": [0, 18, 3] },
+    "kig": { "head": -15, "tail": [0, 25, 4] }
+  }
+}

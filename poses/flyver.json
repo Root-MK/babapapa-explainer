@@ -1,0 +1,12 @@
+{
+  "rig": "flyver",
+  "beskrivelse": "Ting der flyver eller svæver: droner, satellitter og insekter. Rotorer spinner, vinger og solpaneler bevæger sig.",
+  "led": ["body", "rotor", "rotor2", "rotor3", "rotor4", "panelL", "panelR", "wingL", "wingR", "cam"],
+  "positurer": {
+    "stille": {},
+    "flyv": { "rotor": { "spin": 1400 }, "rotor2": { "spin": -1400 }, "rotor3": { "spin": 1400 }, "rotor4": { "spin": -1400 }, "body": [0, 2, 3], "bob": [0, 4, 2], "wingL": [0, 35, 40], "wingR": [0, 35, 40, 1] },
+    "scan": { "rotor": { "spin": 1400 }, "rotor2": { "spin": -1400 }, "rotor3": { "spin": 1400 }, "rotor4": { "spin": -1400 }, "body": 2, "cam": [0, 10, 1.2], "bob": [0, 2, 2] },
+    "kredse": { "panelL": [0, 6, 0.8], "panelR": [0, 6, 0.8, 3.14], "body": [0, 3, 0.6], "bob": [0, 6, 1.2] },
+    "flaks": { "wingL": [-10, 40, 45], "wingR": [10, 40, 45, 1.2], "body": [0, 4, 4], "bob": [0, 6, 4] }
+  }
+}

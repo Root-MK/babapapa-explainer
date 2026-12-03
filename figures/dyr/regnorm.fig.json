@@ -1,0 +1,114 @@
+{
+ "navn": "regnorm",
+ "kategori": "dyr",
+ "rig": "orm",
+ "beskrivelse": "Regnorm i fire led. Kan krybe og kigge op.",
+ "hoejde": 20,
+ "ankre": {
+  "mund": [
+   40,
+   -12
+  ],
+  "top": [
+   40,
+   -20
+  ]
+ },
+ "dele": [
+  {
+   "id": "seg1",
+   "o": [
+    -30,
+    -8
+   ],
+   "indhold": [
+    {
+     "rect": [
+      0,
+      -7,
+      22,
+      14,
+      7
+     ],
+     "c": "orm"
+    },
+    {
+     "id": "seg2",
+     "o": [
+      18,
+      0
+     ],
+     "indhold": [
+      {
+       "rect": [
+        0,
+        -7,
+        22,
+        14,
+        7
+       ],
+       "c": "orm"
+      },
+      {
+       "rect": [
+        6,
+        -7,
+        6,
+        14,
+        2
+       ],
+       "c": "mule",
+       "ns": true
+      },
+      {
+       "id": "seg3",
+       "o": [
+        18,
+        0
+       ],
+       "indhold": [
+        {
+         "rect": [
+          0,
+          -7,
+          22,
+          14,
+          7
+         ],
+         "c": "orm"
+        },
+        {
+         "id": "head",
+         "o": [
+          18,
+          0
+         ],
+         "indhold": [
+          {
+           "rect": [
+            0,
+            -8,
+            20,
+            16,
+            8
+           ],
+           "c": "orm"
+          },
+          {
+           "ansigt": [
+            12,
+            -1,
+            0.7
+           ],
+           "oejne": 3.5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

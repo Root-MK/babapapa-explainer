@@ -1,0 +1,108 @@
+{
+ "navn": "kloever",
+ "kategori": "planter",
+ "rig": "plante",
+ "beskrivelse": "Kløver med tre blade og lyserød blomst. Binder kvælstof.",
+ "hoejde": 52,
+ "ankre": {
+  "top": [
+   0,
+   -52
+  ]
+ },
+ "dele": [
+  {
+   "id": "stilk",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "rect": [
+      -1.5,
+      -34,
+      3,
+      36,
+      1.5
+     ],
+     "c": "graes2"
+    },
+    {
+     "id": "blad1",
+     "o": [
+      0,
+      -14
+     ],
+     "indhold": [
+      {
+       "circle": [
+        -10,
+        -6,
+        7
+       ],
+       "c": "graes"
+      },
+      {
+       "circle": [
+        -18,
+        -2,
+        7
+       ],
+       "c": "graes"
+      },
+      {
+       "circle": [
+        -14,
+        -12,
+        7
+       ],
+       "c": "graes"
+      }
+     ]
+    },
+    {
+     "id": "top",
+     "o": [
+      0,
+      -34
+     ],
+     "indhold": [
+      {
+       "circle": [
+        -4,
+        -6,
+        4
+       ],
+       "c": "mule"
+      },
+      {
+       "circle": [
+        4,
+        -6,
+        4
+       ],
+       "c": "mule"
+      },
+      {
+       "circle": [
+        0,
+        -12,
+        4
+       ],
+       "c": "mule"
+      },
+      {
+       "circle": [
+        0,
+        -2,
+        4
+       ],
+       "c": "mule"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

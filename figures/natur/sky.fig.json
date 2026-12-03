@@ -1,0 +1,41 @@
+{
+ "navn": "sky",
+ "kategori": "natur",
+ "rig": "ingen",
+ "beskrivelse": "Hvid sky.",
+ "hoejde": 70,
+ "ankre": {
+  "top": [
+   0,
+   -70
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -80,
+    -40,
+    160,
+    40,
+    20
+   ],
+   "c": "sky"
+  },
+  {
+   "circle": [
+    -20,
+    -40,
+    30
+   ],
+   "c": "sky"
+  },
+  {
+   "circle": [
+    24,
+    -44,
+    26
+   ],
+   "c": "sky"
+  }
+ ]
+}

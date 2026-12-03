@@ -1,0 +1,19 @@
+{
+  "name": "babapapa-anim-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lokal motor til interaktive, scroll-animerede explainere med riggede figurer.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "validate": "node tools/validate.mjs",
+    "catalog": "node tools/catalog.mjs",
+    "dev": "node tools/dev.mjs",
+    "new": "node tools/new.mjs",
+    "install-skills": "node tools/install-skills.mjs",
+    "tjek": "node tools/gennemgang.mjs tjek",
+    "ark": "node tools/gennemgang.mjs ark",
+    "maal": "node tools/maal.mjs",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-include=engine/**/*.js --test-coverage-include=tools/lib/**/*.js \"test/**/*.test.mjs\""
+  }
+}

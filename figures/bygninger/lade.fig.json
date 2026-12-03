@@ -1,0 +1,70 @@
+{
+ "navn": "lade",
+ "kategori": "bygninger",
+ "rig": "ingen",
+ "beskrivelse": "Klassisk rød lade med sadeltag og port.",
+ "hoejde": 200,
+ "ankre": {
+  "top": [
+   0,
+   -200
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -110,
+    -130,
+    220,
+    130,
+    0
+   ],
+   "c": "lade"
+  },
+  {
+   "path": "M-130,-130 L0,-200 L130,-130 Z",
+   "c": "tag"
+  },
+  {
+   "rect": [
+    -40,
+    -90,
+    80,
+    90,
+    4
+   ],
+   "c": "tag"
+  },
+  {
+   "line": [
+    -40,
+    -90,
+    40,
+    0
+   ],
+   "c": "lade",
+   "w": 5
+  },
+  {
+   "line": [
+    40,
+    -90,
+    -40,
+    0
+   ],
+   "c": "lade",
+   "w": 5
+  },
+  {
+   "rect": [
+    -16,
+    -165,
+    32,
+    26,
+    4
+   ],
+   "c": "rude",
+   "ns": true
+  }
+ ]
+}

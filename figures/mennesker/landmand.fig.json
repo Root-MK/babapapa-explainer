@@ -1,0 +1,52 @@
+{
+  "navn": "landmand",
+  "kategori": "mennesker",
+  "rig": "menneske",
+  "beskrivelse": "Landmand med stråhat, skjorte og overalls. Seriens hovedperson.",
+  "hoejde": 146,
+  "ankre": { "mund": [2, -104], "top": [0, -146], "haand": [17, -84] },
+  "dele": [
+    { "id": "root", "o": [0, -48], "indhold": [
+      { "id": "legL", "o": [-8, 0], "indhold": [
+        { "rect": [-7, -4, 14, 50, 7], "c": "overall" },
+        { "rect": [-7, 37, 20, 11, 5.5], "c": "stoevle" }
+      ] },
+      { "id": "legR", "o": [8, 0], "indhold": [
+        { "rect": [-7, -4, 14, 50, 7], "c": "overall" },
+        { "rect": [-7, 37, 20, 11, 5.5], "c": "stoevle" }
+      ] },
+      { "id": "torso", "o": [0, 0], "indhold": [
+        { "id": "armL", "o": [-17, -44], "indhold": [
+          { "rect": [-5.5, -5, 11, 29, 5.5], "c": "skjorte" },
+          { "id": "armL2", "o": [0, 21], "indhold": [
+            { "rect": [-5.5, -5, 11, 26, 5.5], "c": "skjorte" },
+            { "circle": [0, 23, 6.5], "c": "hud" }
+          ] }
+        ] },
+        { "rect": [-18, -52, 36, 56, 14], "c": "skjorte" },
+        { "rect": [-18, -26, 36, 30, 10], "c": "overall" },
+        { "rect": [-10, -39, 20, 17, 3], "c": "overall" },
+        { "line": [-10, -39, -14, -50], "c": "overall", "w": 4 },
+        { "line": [10, -39, 14, -50], "c": "overall", "w": 4 },
+        { "circle": [-6, -34, 1.6], "c": "nav", "ns": true },
+        { "circle": [6, -34, 1.6], "c": "nav", "ns": true },
+        { "id": "head", "o": [0, -52], "indhold": [
+          { "rect": [-5, -4, 10, 6, 2], "c": "hud" },
+          { "circle": [0, -13, 15], "c": "hud" },
+          { "circle": [-12, -12, 3.5], "c": "hud" },
+          { "ansigt": [2, -13, 1], "oejne": 5 },
+          { "ellipse": [0, -24, 24, 5.5], "c": "hat" },
+          { "path": "M-13,-25 Q-13,-44 0,-44 Q13,-44 13,-25 Z", "c": "hat" },
+          { "rect": [-13, -31, 26, 6, 1], "c": "hatbaand" }
+        ] },
+        { "id": "armR", "o": [17, -44], "indhold": [
+          { "rect": [-5.5, -5, 11, 29, 5.5], "c": "skjorte" },
+          { "id": "armR2", "o": [0, 21], "indhold": [
+            { "rect": [-5.5, -5, 11, 26, 5.5], "c": "skjorte" },
+            { "circle": [0, 23, 6.5], "c": "hud" }
+          ] }
+        ] }
+      ] }
+    ] }
+  ]
+}

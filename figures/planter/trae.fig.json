@@ -1,0 +1,77 @@
+{
+ "navn": "trae",
+ "kategori": "planter",
+ "rig": "plante",
+ "beskrivelse": "Løvtræ med rund krone. Svajer i vinden.",
+ "hoejde": 240,
+ "ankre": {
+  "top": [
+   0,
+   -240
+  ]
+ },
+ "dele": [
+  {
+   "id": "stilk",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "path": "M-14,0 Q-10,-60 -12,-120 L12,-120 Q10,-60 14,0 Z",
+     "c": "jord2"
+    },
+    {
+     "id": "top",
+     "o": [
+      0,
+      -120
+     ],
+     "indhold": [
+      {
+       "circle": [
+        -46,
+        -30,
+        50
+       ],
+       "c": "blad2"
+      },
+      {
+       "circle": [
+        44,
+        -30,
+        48
+       ],
+       "c": "blad2"
+      },
+      {
+       "circle": [
+        0,
+        -70,
+        58
+       ],
+       "c": "blad"
+      },
+      {
+       "circle": [
+        -20,
+        -10,
+        40
+       ],
+       "c": "blad"
+      },
+      {
+       "circle": [
+        26,
+        -8,
+        40
+       ],
+       "c": "blad"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

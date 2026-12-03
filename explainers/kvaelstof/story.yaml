@@ -1,0 +1,332 @@
+titel: Fra luft til gødning til grundvand
+undertitel: Sådan rejser kvælstof fra luften gennem marken, og hvad der sker, når der kommer for meget.
+intro: |
+  En animeret explainer om **kvælstofkredsløbet** i syv korte scener. Scroll ned, eller brug piletasterne.
+  Undervejs vælger du selv, hvordan Bo gøder. Dit valg ændrer, hvad der sker med grundvandet og klimaet.
+afslutning: |
+  **Kort fortalt:** Luften er næsten fire femtedele kvælstof (N₂), men planterne kan ikke bruge det direkte. Bakterier i kløverens rødder og gødningsfabrikker laver det om til ammoniak (NH₃). I jorden laver andre bakterier det videre til nitrat (NO₃⁻), som planterne suger op.
+
+  Hveden kan kun bruge en vis mængde. Resten kan regnen skylle ned mod grundvandet som nitrat, og en lille del slipper op i luften som lattergas (N₂O). Derfor gøder Bo efter, hvad afgrøden har brug for.
+
+  Tallene er afrundede eksempler: hvedens behov er sat til 180 kg N pr. hektar, nedsivningen til 300 mm om året, og 1 % af gødningens kvælstof regnes for at blive til lattergas.
+kilder:
+  - "Luftens sammensætning: cirka 78 % kvælstof (N₂) og 21 % ilt (O₂)"
+  - "Haber-Bosch-processen: N₂ + 3 H₂ → 2 NH₃ ved høj temperatur og højt tryk. Brinten hentes typisk fra naturgas"
+  - "Grænseværdi for nitrat i drikkevand: 50 mg NO₃⁻ pr. liter (EU og Danmark)"
+  - "IPCC: cirka 1 % af kvælstof i gødning udledes som N₂O-N. N₂O er cirka 273 gange stærkere drivhusgas end CO₂ (100 år)"
+  - "Forenklet regnestykke: udvasket N fortyndet i 300 mm nedsivning (3.000 m³ pr. hektar), omregnet til nitrat (× 4,43)"
+
+variabler:
+  kgN: 180
+  valg: praecis
+beregn:
+  behov: 180
+  optaget: min(kgN, behov)
+  overskud: max(0, kgN - behov)
+  tilfoert: "valg == 'meget' ? 260 : 180"
+  udvasket: 30 + max(0, tilfoert - behov) * 0.5
+  nitrat: udvasket * 4.43 / 3
+  lattergas: tilfoert * 0.01 * 44 / 28
+  co2e: lattergas * 273
+
+scener:
+  # ---------------------------------------------------------------- 1
+  - id: luften
+    titel: 1 · Et hav af kvælstof
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: hvede1, figur: hvede, x: 1020, y: 712, skala: 2.2, positur: vind}
+      - {id: hvede2, figur: hvede, x: 1160, y: 716, skala: 2.4, positur: vind}
+      - {id: hvede3, figur: hvede, x: 1300, y: 712, skala: 2.2, positur: vind}
+      - {id: bo, figur: landmand, x: 420, y: 716, skala: 2}
+      - {id: barn, figur: barn, x: 650, y: 716, skala: 2, flip: true}
+      - {id: n1, element: molekyle, formel: N2, x: 300, y: 300, r: 20, svaev: 8, vis: 0}
+      - {id: n2, element: molekyle, formel: N2, x: 620, y: 250, r: 20, svaev: 10, vis: 0}
+      - {id: n3, element: molekyle, formel: N2, x: 900, y: 330, r: 20, svaev: 8, vis: 0, bogstaver: true}
+      - {id: n4, element: molekyle, formel: N2, x: 1180, y: 280, r: 20, svaev: 12, vis: 0}
+      - {id: n5, element: molekyle, formel: N2, x: 1440, y: 340, r: 20, svaev: 9, vis: 0}
+      - {id: o1, element: molekyle, formel: O2, x: 1020, y: 420, r: 20, svaev: 9, vis: 0}
+      - {id: andel, element: taeller, x: 800, y: 470, vaerdi: 78, enhed: "%", etiket: "af luften er kvælstof (N₂)", str: 60, vis: 0}
+    trin:
+      - tekst: Det her er **Bo**. Han dyrker hvede. Ida fra nabogården vil vide, hvad hveden spiser.
+        bo: {positur: vink, siger: "Hveden skal have kvælstof for at vokse."}
+      - tekst: Kvælstof er et af plantens vigtigste byggestoffer. Det sidder i alt protein. Og der er masser af det lige her i luften.
+        overgang: 0.8
+        n1: {vis: 1}
+        n2: {vis: 1}
+        n3: {vis: 1}
+        n4: {vis: 1}
+        n5: {vis: 1}
+        o1: {vis: 1}
+        andel: {vis: 1}
+        barn: {positur: kig_op, udtryk: overrasket}
+      - tekst: "Kvælstof i luften er **N₂**: to kvælstof-atomer (N), der holder ekstremt hårdt fast i hinanden. Planter kan ikke rive dem fra hinanden."
+        overgang: 0.8
+        kamera: {x: 900, y: 330, zoom: 2.4}
+        andel: {vis: 0}
+      - tekst: Så hveden står midt i et hav af kvælstof og kan alligevel sulte.
+        kamera: {x: 800, y: 450, zoom: 1}
+        barn: {positur: taenk, udtryk: taenksom}
+        n4: {x: 800, y: 200}
+        widget:
+          type: quiz
+          id: gaet
+          spoergsmaal: Hvem kan bryde N₂ op, så planter kan bruge kvælstoffet?
+          svar: [Regnormene, Bakterier og fabrikker, Planterne selv]
+          rigtigt: 2
+          forklaring: "Det kan kun nogle få slags bakterier og så kæmpe gødningsfabrikker. Det ser vi på nu."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: overrasket}
+
+  # ---------------------------------------------------------------- 2
+  - id: kloever
+    titel: 2 · Kløverens hjælpere
+    baggrund: jordprofil
+    tekstplads: top
+    figurer:
+      - {id: kl1, figur: kloever, x: 1140, y: 262, skala: 2.4, positur: vind}
+      - {id: kl2, figur: kloever, x: 880, y: 262, skala: 3, positur: vind}
+      - {id: rod1, element: sti, punkter: [[880, 262], [870, 360], [900, 450], [880, 560]], farve: straa, bredde: 9, stiplet: false}
+      - {id: rod2, element: sti, punkter: [[880, 300], [820, 380], [760, 440]], farve: straa, bredde: 6, stiplet: false}
+      - {id: rod3, element: sti, punkter: [[876, 340], [960, 400], [1020, 470]], farve: straa, bredde: 6, stiplet: false}
+      - {id: knolde, element: prikker, form: prik, punkter: [[790, 412], [985, 432], [900, 470], [868, 380]], x: 0, y: 0, farve: mule, r: 20, nummer: false}
+      - {id: nl1, element: molekyle, formel: N2, x: 1250, y: 120, r: 12}
+      - {id: nl2, element: molekyle, formel: N2, x: 1350, y: 170, r: 12}
+      - {id: bak, figur: jordbakterie, x: 985, y: 445, skala: 0.28, positur: kryb, alpha: 0}
+      - {id: nh3, element: molekyle, formel: NH3, x: 990, y: 400, r: 5, vis: 0}
+      - {id: luftvej, element: pil, fra: [1250, 160], til: [1020, 400], bue: 40, farve: atomN, bredde: 6, stiplet: true, vis: 0}
+    trin:
+      - tekst: "Kløver har et trick. Kig på rødderne: de små lyserøde knolde hedder **rodknolde**."
+        kamera: {x: 880, y: 420, zoom: 1.6}
+      - tekst: Inde i knoldene bor der millioner af bittesmå **bakterier**. Kløveren giver dem sukker, og de giver noget tilbage.
+        overgang: 0.8
+        kamera: {x: 985, y: 432, zoom: 9}
+        bak: {alpha: 1, siger: "Tak for sukkeret!", udtryk: glad}
+      - tekst: Luft fra jorden siver ind i knolden. Bakterierne kan det, planterne ikke kan. De river N₂ fra hinanden.
+        overgang: 0.9
+        kamera: {x: 1050, y: 330, zoom: 1.9}
+        luftvej: {vis: 1}
+        nl1: {x: 990, y: 420, r: 5}
+      - tekst: "Kvælstoffet bindes til brint (H) og bliver til **ammoniak (NH₃)**. Det kan kløveren bruge til at vokse."
+        kamera: {x: 985, y: 432, zoom: 9}
+        nl1: {vis: 0}
+        luftvej: {vis: 0}
+        nh3: {vis: 1}
+        bak: {udtryk: begejstret, siger: "Værsgo, NH₃!"}
+
+  # ---------------------------------------------------------------- 3
+  - id: fabrik
+    titel: 3 · Gødning lavet af luft
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 450, zoom: 1}
+    figurer:
+      - id: reak
+        element: reaktion
+        x: 800
+        y: 470
+        r: 18
+        afstand: 960
+        fra: [[N2, 1], [H2, 3]]
+        til: [[NH3, 2]]
+        piltekst: "+ meget energi"
+        t: 0
+      - id: info
+        element: boks
+        x: 800
+        y: 780
+        w: 760
+        h: 120
+        titel: Kunstgødning
+        linjer: ["Fabrikkerne bruger 1-2 % af al verdens energi"]
+        str: 24
+        vis: 0
+    trin:
+      - tekst: Kløverens bakterier kan ikke lave kvælstof nok til hele verdens marker. Derfor har vi bygget fabrikker, der gør det samme.
+      - tekst: "Fabrikken tager **N₂ fra luften** og brint (**H₂**). Brinten hentes typisk fra naturgas."
+        kamera: {x: 500, zoom: 1.6}
+      - tekst: Ved høj varme og højt tryk rives atomerne fra hinanden og sættes sammen på en ny måde.
+        vaegt: 2
+        overgang: 0.95
+        kamera: {x: 800, zoom: 1}
+        reak: {t: 0.55}
+      - tekst: "Ud kommer **ammoniak (NH₃)**, grundstenen i næsten al kunstgødning. Kunstgødning er altså lavet af luft."
+        overgang: 0.9
+        reak: {t: 1}
+      - tekst: Det kræver til gengæld masser af energi. Gødning er dyr, både for Bo og for klimaet.
+        kamera: {y: 560}
+        info: {vis: 1}
+
+  # ---------------------------------------------------------------- 4
+  - id: jorden
+    titel: 4 · I jorden bliver det til nitrat
+    baggrund: jordprofil
+    tekstplads: venstre
+    kamera: {x: 960, y: 440, zoom: 1.15}
+    figurer:
+      - {id: hv1, figur: hvede, x: 1040, y: 262, skala: 2.4, positur: vind}
+      - {id: hv2, figur: hvede, x: 1260, y: 262, skala: 2.6, positur: vind}
+      - {id: rod, element: roedder, x: 1260, y: 268, dybde: 330, bredde: 340, grene: 6, farve: straa, tyk: 8, vis: 0.6}
+      - {id: a1, element: molekyle, formel: NH3, x: 880, y: 360, r: 16}
+      - {id: a2, element: molekyle, formel: NH3, x: 1000, y: 410, r: 16}
+      - {id: a3, element: molekyle, formel: NH3, x: 900, y: 470, r: 16}
+      - {id: b1, element: molekyle, formel: NO3-, x: 880, y: 360, r: 16, vis: 0, bogstaver: true}
+      - {id: b2, element: molekyle, formel: NO3-, x: 1000, y: 410, r: 16, vis: 0}
+      - {id: b3, element: molekyle, formel: NO3-, x: 900, y: 470, r: 16, vis: 0}
+      - {id: bak, figur: jordbakterie, x: 960, y: 600, skala: 1.4, positur: kryb, svaev: 6}
+      - {id: optag, element: pil, fra: [1040, 420], til: [1140, 450], bue: -30, farve: atomN, bredde: 7, vis: 0}
+    trin:
+      - tekst: Gødningen ender i jorden som ammoniak og ammonium. Også gylle og døde planter giver kvælstof til jorden.
+      - tekst: Så går en anden slags jordbakterier i gang. De sætter ilt (O) på kvælstoffet.
+        bak: {siger: "Lidt ilt på, så er den klar!", udtryk: begejstret}
+      - tekst: "Resultatet er **nitrat (NO₃⁻)**: ét kvælstof-atom med tre ilt-atomer. Det er den form, planterne bedst kan lide."
+        overgang: 0.8
+        a1: {vis: 0}
+        a2: {vis: 0}
+        a3: {vis: 0}
+        b1: {vis: 1}
+        b2: {vis: 1}
+        b3: {vis: 1}
+      - tekst: Nitrat er opløst i jordvandet. Rødderne suger det op sammen med vandet, og hveden bygger protein af det.
+        overgang: 0.9
+        optag: {vis: 1}
+        rod: {vis: 1}
+        b1: {x: 1150, y: 430, r: 10}
+        b2: {x: 1190, y: 470, r: 10}
+
+  # ---------------------------------------------------------------- 5
+  - id: behov
+    titel: 5 · Hvor meget skal hveden have?
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: bo, figur: landmand, x: 260, y: 716, skala: 2}
+      - {id: trak, figur: traktor, x: 1260, y: 716, skala: 1.8, flip: true}
+      - {id: t_kg, element: taeller, x: 560, y: 380, vaerdi: "=kgN", enhed: "kg N", etiket: "gødning pr. hektar", str: 60}
+      - {id: t_opt, element: taeller, x: 930, y: 380, vaerdi: "=optaget", enhed: "kg N", etiket: "kan hveden bruge", str: 60, farve: data5, vis: 0}
+      - {id: t_over, element: taeller, x: 1300, y: 380, vaerdi: "=overskud", enhed: "kg N", etiket: "til overs i jorden", str: 60, farve: "=overskud > 0 ? 'data1' : 'data5'", vis: 0}
+    trin:
+      - tekst: Hver hektar hvede skal bruge omkring **180 kg kvælstof** i løbet af en sæson. Mindre end det, og hveden giver mindre korn.
+        bo: {positur: taenk, udtryk: taenksom, siger: "Hvor meget skal jeg give?"}
+      - tekst: "Men hveden kan ikke bruge mere end den har brug for. Prøv selv: hvad sker der, når Bo giver mere?"
+        t_opt: {vis: 1}
+        t_over: {vis: 1}
+        bo: {positur: hvile, udtryk: neutral}
+        widget: {type: skyder, var: kgN, min: 0, max: 300, trin: 10, etiket: "Kvælstof pr. hektar", enhed: "kg N"}
+      - tekst: Det overskydende kvælstof bliver liggende i jorden som nitrat, når hveden er høstet. Nu skal du vælge for Bo.
+        bo: {positur: peg, udtryk: taenksom}
+        widget:
+          type: spor
+          var: valg
+          spoergsmaal: Hvordan skal Bo gøde i år?
+          valg:
+            - {vaerdi: praecis, tekst: "Gød præcist efter behov (180 kg N)"}
+            - {vaerdi: meget, tekst: "Gød for meget, for en sikkerheds skyld (260 kg N)"}
+
+  # ---------------------------------------------------------------- 6a
+  - id: grundvand_praecis
+    titel: 6 · Regnen om vinteren
+    kun: "valg == 'praecis'"
+    baggrund: {type: jordprofil, grundvand: 960}
+    tekstplads: top
+    figurer:
+      - {id: sky, figur: regnsky, x: 800, y: 190, skala: 2}
+      - {id: regn, element: regn, x: 800, y: 180, w: 700, h: 80, vis: 0}
+      - {id: grund, element: tekst, x: 330, y: 1060, tekst: "Grundvand\nherfra pumper vi drikkevand", str: 30, anker: start}
+      - {id: c1, element: molekyle, formel: NO3-, x: 700, y: 380, r: 14}
+      - {id: c2, element: molekyle, formel: NO3-, x: 980, y: 420, r: 14}
+      - {id: t_nit, element: boks, x: 1180, y: 560, w: 520, h: 170, titel: "Nitrat i vandet", linjer: ["{fmt(nitrat)} mg pr. liter", "Grænsen for drikkevand er 50 mg"], str: 26, vis: 0}
+    trin:
+      - tekst: "Bo gav hveden **180 kg** kvælstof. Hveden brugte næsten det hele, og der er kun lidt nitrat tilbage i jorden efter høst."
+      - tekst: Om vinteren regner det meget. Vandet siver ned gennem jorden og tager lidt nitrat med sig.
+        overgang: 0.9
+        regn: {vis: 1}
+        c1: {y: 640}
+        c2: {y: 700}
+      - tekst: "Vandet ender i **grundvandet**. Her bliver det til cirka **{fmt(nitrat)} mg nitrat pr. liter**. Det er under grænsen på 50."
+        overgang: 0.9
+        kamera: {y: 730}
+        c1: {y: 1030}
+        c2: {y: 1050}
+        t_nit: {vis: 1}
+
+  # ---------------------------------------------------------------- 6b
+  - id: grundvand_meget
+    titel: 6 · Regnen om vinteren
+    kun: "valg == 'meget'"
+    baggrund: {type: jordprofil, grundvand: 960}
+    tekstplads: top
+    figurer:
+      - {id: sky, figur: regnsky, x: 800, y: 190, skala: 2}
+      - {id: regn, element: regn, x: 800, y: 180, w: 700, h: 80, vis: 0}
+      - {id: grund, element: tekst, x: 330, y: 1060, tekst: "Grundvand\nherfra pumper vi drikkevand", str: 30, anker: start}
+      - {id: c1, element: molekyle, formel: NO3-, x: 520, y: 360, r: 14}
+      - {id: c2, element: molekyle, formel: NO3-, x: 700, y: 420, r: 14}
+      - {id: c3, element: molekyle, formel: NO3-, x: 1000, y: 370, r: 14}
+      - {id: c4, element: molekyle, formel: NO3-, x: 1000, y: 440, r: 14}
+      - {id: c5, element: molekyle, formel: NO3-, x: 1150, y: 380, r: 14}
+      - {id: c6, element: molekyle, formel: NO3-, x: 620, y: 470, r: 14}
+      - {id: t_nit, element: boks, x: 1180, y: 560, w: 520, h: 170, titel: "Nitrat i vandet", linjer: ["{fmt(nitrat)} mg pr. liter", "Grænsen for drikkevand er 50 mg"], str: 26, tekstfarve: data1, vis: 0}
+    trin:
+      - tekst: "Bo gav hveden **260 kg** kvælstof. Hveden kunne kun bruge cirka 180. Resten ligger tilbage i jorden som nitrat."
+      - tekst: Om vinteren regner det meget. Vandet siver ned gennem jorden og river en masse nitrat med sig.
+        overgang: 0.9
+        regn: {vis: 1}
+        c1: {y: 620}
+        c2: {y: 680}
+        c3: {y: 640}
+        c4: {y: 700}
+        c5: {y: 650}
+        c6: {y: 720}
+      - tekst: "I grundvandet bliver det til cirka **{fmt(nitrat)} mg nitrat pr. liter**. Det er langt over grænsen på 50 for drikkevand."
+        overgang: 0.9
+        kamera: {y: 730}
+        c1: {y: 1030}
+        c2: {y: 1050}
+        c3: {y: 1030}
+        c4: {y: 1060}
+        c5: {y: 1040}
+        c6: {y: 1070}
+        t_nit: {vis: 1}
+      - tekst: Nitrat i vandløb og fjorde virker også som gødning for alger. De bruger ilten i vandet, så fisk og bunddyr kan dø.
+
+  # ---------------------------------------------------------------- 7
+  - id: lattergas
+    titel: 7 · Lattergas og hele kredsløbet
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: hvede1, figur: hvede, x: 900, y: 712, skala: 2.2, positur: vind}
+      - {id: hvede2, figur: hvede, x: 1040, y: 716, skala: 2.4, positur: vind}
+      - {id: hvede3, figur: hvede, x: 1180, y: 712, skala: 2.2, positur: vind}
+      - {id: bo, figur: landmand, x: 360, y: 716, skala: 2}
+      - {id: barn, figur: barn, x: 580, y: 716, skala: 2, flip: true}
+      - {id: g1, element: molekyle, formel: N2O, x: 960, y: 640, r: 16, vis: 0}
+      - {id: g2, element: molekyle, formel: N2O, x: 1120, y: 660, r: 16, vis: 0}
+      - {id: t_gas, element: taeller, x: 1280, y: 420, vaerdi: "=co2e", enhed: "kg CO₂e", etiket: "lattergas pr. hektar, regnet om til CO₂", str: 52, farve: data2, vis: 0}
+      - {id: ring, element: kredsloeb, x: 800, y: 330, r: 190, noder: ["Luft (N₂)", "Bakterier og fabrik (NH₃)", "Jord (NO₃⁻)", "Plante og dyr"], str: 22, vis: 0}
+    trin:
+      - tekst: "Ikke alt kvælstof bliver i jorden eller vandet. Når jordbakterierne arbejder, slipper lidt ud som **lattergas (N₂O)**."
+        overgang: 0.9
+        g1: {vis: 1, x: 900, y: 300}
+        g2: {vis: 1, x: 1060, y: 220}
+      - tekst: "Lattergas er en kraftig drivhusgas, cirka 273 gange stærkere end CO₂. Med Bos valg giver det **{fmt(co2e)} kg CO₂e** pr. hektar om året."
+        t_gas: {vis: 1}
+        bo: {udtryk: "=valg == 'meget' ? 'bekymret' : 'glad'", siger: "{valg == 'meget' ? 'Det var en dyr sikkerhed.' : 'Godt, jeg kun gav, hvad hveden kunne bruge.'}"}
+      - tekst: "Til sidst kommer kvælstoffet tilbage til luften som N₂. Kredsløbet er sluttet: luft, bakterier og fabrik, jord, plante og dyr, og så luft igen."
+        overgang: 0.9
+        g1: {vis: 0}
+        g2: {vis: 0}
+        t_gas: {vis: 0}
+        ring: {vis: 1}
+        bo: {positur: hvile, udtryk: glad}
+      - tekst: Test dig selv.
+        barn: {udtryk: taenksom}
+        widget:
+          type: quiz
+          id: slut
+          spoergsmaal: Hvad sker der med kvælstof, som hveden ikke kan nå at bruge?
+          svar: ["Det forsvinder bare", "Det kan sive ned som nitrat og slippe op som lattergas", "Det bliver til ilt"]
+          rigtigt: 2
+          forklaring: "Nitrat følger regnvandet ned mod grundvandet, og lidt bliver til lattergas. Derfor betaler det sig at gøde præcist efter behov."
+          reaktion: {figur: barn, rigtig: begejstret, forkert: bekymret}

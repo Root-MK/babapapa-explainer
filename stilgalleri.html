@@ -1,0 +1,237 @@
+<title>Stilgalleri for markfigurer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: en rolig venstrestillet side. Fire scener i et 2x2-gitter er det eneste, der larmer. */
+:root{
+  --bg:#f1f4ec; --surface:#fbfcf8; --fg:#1b241c; --muted:#5a665b; --line:#d5dccf;
+  --accent:#2c6a3f; --accent-fg:#ffffff; --pivot:#ff3d8b;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141a15; --surface:#1c241d; --fg:#e8eee4; --muted:#9dab9d; --line:#2f3a30;
+  --accent:#8fd19e; --accent-fg:#10210f; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141a15; --surface:#1c241d; --fg:#e8eee4; --muted:#9dab9d; --line:#2f3a30;
+  --accent:#8fd19e; --accent-fg:#10210f; color-scheme:dark }
+
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1rem;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-block:2.5rem 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:2rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.35rem;font-weight:700}
+p{margin:0;max-width:65ch}
+.lede{font-size:1.125rem;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:.75rem}
+
+.controls{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.seg button{font:600 .9rem var(--body);color:var(--fg);background:transparent;border:0;border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.seg button:focus-visible,.check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:.5rem;font-weight:500;cursor:pointer}
+.check input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.label{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.5rem}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+.style{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.style svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.style .head{display:flex;align-items:baseline;gap:.6rem}
+.letter{font:700 1.35rem var(--display);color:var(--accent)}
+.fits{color:var(--muted);font-size:.925rem}
+.fits b{color:var(--fg);font-weight:600}
+
+.pv{display:none}
+.show-rig .pv{display:block;fill:var(--pivot);stroke:#fff;stroke-width:1.2}
+
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;border-top:1px solid var(--line);padding-top:2rem}
+@media (max-width:720px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes div{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.notes h3{font-size:1.1rem}
+.notes p{color:var(--muted);font-size:.95rem}
+.ask{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.ask ol{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.35rem;max-width:65ch}
+</style>
+
+<div class="wrap" id="page">
+  <header>
+    <span class="label">Trin 0 · vælg stil før planen</span>
+    <h1>Én landmand, én ko, én traktor. Fire måder at tegne dem på.</h1>
+    <p class="lede">Alle fire scener bruger præcis de samme figurer og de samme led. Kun farver, streg og skygge er skiftet ud. Skift positur herunder, og se den slå igennem i alle fire på én gang.</p>
+  </header>
+
+  <div class="controls">
+    <span class="label" id="poselabel">Landmandens positur</span>
+    <div class="seg" role="group" aria-labelledby="poselabel">
+      <button type="button" id="pose-hvile" data-pose="hvile" aria-pressed="false">Hvile</button>
+      <button type="button" id="pose-vink" data-pose="vink" aria-pressed="true">Vink</button>
+      <button type="button" id="pose-gaa" data-pose="gaa" aria-pressed="false">Gå</button>
+      <button type="button" id="pose-peg" data-pose="peg" aria-pressed="false">Peg på koen</button>
+    </div>
+    <label class="check" for="rigtoggle"><input type="checkbox" id="rigtoggle"> Vis led i riggen</label>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="notes">
+    <div><h3>Figuren tegnes én gang</h3><p>En figur er en lille bunke simple former hængt op på led: skulder, albue, hofte, hoved. Det er de lyserøde prikker, når du slår led til.</p></div>
+    <div><h3>Stilen er et skind</h3><p>Farver, stregtykkelse og skygge ligger i én lille fil. Skifter vi den, skifter alle figurer og scener udtryk uden at blive tegnet om.</p></div>
+    <div><h3>En positur er bare tal</h3><p>"Vink" er fire vinkler. Derfor kan en scene skrives som få linjer tekst, og det er det, der holder token-forbruget nede.</p></div>
+  </section>
+
+  <section class="ask">
+    <h2>Det har jeg brug for fra dig</h2>
+    <ol>
+      <li>Hvilket bogstav rammer bedst? Du må gerne blande, fx farverne fra A med stregen fra B.</li>
+      <li>Skal figurerne være mere detaljerede eller endnu enklere end her?</li>
+      <li>Hvilke figurer skal med i første sæt ud over landmand, ko og traktor?</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+const STYLES=[
+ {id:'A',name:'Nattemark',desc:'Flade former uden streg, mørk himmel og lysende farver. Det mest filmiske af de fire.',fits:'storskærm, oplæg i mørkt lokale, de store fortællinger',
+  stars:true,glow:true,
+  c:{sky1:'#161a4a',sky2:'#5a3889',sun:'#ffd166',hill1:'#2c3a80',hill2:'#243070',ground:'#1c7366',rows:'#2a9783',
+     skin:'#ffb88a',hat:'#ffd166',band:'#ff6b6b',shirt:'#ff6b6b',overall:'#3fc1c9',boot:'#14163a',
+     cow:'#f7f3ff',cow2:'#cfc8ee',spot:'#2a2356',muzzle:'#ff9eb5',horn:'#ffe2a8',
+     tractor:'#ff8a3d',tdark:'#c2501f',wheel:'#14163a',hub:'#ffd166',window:'#8de3f0',
+     wheat:'#ffd166',stem:'#e0a93a',ink:'#14163a',barn:'#e2557a',roof:'#14163a',cloud:'#8f86d6',smoke:'#b9b4e8',shadow:'rgba(8,8,30,.35)'}},
+ {id:'B',name:'Tryk',desc:'Tyk mørk streg og en håndfuld jordfarver, som en gammel landbrugsplakat. Tydelig selv i lille størrelse.',fits:'lyse dokumenter, print, små figurer i tekst',
+  stroke:{c:'#3a2a20',w:2.6},
+  c:{sky1:'#f6e7c8',sky2:'#f6e7c8',sun:'#e9a23b',hill1:'#b9c79a',hill2:'#9db07d',ground:'#d9b86a',rows:'#b8934a',
+     skin:'#f2c29b',hat:'#e9a23b',band:'#b5452c',shirt:'#b5452c',overall:'#3d6b8c',boot:'#3a2a20',
+     cow:'#fbf3e0',cow2:'#e6d9b8',spot:'#3a2a20',muzzle:'#e8a4a0',horn:'#f6e7c8',
+     tractor:'#b5452c',tdark:'#7d2c1b',wheel:'#3a2a20',hub:'#e9a23b',window:'#bcd7dc',
+     wheat:'#e9a23b',stem:'#a8742a',ink:'#3a2a20',barn:'#b5452c',roof:'#3a2a20',cloud:'#fffaf0',smoke:'#cdbfa5',shadow:'rgba(58,42,32,.28)'}},
+ {id:'C',name:'Papirklip',desc:'Lag af klippet papir med bløde skygger og dæmpede farver. Roligt og venligt.',fits:'undervisning, bred målgruppe, lange forklaringer',
+  paper:true,
+  c:{sky1:'#d9e7ef',sky2:'#f3ece1',sun:'#f4b860',hill1:'#a9c6b0',hill2:'#86ad94',ground:'#e3cf9c',rows:'#cdb478',
+     skin:'#eec3a2',hat:'#e8c477',band:'#c97b63',shirt:'#c97b63',overall:'#5b7fa3',boot:'#4a4038',
+     cow:'#faf7f0',cow2:'#e4ddd0',spot:'#6b5a4e',muzzle:'#e9b3ac',horn:'#efe3c8',
+     tractor:'#5d9b7c',tdark:'#3f7359',wheel:'#4a4038',hub:'#e8c477',window:'#cfe3ea',
+     wheat:'#e8c477',stem:'#b89648',ink:'#4a4038',barn:'#c97b63',roof:'#6b5a4e',cloud:'#ffffff',smoke:'#d9d4cc',shadow:'rgba(74,64,56,.18)'}},
+ {id:'D',name:'Fagtegning',desc:'Tynd streg på millimeterpapir, én accentfarve og plads til mål og enheder direkte i billedet.',fits:'tekniske forklaringer, tal og mål, rapporter',
+  stroke:{c:'#1f3a4d',w:1.8},grid:true,annot:true,
+  c:{sky1:'#f4f7f5',sky2:'#f4f7f5',sun:'#f4f7f5',hill1:'#f4f7f5',hill2:'#eaf0ec',ground:'#e3ebe5',rows:'#9fb3ad',
+     skin:'#f4f7f5',hat:'#e0892b',band:'#1f3a4d',shirt:'#f4f7f5',overall:'#cfe0ea',boot:'#1f3a4d',
+     cow:'#f4f7f5',cow2:'#e3ebe5',spot:'#cfe0ea',muzzle:'#f4f7f5',horn:'#f4f7f5',
+     tractor:'#e0892b',tdark:'#1f3a4d',wheel:'#f4f7f5',hub:'#cfe0ea',window:'#f4f7f5',
+     wheat:'#e0892b',stem:'#1f3a4d',ink:'#1f3a4d',barn:'#f4f7f5',roof:'#cfe0ea',cloud:'#f4f7f5',smoke:'#f4f7f5',shadow:'rgba(31,58,77,.12)'}}
+];
+
+/* Et led: en gruppe med et omdrejningspunkt. Animatoren sætter translate+rotate. */
+const J=(n,ox,oy,inner,ph=0)=>`<g data-j="${n}" data-o="${ox},${oy}" data-ph="${ph}" transform="translate(${ox},${oy})">${inner}<circle class="pv" r="3.2"/></g>`;
+
+function painter(s){return k=>{let a=`fill="${s.c[k]}"`;
+  if(s.stroke)a+=` stroke="${s.stroke.c}" stroke-width="${s.stroke.w}" stroke-linejoin="round"`;
+  if(s.paper)a+=` filter="url(#ps-${s.id})"`;return a}}
+
+function farmer(p,s){
+  const leg=(n,x)=>J(n,x,0,`<rect x="-7" y="-4" width="14" height="50" rx="7" ${p('overall')}/><rect x="-7" y="37" width="20" height="11" rx="5.5" ${p('boot')}/>`);
+  const arm=(n,x)=>J(n,x,-44,`<rect x="-5.5" y="-5" width="11" height="29" rx="5.5" ${p('shirt')}/>`+
+    J(n+'2',0,21,`<rect x="-5.5" y="-5" width="11" height="26" rx="5.5" ${p('shirt')}/><circle cy="23" r="6.5" ${p('skin')}/>`));
+  const head=J('head',0,-52,`<circle cy="-13" r="15" ${p('skin')}/><circle cx="-3" cy="-13" r="1.9" fill="${s.c.ink}"/><circle cx="7" cy="-13" r="1.9" fill="${s.c.ink}"/>
+    <ellipse cy="-24" rx="24" ry="5.5" ${p('hat')}/><path d="M-13,-25 Q-13,-44 0,-44 Q13,-44 13,-25 Z" ${p('hat')}/><rect x="-13" y="-31" width="26" height="6" ${p('band')}/>`);
+  const torso=`<rect x="-18" y="-52" width="36" height="56" rx="14" ${p('shirt')}/><rect x="-18" y="-26" width="36" height="30" rx="10" ${p('overall')}/><rect x="-10" y="-39" width="20" height="17" rx="3" ${p('overall')}/>`;
+  return J('root',0,0,leg('legL',-8)+leg('legR',8)+J('torso',0,0,arm('armL',-17)+torso+head+arm('armR',17)));
+}
+
+function cow(p,s){
+  const leg=(x,k)=>`<rect x="${x}" y="-38" width="12" height="38" rx="5" ${p(k)}/>`;
+  const head=J('chead',-46,-70,`<ellipse cx="-19" cy="-15" rx="8" ry="5" ${p('cow2')}/><ellipse cx="17" cy="-15" rx="8" ry="5" ${p('cow2')}/>
+    <ellipse cx="-9" cy="-24" rx="3" ry="6" ${p('horn')}/><ellipse cx="7" cy="-24" rx="3" ry="6" ${p('horn')}/>
+    <rect x="-16" y="-22" width="30" height="36" rx="13" ${p('cow')}/><rect x="-18" y="2" width="34" height="16" rx="8" ${p('muzzle')}/>
+    <circle cx="-7" cy="-6" r="2" fill="${s.c.ink}"/><circle cx="5" cy="-6" r="2" fill="${s.c.ink}"/><circle cx="-7" cy="10" r="1.5" fill="${s.c.ink}"/><circle cx="5" cy="10" r="1.5" fill="${s.c.ink}"/>`);
+  const tail=J('tail',46,-68,`<rect x="-2" y="0" width="4" height="30" rx="2" ${p('cow')}/><ellipse cy="33" rx="4" ry="6" ${p('spot')}/>`);
+  return tail+leg(-30,'cow2')+leg(26,'cow2')+`<ellipse cx="18" cy="-29" rx="10" ry="7" ${p('muzzle')}/>
+    <rect x="-48" y="-78" width="96" height="50" rx="24" ${p('cow')}/><ellipse cx="12" cy="-58" rx="14" ry="10" ${p('spot')}/><ellipse cx="-20" cy="-44" rx="8" ry="6" ${p('spot')}/>`
+    +leg(-42,'cow')+leg(14,'cow')+head;
+}
+
+function tractor(p,s){
+  const wheel=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" ${p('wheel')}/><circle cx="${x}" cy="${y}" r="${r*.45}" ${p('hub')}/>`;
+  const smoke=[0,1,2].map(i=>`<circle data-smoke="${i}" cx="33" cy="-84" r="4" fill="${s.c.smoke}"${s.stroke?` stroke="${s.stroke.c}" stroke-width="${s.stroke.w*.6}"`:''}/>`).join('');
+  return J('tbody',0,0,smoke+`<rect x="30" y="-80" width="6" height="24" rx="3" ${p('tdark')}/>
+    <rect x="-46" y="-92" width="44" height="66" rx="7" ${p('tractor')}/><rect x="-39" y="-85" width="30" height="28" rx="4" ${p('window')}/>
+    <rect x="-52" y="-98" width="56" height="8" rx="4" ${p('tdark')}/><rect x="-10" y="-58" width="68" height="32" rx="7" ${p('tractor')}/><circle cx="55" cy="-46" r="3.5" ${p('hub')}/>`)
+    +wheel(-28,-26,26)+wheel(38,-15,15);
+}
+
+function wheat(p,x,sc,ph){
+  return `<g transform="translate(${x},302) scale(${sc})">`+J('wheat',0,0,`<rect x="-1.2" y="-36" width="2.4" height="36" ${p('stem')}/>
+    <ellipse cx="-4" cy="-32" rx="3" ry="6.5" transform="rotate(-22 -4 -32)" ${p('wheat')}/><ellipse cx="4" cy="-32" rx="3" ry="6.5" transform="rotate(22 4 -32)" ${p('wheat')}/><ellipse cy="-42" rx="3.6" ry="8.5" ${p('wheat')}/>`,ph)+`</g>`;
+}
+
+function scene(s){
+  const p=painter(s),c=s.c,st=s.stroke?` stroke="${s.stroke.c}" stroke-width="${s.stroke.w}"`:'';
+  let o=`<svg viewBox="0 0 480 300" role="img" aria-label="Stil ${s.id}, ${s.name}: landmand, ko og traktor på en mark"><defs>
+    <linearGradient id="sky-${s.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky1}"/><stop offset="1" stop-color="${c.sky2}"/></linearGradient>
+    <filter id="ps-${s.id}" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#3b2f25" flood-opacity=".3"/></filter>
+    <pattern id="gr-${s.id}" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12,0H0V12" fill="none" stroke="#c9d6d2" stroke-width=".6"/></pattern></defs>
+    <rect width="480" height="300" fill="url(#sky-${s.id})"/>`;
+  if(s.grid)o+=`<rect width="480" height="300" fill="url(#gr-${s.id})"/>`;
+  if(s.stars)o+=[[40,30],[96,58],[150,22],[214,46],[268,18],[322,70],[452,28],[20,90]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.2:1.8}" fill="#fff" opacity=".7"/>`).join('');
+  if(s.glow)o+=`<circle cx="400" cy="64" r="58" fill="${c.sun}" opacity=".1"/><circle cx="400" cy="64" r="42" fill="${c.sun}" opacity=".18"/>`;
+  o+=`<circle cx="400" cy="64" r="27" ${p('sun')}/>
+    <rect x="120" y="52" width="74" height="18" rx="9" ${p('cloud')}/><rect x="146" y="40" width="40" height="18" rx="9" ${p('cloud')}/><rect x="250" y="92" width="52" height="14" rx="7" ${p('cloud')}/>
+    <path d="M-5,200 Q110,150 240,185 T485,165 V305 H-5Z" ${p('hill1')}/>
+    <g transform="translate(36,197) scale(.8)"><rect x="-22" y="-28" width="44" height="30" ${p('barn')}/><path d="M-27,-28 L0,-47 L27,-28Z" ${p('roof')}/><rect x="-6" y="-16" width="12" height="18" ${p('roof')}/></g>
+    <path d="M-5,214 Q160,182 300,205 T485,200 V305 H-5Z" ${p('hill2')}/>
+    <path d="M-5,224 H485 V305 H-5Z" ${p('ground')}/>`;
+  o+=[252,270,288].map(y=>`<path d="M0,${y} Q240,${y-7} 480,${y}" fill="none" stroke="${c.rows}" stroke-width="3" stroke-linecap="round"/>`).join('');
+  o+=`<ellipse cx="100" cy="236" rx="30" ry="5" fill="${c.shadow}"/><ellipse cx="238" cy="236" rx="56" ry="6" fill="${c.shadow}"/><ellipse cx="388" cy="237" rx="78" ry="7" fill="${c.shadow}"/>`;
+  o+=`<g transform="translate(388,236) scale(1.22)">${tractor(p,s)}</g><g transform="translate(240,235)">${cow(p,s)}</g><g transform="translate(100,191) scale(.92)">${farmer(p,s)}</g>`;
+  if(s.annot)o+=`<g fill="none"${st}><path d="M300,157V235M295,157h10M295,235h10"/></g><text x="300" y="150" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="${c.ink}">1,45 m</text>`;
+  o+=[[18,1,0],[36,.8,1],[150,.9,2],[170,1.05,3],[306,.85,4],[452,1,5],[468,.8,6]].map(([x,sc,ph])=>wheat(p,x,sc,ph)).join('');
+  return o+`</svg>`;
+}
+
+const grid=document.getElementById('grid');
+grid.innerHTML=STYLES.map(s=>`<article class="style" id="stil-${s.id}">${scene(s)}
+  <div class="head"><span class="letter">${s.id}</span><h3>${s.name}</h3></div>
+  <p>${s.desc}</p><p class="fits"><b>Passer til:</b> ${s.fits}</p></article>`).join('');
+
+/* Positurer: vinkler i grader pr. led. [vinkel, dy] flytter også leddet lodret. */
+const S=Math.sin;
+const POSES={
+  hvile:t=>({armR:6+S(t*2)*3,armR2:-8,armL:-6-S(t*2)*3,armL2:8,head:S(t*1.3)*3,torso:[0,S(t*2)*.8]}),
+  vink:t=>({armR:-150,armR2:-25+S(t*8)*26,armL:-6,armL2:8,head:-5+S(t*4)*2,torso:[0,S(t*2)*.8]}),
+  gaa:t=>({legL:S(t*5)*24,legR:-S(t*5)*24,armL:-S(t*5)*28,armL2:-14,armR:S(t*5)*28,armR2:-14,head:S(t*5)*2,root:[0,-Math.abs(S(t*5))*3]}),
+  peg:t=>({armR:-82+S(t*2)*3,armR2:-6,armL:-6,armL2:8,head:7,torso:[2,S(t*2)*.8]})
+};
+const AMBIENT={tail:(t)=>S(t*3)*18,chead:(t)=>S(t*1.1)*5,wheat:(t,ph)=>S(t*1.6+ph*1.3)*7,tbody:(t)=>[0,S(t*34)*.45]};
+
+const joints=[...grid.querySelectorAll('[data-j]')].map(el=>{const [ox,oy]=el.dataset.o.split(',').map(Number);
+  return {el,n:el.dataset.j,ox,oy,ph:+el.dataset.ph,a:0,dy:0}});
+const smokes=[...grid.querySelectorAll('[data-smoke]')];
+let pose='vink';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function draw(t,k){
+  const tgt=POSES[pose](t);
+  for(const j of joints){
+    let v=j.n in tgt?tgt[j.n]:(AMBIENT[j.n]?AMBIENT[j.n](t,j.ph):0),a=v,dy=0;
+    if(Array.isArray(v)){a=v[0];dy=v[1]}
+    j.a+=(a-j.a)*k;j.dy+=(dy-j.dy)*k;
+    j.el.setAttribute('transform',`translate(${j.ox},${(j.oy+j.dy).toFixed(2)}) rotate(${j.a.toFixed(2)})`);
+  }
+  for(const c of smokes){const u=(t*.45+c.dataset.smoke/3)%1;
+    c.setAttribute('cx',33+u*12);c.setAttribute('cy',-84-u*30);c.setAttribute('r',3+u*6);c.setAttribute('opacity',((1-u)*.8).toFixed(2))}
+}
+function loop(now){draw(now/1000,.22);requestAnimationFrame(loop)}
+if(reduced)draw(.4,1);else requestAnimationFrame(loop);
+
+document.querySelectorAll('[data-pose]').forEach(b=>b.addEventListener('click',()=>{
+  pose=b.dataset.pose;
+  document.querySelectorAll('[data-pose]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(reduced)draw(.4,1);
+}));
+document.getElementById('rigtoggle').addEventListener('change',e=>document.getElementById('page').classList.toggle('show-rig',e.target.checked));
+</script>

@@ -1,0 +1,93 @@
+{
+ "navn": "stald",
+ "kategori": "bygninger",
+ "rig": "ingen",
+ "beskrivelse": "Lang kostald med lyse vægge og ventilationsåbning i taget.",
+ "hoejde": 150,
+ "ankre": {
+  "top": [
+   0,
+   -150
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -240,
+    -100,
+    480,
+    100,
+    0
+   ],
+   "c": "mur"
+  },
+  {
+   "path": "M-260,-100 L-200,-150 L200,-150 L260,-100 Z",
+   "c": "tag"
+  },
+  {
+   "rect": [
+    -60,
+    -158,
+    120,
+    10,
+    3
+   ],
+   "c": "beton"
+  },
+  {
+   "rect": [
+    -210,
+    -72,
+    46,
+    26,
+    4
+   ],
+   "c": "rude",
+   "ns": true
+  },
+  {
+   "rect": [
+    -140,
+    -72,
+    46,
+    26,
+    4
+   ],
+   "c": "rude",
+   "ns": true
+  },
+  {
+   "rect": [
+    90,
+    -72,
+    46,
+    26,
+    4
+   ],
+   "c": "rude",
+   "ns": true
+  },
+  {
+   "rect": [
+    160,
+    -72,
+    46,
+    26,
+    4
+   ],
+   "c": "rude",
+   "ns": true
+  },
+  {
+   "rect": [
+    -40,
+    -80,
+    80,
+    80,
+    4
+   ],
+   "c": "lade"
+  }
+ ]
+}

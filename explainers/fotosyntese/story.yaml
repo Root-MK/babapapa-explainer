@@ -1,0 +1,322 @@
+titel: Planter bygger sig selv af luft
+undertitel: Sådan laver et blad sukker af luft, vand og sollys, og hvorfor hele landbruget hviler på det.
+intro: |
+  En animeret explainer om **fotosyntese** i otte korte scener. Scroll ned, eller brug piletasterne.
+  Undervejs kan du se atomerne bytte plads, svare på et par spørgsmål og regne på, hvor meget luft en mark spiser.
+afslutning: |
+  **Kort fortalt:** Bladet tager kuldioxid (CO₂) fra luften og vand (H₂O) fra jorden. Med energi fra sollys bytter atomerne plads og bliver til sukker (C₆H₁₂O₆) og ilt (O₂). Sukkeret er byggesten og brændstof for planten, og ilten slipper ud i luften.
+
+  Så når Bo høster en mark, er det meste af det, han kører hjem, bygget af luft og vand. Regnestykket er afrundet: plantetørstof er cirka 45 % kulstof, og luften over en hektar rummer cirka 66 tons CO₂.
+kilder:
+  - "Fotosyntesens samlede reaktion: 6 CO₂ + 6 H₂O + lys → C₆H₁₂O₆ + 6 O₂"
+  - "Kulstofindhold i plantetørstof: cirka 45 % (almindelig tommelfingerregel i planteavl)"
+  - "CO₂ i atmosfæren: cirka 420 ppm, svarende til cirka 6,6 kg CO₂ i luftsøjlen over hver kvadratmeter"
+  - "Van Helmonts pileforsøg (ca. 1640): et piletræ voksede 74 kg, mens jorden kun tabte 57 gram"
+
+variabler:
+  toerstof: 15
+beregn:
+  kulstof: toerstof * 0.45
+  co2: kulstof * 44 / 12
+  ilt: co2 * 32 / 44
+  luftandel: co2 / 66 * 100
+
+scener:
+  # ---------------------------------------------------------------- 1
+  - id: marken
+    titel: 1 · Hvor kommer planten fra?
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: hvede1, figur: hvede, x: 980, y: 712, skala: 2.2, positur: vind}
+      - {id: hvede2, figur: hvede, x: 1110, y: 716, skala: 2.4, positur: vind}
+      - {id: hvede3, figur: hvede, x: 1240, y: 712, skala: 2.2, positur: vind}
+      - {id: majs, figur: majs, x: 1420, y: 716, skala: 1.5, positur: vind}
+      - {id: bo, figur: landmand, x: 420, y: 716, skala: 2}
+      - {id: barn, figur: barn, x: 640, y: 716, skala: 2, flip: true}
+    trin:
+      - tekst: Det her er **Bo**. Han dyrker hvede og majs. Hans nabos datter **Ida** er på besøg.
+        bo: {positur: vink, siger: "Velkommen ud på marken!"}
+      - tekst: Et lille frø bliver til en plante, der vejer mange tusinde gange mere. Men hvor kommer alt det stof fra?
+        barn: {positur: peg, udtryk: taenksom, siger: "Spiser planten jorden?"}
+        bo: {positur: hvile, udtryk: glad}
+      - tekst: Gæt med, før vi kigger efter.
+        barn: {positur: taenk}
+        widget:
+          type: quiz
+          id: gaet
+          spoergsmaal: Hvor kommer det meste af en plantes vægt fra?
+          svar: [Fra jorden, Fra luften og vandet, Fra gødningen]
+          rigtigt: 2
+          forklaring: "Det lyder skørt, men det er rigtigt: planten bygger sig selv af luft og vand. Jorden giver kun nogle få procent i form af mineraler."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: overrasket}
+
+  # ---------------------------------------------------------------- 2
+  - id: ingredienser
+    titel: 2 · Tre ingredienser
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: blad, figur: blad, x: 760, y: 760, skala: 2.6, positur: vind}
+      - {id: sol, figur: sol, x: 220, y: 420, skala: 1.1, alpha: 0}
+      - {id: lys1, element: pil, fra: [320, 300], til: [640, 420], bue: 0, farve: sol, bredde: 9, vis: 0}
+      - {id: lys2, element: pil, fra: [330, 380], til: [760, 520], bue: 0, farve: sol, bredde: 9, vis: 0}
+      - {id: co2a, element: molekyle, formel: CO2, x: 1500, y: 300, r: 18}
+      - {id: co2b, element: molekyle, formel: CO2, x: 1460, y: 470, r: 18}
+      - {id: co2c, element: molekyle, formel: CO2, x: 1380, y: 620, r: 18}
+      - {id: h2oa, element: molekyle, formel: H2O, x: 820, y: 980, r: 18, vis: 0}
+      - {id: h2ob, element: molekyle, formel: H2O, x: 880, y: 1040, r: 18, vis: 0}
+      - {id: vandvej, element: pil, fra: [800, 800], til: [480, 570], bue: -30, farve: vand2, bredde: 8, stiplet: true, vis: 0}
+    trin:
+      - tekst: Her er ét blad set helt tæt på. Bladet er plantens køkken. Her laves maden.
+      - tekst: "**Ingrediens 1: kuldioxid (CO₂)** fra luften. Ét kulstof-atom (C) med to ilt-atomer (O). Den suges ind gennem bittesmå huller i bladet, der hedder *spalteåbninger*."
+        overgang: 0.9
+        co2a: {x: 1020, y: 490, vis: 0.3}
+        co2b: {x: 838, y: 552, vis: 0.3}
+        co2c: {x: 687, y: 555, vis: 0.3}
+      - tekst: "**Ingrediens 2: vand (H₂O)**. Rødderne suger det op af jorden, og det stiger op gennem stænglen til bladet."
+        overgang: 0.9
+        kamera: {y: 560}
+        vandvej: {vis: 1}
+        h2oa: {vis: 1, x: 540, y: 470}
+        h2ob: {vis: 1, x: 640, y: 450}
+      - tekst: "**Ingrediens 3: sollys**. Lyset er ikke et stof. Det er *energien*, der får det hele til at ske."
+        kamera: {y: 470}
+        sol: {alpha: 1}
+        lys1: {vis: 1}
+        lys2: {vis: 1}
+
+  # ---------------------------------------------------------------- 3
+  - id: groenkorn
+    titel: 3 · Ind i bladet
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: blad, figur: blad, x: 760, y: 760, skala: 2.6, positur: vind}
+      - {id: vaev, element: boks, x: 800, y: 460, w: 480, h: 280, farve: graes2, kant: blad2, vis: 0}
+      - {id: celle1, element: boks, x: 660, y: 405, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
+      - {id: celle2, element: boks, x: 800, y: 405, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
+      - {id: celle3, element: boks, x: 940, y: 405, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
+      - {id: celle4, element: boks, x: 660, y: 515, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
+      - {id: celle5, element: boks, x: 800, y: 515, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
+      - {id: celle6, element: boks, x: 940, y: 515, w: 132, h: 102, farve: blad, kant: blad2, vis: 0}
+      - {id: k1, figur: kloroplast, x: 634, y: 409, skala: 0.3, alpha: 0}
+      - {id: k2, figur: kloroplast, x: 688, y: 443, skala: 0.27, alpha: 0}
+      - {id: k3, figur: kloroplast, x: 774, y: 409, skala: 0.3, alpha: 0}
+      - {id: k4, figur: kloroplast, x: 828, y: 443, skala: 0.27, alpha: 0}
+      - {id: k5, figur: kloroplast, x: 914, y: 409, skala: 0.3, alpha: 0}
+      - {id: k6, figur: kloroplast, x: 968, y: 443, skala: 0.27, alpha: 0}
+      - {id: k7, figur: kloroplast, x: 634, y: 519, skala: 0.3, alpha: 0}
+      - {id: k8, figur: kloroplast, x: 688, y: 553, skala: 0.27, alpha: 0}
+      - {id: k9, figur: kloroplast, x: 774, y: 519, skala: 0.3, alpha: 0}
+      - {id: k10, figur: kloroplast, x: 828, y: 553, skala: 0.27, alpha: 0}
+      - {id: k11, figur: kloroplast, x: 914, y: 519, skala: 0.3, alpha: 0}
+      - {id: k12, figur: kloroplast, x: 968, y: 553, skala: 0.27, alpha: 0}
+    trin:
+      - tekst: Lad os zoome ind i bladet.
+      - tekst: Bladet er bygget af små rum, der hedder **celler**. Du kan ikke se dem uden et mikroskop.
+        overgang: 0.9
+        kamera: {x: 800, y: 460, zoom: 3.6}
+        vaev: {vis: 1}
+        celle1: {vis: 1}
+        celle2: {vis: 1}
+        celle3: {vis: 1}
+        celle4: {vis: 1}
+        celle5: {vis: 1}
+        celle6: {vis: 1}
+      - tekst: Inde i cellerne ligger endnu mindre, grønne korn. De hedder **grønkorn** (kloroplaster), og det er dem, der gør bladet grønt.
+        k1: {alpha: 1}
+        k2: {alpha: 1}
+        k3: {alpha: 1}
+        k4: {alpha: 1}
+        k5: {alpha: 1}
+        k6: {alpha: 1}
+        k7: {alpha: 1}
+        k8: {alpha: 1}
+        k9: {alpha: 1}
+        k10: {alpha: 1}
+        k11: {alpha: 1}
+        k12: {alpha: 1}
+      - tekst: Grønkornene er små fabrikker. Det grønne stof i dem fanger sollyset og bruger energien til at bygge nyt.
+        kamera: {x: 680, y: 400, zoom: 8}
+        k1: {siger: "Giv mig lys, så bygger jeg sukker!", udtryk: begejstret}
+
+  # ---------------------------------------------------------------- 4
+  - id: byt
+    titel: 4 · Atomerne bytter plads
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 430, zoom: 1}
+    figurer:
+      - id: reak
+        element: reaktion
+        x: 800
+        y: 500
+        r: 20
+        afstand: 980
+        piltekst: "+ lys"
+        t: 0
+      - id: taelling
+        element: boks
+        x: 800
+        y: 800
+        w: 620
+        h: 120
+        titel: Atomer før og efter
+        linjer: ["6 C  ·  12 H  ·  18 O   →   6 C  ·  12 H  ·  18 O"]
+        str: 24
+        vis: 0
+    trin:
+      - tekst: "Til venstre er ingredienserne: **seks CO₂** og **seks H₂O**. Hvert atom er en kugle: C er grå, O er rød, H er hvid."
+      - tekst: Lyset giver energi til at rive molekylerne fra hinanden. Atomerne slipper deres gamle makkere og flytter sig.
+        vaegt: 2
+        overgang: 0.95
+        reak: {t: 0.55}
+      - tekst: "De samler sig i nye molekyler: **ét sukker-molekyle** (glukose, C₆H₁₂O₆) og **seks ilt-molekyler** (O₂)."
+        overgang: 0.9
+        reak: {t: 1}
+      - tekst: Der forsvinder ingen atomer, og der kommer ingen nye til. De har bare byttet plads.
+        kamera: {y: 520}
+        taelling: {vis: 1}
+
+  # ---------------------------------------------------------------- 5
+  - id: sukker
+    titel: 5 · Sukker er byggeklodser
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: gluk, element: molekyle, formel: C6H12O6, x: 440, y: 420, r: 26, bogstaver: true}
+      - {id: roe, figur: roe, x: 1050, y: 720, skala: 2.6, alpha: 0}
+      - {id: hvede, figur: hvede, x: 1330, y: 720, skala: 2.8, alpha: 0}
+      - {id: pil_roe, element: pil, fra: [700, 400], til: [1000, 520], bue: -50, vis: 0}
+      - {id: pil_hvede, element: pil, fra: [700, 330], til: [1250, 420], bue: -90, vis: 0}
+    trin:
+      - tekst: "Her er sukker-molekylet tæt på. Seks kulstof-atomer, tolv brint-atomer og seks ilt-atomer. Det hedder **glukose**."
+      - tekst: Sukkeret er plantens brændstof. Planten kan *brænde* det af igen, når den skal bruge energi til at vokse.
+      - tekst: Og sukkeret er byggeklodser. En roe gemmer det som sukker. Hvede sætter tusindvis af sukker-molekyler sammen til stivelse i kernerne og til strå.
+        overgang: 0.8
+        roe: {alpha: 1}
+        hvede: {alpha: 1, positur: vind}
+        pil_roe: {vis: 1}
+        pil_hvede: {vis: 1}
+
+  # ---------------------------------------------------------------- 6
+  - id: ilt
+    titel: 6 · Ilten er et affaldsprodukt
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: trae, figur: trae, x: 1150, y: 712, skala: 1.8, positur: vind}
+      - {id: o1, element: molekyle, formel: O2, x: 1100, y: 380, r: 16, vis: 0}
+      - {id: o2, element: molekyle, formel: O2, x: 1200, y: 360, r: 16, vis: 0}
+      - {id: o3, element: molekyle, formel: O2, x: 1150, y: 420, r: 16, vis: 0}
+      - {id: bo, figur: landmand, x: 520, y: 716, skala: 2}
+      - {id: barn, figur: barn, x: 760, y: 716, skala: 2}
+    trin:
+      - tekst: Ilten (O₂) skal planten ikke selv bruge til at bygge. Den lukker den ud gennem spalteåbningerne igen.
+        overgang: 0.9
+        o1: {vis: 1, x: 900, y: 300}
+        o2: {vis: 1, x: 1350, y: 250}
+        o3: {vis: 1, x: 1000, y: 200}
+      - tekst: Planternes affald er det, vi og dyrene ånder ind. Næsten al ilten i luften kommer fra fotosyntese.
+        overgang: 0.9
+        o1: {x: 660, y: 330}
+        o3: {x: 820, y: 330}
+        barn: {positur: juble, udtryk: begejstret, siger: "Så det er træets skyld, at jeg kan trække vejret!"}
+      - tekst: Og når vi ånder ud, sender vi CO₂ tilbage til luften. Så kan planterne bruge den igen.
+        bo: {positur: peg, siger: "Præcis. Vi bytter med planterne."}
+
+  # ---------------------------------------------------------------- 7
+  - id: regnestykke
+    titel: 7 · Hvor meget luft spiser en mark?
+    baggrund: mark
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: bo, figur: landmand, x: 230, y: 716, skala: 2}
+      - id: t_toer
+        element: taeller
+        x: 560
+        y: 360
+        vaerdi: "=toerstof"
+        decimaler: 0
+        enhed: t
+        etiket: plante (tørstof) pr. hektar
+        str: 64
+      - id: t_co2
+        element: taeller
+        x: 960
+        y: 360
+        vaerdi: "=co2"
+        decimaler: 0
+        enhed: t
+        etiket: CO₂ hentet fra luften
+        str: 64
+        farve: data5
+        vis: 0
+      - id: t_ilt
+        element: taeller
+        x: 1340
+        y: 360
+        vaerdi: "=ilt"
+        decimaler: 0
+        enhed: t
+        etiket: O₂ sendt ud igen
+        str: 64
+        farve: atomO
+        vis: 0
+      - id: luft
+        element: boks
+        x: 960
+        y: 560
+        w: 760
+        h: 130
+        titel: Al CO₂ i luften over én hektar ≈ 66 t
+        linjer: ["Marken bruger, hvad der svarer til {fmt(luftandel)} % af den"]
+        str: 24
+        vis: 0
+    trin:
+      - tekst: "En god hvedemark laver omkring 15 tons tørt plantestof pr. hektar: kerner, strå og rødder, når vandet er tørret ud."
+        bo: {positur: hvile, siger: "Det er en hel lastbil fuld!"}
+      - tekst: "Næsten halvdelen af det tørre stof er kulstof, og alt det kulstof kom ind som CO₂. Det bliver til **{fmt(co2)} tons CO₂** pr. hektar."
+        t_co2: {vis: 1}
+        bo: {positur: peg, udtryk: overrasket}
+      - tekst: "Samtidig sender marken **{fmt(ilt)} tons ilt** ud. Prøv selv at skrue på høsten."
+        t_ilt: {vis: 1}
+        luft: {vis: 1}
+        bo: {positur: taenk, udtryk: taenksom}
+        widget: {type: skyder, var: toerstof, min: 2, max: 30, trin: 1, etiket: "Tørstof pr. hektar", enhed: "t"}
+
+  # ---------------------------------------------------------------- 8
+  - id: landbrug
+    titel: 8 · Landbrug er at høste lys og luft
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: hvede1, figur: hvede, x: 820, y: 712, skala: 2.2, positur: vind}
+      - {id: hvede2, figur: hvede, x: 940, y: 716, skala: 2.4, positur: vind}
+      - {id: roe, figur: roe, x: 1080, y: 716, skala: 2.2}
+      - {id: majs, figur: majs, x: 1240, y: 716, skala: 1.4, positur: vind}
+      - {id: ko, figur: ko, x: 1460, y: 716, skala: 1.4, flip: true}
+      - {id: bo, figur: landmand, x: 380, y: 716, skala: 2}
+      - {id: barn, figur: barn, x: 580, y: 716, skala: 2, flip: true}
+      - {id: ring, element: kredsloeb, x: 800, y: 330, r: 170, noder: [Luft, Plante, Dyr], str: 24, vis: 0}
+    trin:
+      - tekst: Så når Bo høster, kører han i virkeligheden luft, vand og sollys hjem. Pakket som korn, roer og majs.
+        bo: {positur: juble, udtryk: begejstret, siger: "Jeg er luft-landmand!"}
+      - tekst: Køer og mennesker spiser planterne og ånder kulstoffet ud igen som CO₂. Så er det tilbage i luften, klar til næste afgrøde.
+        ring: {vis: 1}
+        bo: {positur: hvile, udtryk: glad}
+      - tekst: Jorden er stadig vigtig. Den giver vand og mineraler som kvælstof og fosfor. Men byggestenene kommer fra luften.
+        barn: {udtryk: taenksom}
+        widget:
+          type: quiz
+          id: slut
+          spoergsmaal: Hvad skal et blad bruge for at lave sukker?
+          svar: ["Jord og gødning", "CO₂, vand og lys", "Ilt og sukker"]
+          rigtigt: 2
+          forklaring: "CO₂ fra luften, vand fra rødderne og lys som energi. Ud kommer sukker og ilt."
+          reaktion: {figur: barn, rigtig: begejstret, forkert: bekymret}

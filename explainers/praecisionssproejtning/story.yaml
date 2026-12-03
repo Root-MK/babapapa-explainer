@@ -1,0 +1,655 @@
+titel: Sprøjt kun dér, hvor ukrudtet står
+undertitel: Sådan bruger landmand Bo satellitbilleder, droner og jordprøver til at bruge langt mindre ukrudtsmiddel.
+intro: |
+  En animeret explainer i tolv korte scener. Scroll ned, eller brug piletasterne, når du viser den for andre.
+  Undervejs kan du selv prøve sprøjten af, svare på et par spørgsmål og regne på besparelsen.
+afslutning: |
+  **Kort fortalt:** Satellitten giver overblikket, dronen finder det enkelte ukrudt, og jordprøverne fortæller, hvor kraftigt der skal doseres. Lagt sammen bliver det til et sprøjtekort, så sprøjten kun rammer dér, hvor det gør en forskel.
+
+  Tallene i regnestykket er et tænkt eksempel. Hvor meget man sparer, afhænger af, hvor pletvist ukrudtet står, og af hvilket udstyr man har.
+kilder:
+  - "Satellitdata: ESA's Copernicus-program, Sentinel-2 (10 m opløsning, nye billeder med få dages mellemrum)"
+  - "Jordklassificering: danske JB-numre (sandjord til lerjord og humusjord)"
+  - "Teknikken: GPS-sektionsstyring, enkeltdysestyring og applikationskort (ISOBUS/ISO-XML)"
+
+variabler:
+  ha: 120
+  dosis: 1
+  pris: 300
+  andel: 18
+  styring: dyse
+beregn:
+  liter_fuld: ha * dosis
+  liter_plet: min(liter_fuld, ha * dosis * andel / 100 * 1.25)
+  sparet_l: liter_fuld - liter_plet
+  sparet_kr: sparet_l * pris
+  sparet_pct: round(sparet_l / liter_fuld * 100)
+
+scener:
+  # ---------------------------------------------------------------- 1
+  - id: marken
+    titel: 1 · Bos mark
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - id: raekke
+        element: afgroede
+        x: 800
+        y: 712
+        bredde: 1900
+        antal: 46
+        hoejde: 80
+        ukrudtliste: [6, 7, 15, 27, 28, 29, 38]
+      - id: traktor
+        figur: traktor
+        x: -400
+        y: 690
+        skala: 1.2
+      - id: vogn
+        figur: sproejtevogn
+        x: -570
+        y: 690
+        skala: 1.2
+      - id: spray
+        element: spray
+        i: {figur: vogn, led: body}
+        x: -74
+        y: -10
+        dyser: 3
+        afstand: 10
+        hoejde: 40
+        taend: 0
+      - id: bo
+        figur: landmand
+        x: 380
+        y: 716
+        skala: 2
+      - id: liter
+        element: taeller
+        x: 1320
+        y: 300
+        vaerdi: 0
+        enhed: liter
+        etiket: ukrudtsmiddel brugt
+        str: 64
+        vis: 0
+    trin:
+      - tekst: Det her er **Bo**. Han dyrker hvede på 120 hektar.
+        bo: {positur: vink, siger: "Hej! Velkommen ud på marken."}
+      - tekst: Hvert forår spirer der ukrudt op mellem hveden. Ukrudtet stjæler lys, vand og næring fra afgrøden.
+        bo: {positur: peg, udtryk: bekymret}
+        raekke: {ring: 1}
+      - tekst: Derfor kører Bo hele marken over med ukrudtsmiddel. Hver eneste meter, uanset om der står ukrudt eller ej.
+        vaegt: 2
+        overgang: 0.9
+        raekke: {ring: 0, sproejtet: 0.49}
+        traktor: {x: 1100, positur: koer}
+        vogn: {x: 930, positur: koer}
+        spray: {taend: 1}
+        bo: {positur: hvile, udtryk: ligeglad}
+        liter: {vis: 1, vaerdi: 60}
+      - tekst: Men ukrudtet står kun i pletter. Det meste af midlet lander på hvede, der havde klaret sig fint uden.
+        overgang: 0.8
+        kamera: {x: 760, y: 610, zoom: 2.2}
+        raekke: {sproejtet: 1}
+        traktor: {x: 2250}
+        vogn: {x: 2080}
+        liter: {vaerdi: 120}
+        bo: {x: 1010, flip: true, positur: traek, udtryk: bekymret, siger: "Det er jo spild af penge."}
+
+  # ---------------------------------------------------------------- 2
+  - id: op
+    titel: 2 · Et kig fra rummet
+    baggrund: mark
+    tekstplads: top
+    laengde: 6
+    figurer:
+      - id: raekke
+        element: afgroede
+        x: 800
+        y: 712
+        bredde: 1900
+        antal: 46
+        hoejde: 80
+        ukrudtliste: [6, 7, 15, 27, 28, 29, 38]
+      - id: bo
+        figur: landmand
+        x: 700
+        y: 716
+        skala: 2
+      - id: sat
+        figur: satellit
+        x: 300
+        y: -3330
+        skala: 1.6
+        detalje: "Sentinel-2 kredser ca. 786 km over Jorden og fotograferer i 13 bølgelængder, også infrarødt lys, som viser hvor planterne er sunde."
+        positur: kredse
+      - id: straale
+        element: straale
+        i: {figur: sat, led: body}
+        y: 60
+        laengde: 2560
+        bredde: 420
+        vis: 0
+    trin:
+      - tekst: Bo vil kun sprøjte dér, hvor ukrudtet står. Men hvordan finder man pletterne på 120 hektar?
+        bo: {positur: taenk, udtryk: taenksom, siger: "Hvor står ukrudtet egentlig?"}
+      - tekst: Den første hjælp kommer langt oppefra.
+        bo: {positur: kig_op, udtryk: overrasket}
+      - tekst: Over skyerne, op gennem atmosfæren og ud i rummet.
+        kamera: {y: -1300, zoom: 0.9}
+      - tekst: Satellitter som Europas **Sentinel-2** fotograferer hele Danmark med få dages mellemrum. Billederne er gratis for alle.
+        kamera: {y: -3350, zoom: 1.1}
+        sat: {x: 900}
+      - tekst: Satellitten måler, hvor meget lys planterne sender tilbage, også infrarødt lys, som vi ikke kan se. Sunde, grønne planter sender meget infrarødt lys tilbage.
+        vaegt: 1.5
+        kamera: {y: -1300, zoom: 0.21}
+        sat: {x: 1000}
+        straale: {vis: 1}
+
+  # ---------------------------------------------------------------- 3
+  - id: satellitkort
+    titel: 3 · Satellitkortet
+    baggrund: {type: kort, mark: [100, 150, 1000, 500]}
+    tekstplads: hoejre
+    figurer:
+      - id: kort
+        element: zonekort
+        x: 100
+        y: 150
+        w: 1000
+        h: 500
+        lag: ndvi
+        vis: 0
+        legende: false
+      - id: pixel
+        element: ring
+        x: 579
+        y: 421
+        r: 23
+        etiket: "10 × 10 m"
+        farve: blaek
+        vis: 0
+    trin:
+      - tekst: Ud af målingerne bliver der lavet et kort over plantevæksten i hver eneste plet af marken. Det kaldes et **NDVI-kort**.
+        overgang: 0.8
+        kort: {vis: 1}
+      - tekst: Grøn betyder kraftig vækst. Gul og rød er svage pletter, for eksempel hvor jorden er våd, eller hvor planterne mangler næring.
+        kamera: {x: 760}
+      - tekst: Hver firkant er 10 × 10 meter. Det er fint til overblikket, men for groft til at se den enkelte ukrudtsplante.
+        pixel: {vis: 1}
+        kamera: {x: 590, y: 450, zoom: 2.4}
+      - tekst: Prøv selv.
+        widget:
+          type: quiz
+          id: quiz_pixel
+          spoergsmaal: Kan satellitten se den enkelte tidsel i Bos mark?
+          svar: ["Ja, den ser hver plante", "Nej, en pixel er 10 × 10 meter", "Kun når det er overskyet"]
+          rigtigt: 2
+          forklaring: "En pixel dækker 100 m². En enkelt tidsel forsvinder i gennemsnittet, og skyer blokerer helt for billedet."
+
+  # ---------------------------------------------------------------- 4
+  - id: drone
+    titel: 4 · Dronen
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - id: raekke
+        element: afgroede
+        x: 800
+        y: 712
+        bredde: 1900
+        antal: 46
+        hoejde: 80
+        ukrudtliste: [6, 7, 15, 27, 28, 29, 38]
+      - id: bo
+        figur: landmand
+        x: 1380
+        y: 716
+        skala: 2
+        positur: hold
+        flip: true
+      - id: tablet
+        figur: tablet
+        i: {figur: bo, led: armR2}
+        y: 24
+        skala: 0.7
+        rot: -30
+      - id: drone
+        figur: drone
+        x: -200
+        y: 420
+        skala: 1.7
+        detalje: "Dronen flyver lavt (20-40 m) og tager billeder med få centimeters opløsning. Så kan software kende ukrudt fra afgrøde."
+        positur: flyv
+      - id: linse
+        element: straale
+        i: {figur: drone, led: cam}
+        y: 14
+        laengde: 175
+        bredde: 260
+        vis: 0
+    trin:
+      - tekst: Til de små detaljer sender Bo en **drone** op. Den flyver lavt over marken og tager tusindvis af billeder.
+        drone: {x: 520}
+      - tekst: Fra 10-20 meters højde kan billederne vise detaljer på omkring en centimeter. Nok til at se hvert eneste blad.
+        drone: {x: 900, positur: scan}
+        linse: {vis: 1}
+      - tekst: Et computerprogram er trænet til at kende forskel på hvede og ukrudt. Det markerer hver ukrudtsplante, det finder.
+        linse: {vis: 0}
+        drone: {x: 1100, y: 300, positur: flyv}
+        raekke: {ring: 1}
+        bo: {siger: "Nu kan jeg se dem alle sammen!", udtryk: begejstret}
+
+  # ---------------------------------------------------------------- 5
+  - id: ukrudtskort
+    titel: 5 · Ukrudtskortet
+    baggrund: {type: kort, mark: [100, 150, 1000, 500]}
+    tekstplads: hoejre
+    figurer:
+      - id: kort
+        element: zonekort
+        x: 100
+        y: 150
+        w: 1000
+        h: 500
+        lag: tom
+        vis: 1
+        legende: false
+      - id: rute
+        element: sti
+        x: 0
+        y: 0
+        punkter: [[150, 190], [1050, 190], [1050, 320], [150, 320], [150, 450], [1050, 450], [1050, 580], [150, 580]]
+        vis: 0
+        farve: hvid
+        bredde: 6
+      - id: drone
+        figur: drone_oppefra
+        x: 0
+        y: 0
+        skala: 0.55
+        positur: flyv
+        langs: {punkter: [[150, 190], [1050, 190], [1050, 320], [150, 320], [150, 450], [1050, 450], [1050, 580], [150, 580]], t: 0}
+    trin:
+      - tekst: Dronen flyver marken af i baner, frem og tilbage, ligesom når man slår græs.
+        vaegt: 2
+        overgang: 0.95
+        rute: {vis: 1}
+        drone: {langs: {t: 1}}
+      - tekst: Billederne bliver sat sammen til et **ukrudtskort**. Lilla felter er pletter med ukrudt. Resten af marken er ren.
+        overgang: 0.8
+        kort: {lag: ukrudt, vis: 0.001}
+        rute: {alpha: 0}
+        drone: {alpha: 0}
+      - tekst: Hos Bo står der ukrudt på under en femtedel af marken. Resten bliver i dag sprøjtet helt unødigt.
+        kort: {lag: ukrudt, vis: 1}
+
+  # ---------------------------------------------------------------- 6
+  - id: jordproever
+    titel: 6 · Jordprøverne
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - id: lab
+        figur: laboratorium
+        x: 1280
+        y: 640
+        skala: 1.1
+      - id: raekke
+        element: afgroede
+        x: 400
+        y: 712
+        bredde: 1000
+        antal: 24
+        hoejde: 80
+        ukrudt: 0
+      - id: bo
+        figur: landmand
+        x: 520
+        y: 716
+        skala: 2
+        positur: bor
+        udtryk: neutral
+      - id: bor
+        figur: jordbor
+        i: {figur: bo, led: armR2}
+        y: 24
+      - id: pose
+        figur: proevepose
+        x: 260
+        y: 716
+        skala: 1.4
+        alpha: 0
+      - id: laborant
+        figur: laborant
+        x: 1060
+        y: 716
+        skala: 1.9
+        detalje: "Laboratoriet måler bl.a. ler, sand, humus og pH. Det afgør, hvor kraftigt ukrudtsmidlet virker i jorden."
+        flip: true
+        alpha: 0
+    trin:
+      - tekst: Den sidste brik ligger under jorden. Bo borer **jordprøver**, typisk én for hver hektar.
+        bo: {siger: "Ned i 20 centimeters dybde."}
+      - tekst: Prøverne kommer i poser med et nummer og en GPS-position, så man ved præcis, hvor i marken de er taget.
+        pose: {alpha: 1}
+        bo: {positur: hvile, udtryk: glad}
+      - tekst: På laboratoriet bliver jorden analyseret. Her måler man blandt andet, hvor meget **ler** og **humus** der er i jorden.
+        laborant: {alpha: 1, positur: vink}
+        kamera: {x: 900}
+
+  # ---------------------------------------------------------------- 7
+  - id: jorden
+    titel: 7 · Hvorfor jorden betyder noget
+    baggrund: jordprofil
+    tekstplads: top
+    figurer:
+      - id: hvede1
+        figur: hvede
+        x: 1260
+        y: 262
+        skala: 1.4
+        positur: vind
+      - id: hvede2
+        figur: hvede
+        x: 980
+        y: 262
+        skala: 1.4
+        positur: vind
+      - id: ukrudt
+        figur: ukrudt
+        x: 700
+        y: 262
+        skala: 1.3
+        positur: vind
+      - id: orm
+        figur: regnorm
+        x: 1180
+        y: 620
+        skala: 2.4
+        positur: kryb
+      - id: kemi
+        element: prikker
+        x: 0
+        y: 0
+        punkter: [[640, 330], [700, 360], [760, 330], [620, 420], [780, 420], [700, 470], [540, 520], [860, 520]]
+        farve: kemi
+        form: prik
+        r: 11
+        vis: 0
+      - id: muld
+        element: tekst
+        x: 230
+        y: 400
+        tekst: Muld
+        str: 34
+        farve: hvid
+        vis: 0
+      - id: under
+        element: tekst
+        x: 230
+        y: 640
+        tekst: Underjord
+        str: 34
+        farve: hvid
+        vis: 0
+    trin:
+      - tekst: Nogle ukrudtsmidler virker gennem jorden. De skal ligge i det øverste lag, hvor ukrudtet spirer.
+        muld: {vis: 1}
+        under: {vis: 1}
+      - tekst: Ler og humus binder en del af midlet, så der er mindre tilbage til ukrudtet. På lerjord og humusrig jord skal der derfor ofte bruges en højere dosis end på sandjord.
+        kemi: {vis: 1}
+        ukrudt: {positur: visne}
+      - tekst: Jordtypen kaldes jordens **JB-nummer**. Med jordprøverne ved Bo, hvor i marken jorden er let, og hvor den er tung.
+        orm: {positur: kig, udtryk: begejstret}
+
+  # ---------------------------------------------------------------- 8
+  - id: lagene
+    titel: 8 · Tre kort bliver til ét
+    baggrund: flad
+    tekstplads: venstre
+    figurer:
+      - id: ndvi
+        element: zonekort
+        x: 700
+        y: 110
+        w: 600
+        h: 300
+        lag: ndvi
+        legende: false
+        sy: 0.42
+        skx: -42
+      - id: ukrudt
+        element: zonekort
+        x: 700
+        y: 330
+        w: 600
+        h: 300
+        lag: ukrudt
+        legende: false
+        sy: 0.42
+        skx: -42
+      - id: jord
+        element: zonekort
+        x: 700
+        y: 550
+        w: 600
+        h: 300
+        lag: jord
+        legende: false
+        sy: 0.42
+        skx: -42
+      - id: behov
+        element: zonekort
+        x: 700
+        y: 330
+        w: 600
+        h: 300
+        lag: behov
+        legende: true
+        sy: 0.42
+        skx: -42
+        alpha: 0
+      - id: t1
+        element: tekst
+        x: 1400
+        y: 190
+        tekst: Satellit
+        str: 34
+        anker: start
+      - id: t2
+        element: tekst
+        x: 1400
+        y: 410
+        tekst: Drone
+        str: 34
+        anker: start
+      - id: t3
+        element: tekst
+        x: 1400
+        y: 630
+        tekst: Jordprøver
+        str: 34
+        anker: start
+    trin:
+      - tekst: Nu har Bo tre kort over den samme mark. Plantevækst fra satellitten, ukrudt fra dronen og jordtype fra jordprøverne.
+      - tekst: Et computerprogram lægger kortene oven på hinanden og regner ud for hvert felt, om der skal sprøjtes, og med hvor meget.
+        overgang: 0.8
+        ndvi: {y: 330, alpha: 0}
+        jord: {y: 330, alpha: 0}
+        ukrudt: {alpha: 0}
+        behov: {alpha: 1}
+        t1: {vis: 0}
+        t2: {vis: 0}
+        t3: {vis: 0}
+      - tekst: Resultatet er et **sprøjtekort**, også kaldet et applikationskort. Det fortæller sprøjten præcis, hvor den skal tænde, og med hvilken dosis.
+        overgang: 0.8
+        ndvi: {alpha: 0, y: 330}
+        jord: {alpha: 0, y: 330}
+        ukrudt: {alpha: 0}
+        behov: {x: 640, y: 200, sy: 1, skx: 0, skala: 1}
+
+  # ---------------------------------------------------------------- 9
+  - id: dyserne
+    titel: 9 · Sprøjten tænder og slukker
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - id: raekke
+        element: afgroede
+        x: 800
+        y: 712
+        bredde: 952
+        antal: 34
+        hoejde: 46
+        ukrudtliste: [4, 5, 9, 24, 25]
+      - id: sproejte
+        figur: sproejte
+        x: 800
+        y: 716
+        skala: 1.4
+        positur: ryst
+      - id: spray
+        element: spray
+        x: 800
+        y: 640
+        skala: 1.4
+        dyser: 17
+        afstand: 40
+        hoejde: 48
+        taend: 1
+    trin:
+      - tekst: Kortet bliver sendt til computeren i sprøjtens førerhus. Med GPS ved sprøjten hele tiden, hvor på marken den er.
+        spray: {taend: 1}
+      - tekst: Med **sektionsstyring** slukker sprøjten for et stykke af bommen ad gangen, hvor der ikke er ukrudt. Her bliver der stadig sprøjtet meget hvede.
+        spray: {maske: "11111111000011110"}
+      - tekst: Med **enkeltdyse-styring** tænder hver dyse kun lige over ukrudtet. Det er det mest præcise.
+        overgang: 0.8
+        spray: {maske: "00101000000010000"}
+        raekke: {sproejtet: 1, praecis: true}
+      - tekst: Hvilken slags sprøjte skal Bo køre med i næste scene?
+        widget:
+          type: spor
+          var: styring
+          spoergsmaal: Vælg styring
+          valg:
+            - {vaerdi: dyse, tekst: "Enkeltdyse-styring (mest præcis)"}
+            - {vaerdi: sektion, tekst: "Sektionsstyring (enklere)"}
+            - {vaerdi: fuld, tekst: "Ingen styring (sprøjt det hele)"}
+
+  # ---------------------------------------------------------------- 10
+  - id: turen
+    titel: 10 · En tur over marken
+    baggrund: {type: kort, mark: [100, 150, 1000, 500]}
+    tekstplads: hoejre
+    figurer:
+      - id: kort
+        element: sproejtekort
+        x: 100
+        y: 150
+        w: 1000
+        h: 500
+        bom: 6
+        sektion: 3
+        styring: "=styring"
+        koer: 0
+    trin:
+      - tekst: Her kører Bos sprøjte marken igennem med **{styring == 'dyse' ? 'enkeltdyse-styring' : styring == 'sektion' ? 'sektionsstyring' : 'fuld sprøjtning'}**. Lilla er ukrudt. Blåt er sprøjtet.
+        vaegt: 3
+        overgang: 0.95
+        kort: {koer: 1}
+      - tekst: "{styring == 'fuld' ? 'Hele marken fik middel, også alle de pletter uden ukrudt.' : 'Ukrudtet er ramt, og det meste af marken har ikke fået noget middel.'} Gå et par scener tilbage, vælg en anden styring, og se forskellen."
+
+  # ---------------------------------------------------------------- 11
+  - id: regnestykket
+    titel: 11 · Regnestykket
+    baggrund: flad
+    tekstplads: venstre
+    figurer:
+      - id: soejler
+        element: soejler
+        x: 1000
+        y: 720
+        w: 520
+        h: 400
+        max: "=liter_fuld"
+        enhed: l
+        data:
+          - {etiket: "Hele marken", vaerdi: "=liter_fuld", farve: data1}
+          - {etiket: "Kun pletterne", vaerdi: "=liter_plet", farve: data5}
+      - id: sparet
+        element: taeller
+        x: 1000
+        y: 170
+        vaerdi: "=sparet_kr"
+        enhed: kr.
+        etiket: "sparet om året ({sparet_pct} % mindre middel)"
+        str: 70
+    trin:
+      - tekst: Et regneeksempel med tænkte tal. Bo har 120 hektar og bruger 1 liter middel pr. hektar til 300 kr. pr. liter.
+      - tekst: Ved pletsprøjtning lægger man lidt ekstra til omkring hver plet for en sikkerheds skyld. Træk i skyderen og se, hvad det betyder.
+        widget:
+          type: skyder
+          var: andel
+          min: 5
+          max: 100
+          trin: 1
+          etiket: Andel af marken med ukrudt
+          enhed: "%"
+      - tekst: Jo mere pletvist ukrudtet står, jo mere sparer Bo. Står der ukrudt over det hele, er der intet at spare.
+
+  # ---------------------------------------------------------------- 12
+  - id: gevinsten
+    titel: 12 · Gevinsten
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - id: raekke
+        element: afgroede
+        x: 800
+        y: 712
+        bredde: 1900
+        antal: 46
+        hoejde: 80
+        ukrudt: 0
+      - id: kloever
+        figur: kloever
+        x: 1180
+        y: 716
+        skala: 1.5
+        positur: vind
+      - id: bi
+        figur: bi
+        x: 1260
+        y: 520
+        skala: 1.6
+        positur: flaks
+        svaev: 10
+      - id: hoene
+        figur: hoene
+        x: 200
+        y: 716
+        skala: 1.5
+        positur: pik
+      - id: bo
+        figur: landmand
+        x: 620
+        y: 716
+        skala: 2
+        positur: juble
+        udtryk: begejstret
+    trin:
+      - tekst: Mindre middel i marken betyder mindre risiko for rester i grundvandet og på de blomster, bierne besøger.
+        bi: {x: 1200, y: 600}
+      - tekst: Bo sparer penge, og ukrudtet bliver stadig bekæmpet dér, hvor det gør skade.
+        bo: {siger: "Det kan betale sig, både for mig og for naturen!"}
+      - tekst: Til sidst et spørgsmål.
+        widget:
+          type: quiz
+          id: quiz_slut
+          spoergsmaal: Hvilke tre kilder til data brugte Bo?
+          svar: ["Satellit, drone og jordprøver", "Vejrudsigt, radio og avis", "Kun satellitten"]
+          rigtigt: 1
+          forklaring: "Satellitten giver overblikket, dronen finder ukrudtet, og jordprøverne bestemmer dosis."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: sur}

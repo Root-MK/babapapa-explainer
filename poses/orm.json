@@ -1,0 +1,10 @@
+{
+  "rig": "orm",
+  "beskrivelse": "Regnorm i segmenter. Hovedet mod højre.",
+  "led": ["seg1", "seg2", "seg3", "head"],
+  "positurer": {
+    "stille": {},
+    "kryb": { "seg1": [0, 12, 4], "seg2": [0, 16, 4, 1], "seg3": [0, 16, 4, 2], "head": [0, 12, 4, 3] },
+    "kig": { "head": -35, "seg3": -20, "seg2": [0, 6, 2] }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "navn": "gylletank",
+  "kategori": "bygninger",
+  "rig": "ingen",
+  "beskrivelse": "Åben, rund gyllebeholder af beton set lidt oppefra, fyldt med brun gylle. Gyllelageret ved stalden. Ankre: overflade (midt på gyllen, hvor gas bobler op).",
+  "hoejde": 120,
+  "ankre": {
+    "top": [0, -120],
+    "overflade": [0, -112]
+  },
+  "dele": [
+    { "rect": [-140, -112, 280, 112, 6], "c": "beton" },
+    { "ellipse": [0, -112, 140, 20], "c": "beton" },
+    { "ellipse": [0, -110, 126, 14], "c": "jord2" },
+    { "ellipse": [-40, -112, 14, 4], "c": "muld", "ns": true },
+    { "ellipse": [36, -108, 10, 3], "c": "muld", "ns": true },
+    { "ellipse": [70, -113, 8, 2.5], "c": "muld", "ns": true },
+    { "line": [-140, -70, 140, -70], "c": "metal2", "w": 3 },
+    { "line": [-140, -30, 140, -30], "c": "metal2", "w": 3 },
+    { "rect": [-140, -8, 280, 8, 3], "c": "sten" }
+  ]
+}

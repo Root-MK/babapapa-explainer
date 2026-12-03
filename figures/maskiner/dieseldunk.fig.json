@@ -1,0 +1,19 @@
+{
+ "navn": "dieseldunk",
+ "kategori": "maskiner",
+ "rig": "ingen",
+ "beskrivelse": "Brændstofdunk (20 liter) med håndtag, tud og skilt. Til diesel, benzin eller olie.",
+ "hoejde": 96,
+ "ankre": {
+  "top": [0, -100]
+ },
+ "dele": [
+  { "rect": [-34, -84, 68, 84, 8], "c": "kam" },
+  { "rect": [-22, -96, 30, 16, 6], "c": "kam", "kontur": 6 },
+  { "rect": [18, -98, 12, 18, 3], "c": "metal2" },
+  { "rect": [-26, -60, 52, 30, 4], "c": "panel", "ns": true },
+  { "text": [0, -40, 13], "t": "DIESEL", "c": "tekst" },
+  { "line": [-26, -70, 26, -70], "w": 3, "c": "hatbaand", "ns": true },
+  { "line": [-26, -18, 26, -18], "w": 3, "c": "hatbaand", "ns": true }
+ ]
+}

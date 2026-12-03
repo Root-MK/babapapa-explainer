@@ -1,0 +1,221 @@
+{
+ "navn": "tablet",
+ "kategori": "maskiner",
+ "rig": "ingen",
+ "beskrivelse": "Tablet med sprøjtekort på skærmen. Origo er midten, så den kan holdes i en hånd.",
+ "hoejde": 56,
+ "ankre": {
+  "top": [
+   0,
+   -28
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -38,
+    -28,
+    76,
+    56,
+    8
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -32,
+    -22,
+    64,
+    44,
+    4
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    -32,
+    -22,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    -16,
+    -22,
+    16,
+    11,
+    0
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    0,
+    -22,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    16,
+    -22,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    -32,
+    -11,
+    16,
+    11,
+    0
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    -16,
+    -11,
+    16,
+    11,
+    0
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    0,
+    -11,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    16,
+    -11,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    -32,
+    0,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    -16,
+    0,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    0,
+    0,
+    16,
+    11,
+    0
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    16,
+    0,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    -32,
+    11,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    -16,
+    11,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    0,
+    11,
+    16,
+    11,
+    0
+   ],
+   "c": "blad",
+   "ns": true
+  },
+  {
+   "rect": [
+    16,
+    11,
+    16,
+    11,
+    0
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "circle": [
+    34,
+    0,
+    2
+   ],
+   "c": "metal",
+   "ns": true
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "rig": "fugl",
+  "beskrivelse": "Fugl på to ben, set fra siden, hovedet mod højre.",
+  "led": ["root", "head", "wing", "tail", "legL", "legR"],
+  "positurer": {
+    "stille": {},
+    "hvile": { "head": [0, 4, 2], "tail": [0, 4, 3] },
+    "gaa": { "legL": [0, 25, 7], "legR": [0, 25, 7, 3.14], "head": [0, 8, 7], "bob": [0, 1.5, 14] },
+    "pik": { "head": [40, 25, 9], "root": 18, "tail": [-10, 6, 9] },
+    "flaks": { "wing": [-60, 40, 18], "bob": [-8, 4, 9], "legL": 20, "legR": 20 }
+  }
+}

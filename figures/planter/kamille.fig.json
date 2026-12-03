@@ -1,0 +1,190 @@
+{
+ "navn": "kamille",
+ "kategori": "planter",
+ "rig": "plante",
+ "beskrivelse": "Lille ukrudtsplante med hvide kronblade og gul midte.",
+ "hoejde": 48,
+ "ankre": {
+  "top": [
+   0,
+   -48
+  ]
+ },
+ "dele": [
+  {
+   "id": "stilk",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "id": "blad1",
+     "o": [
+      0,
+      -6
+     ],
+     "indhold": [
+      {
+       "path": "M0,0 Q-12,-4 -18,-14 Q-8,-10 2,-4 Z",
+       "c": "graes"
+      }
+     ]
+    },
+    {
+     "rect": [
+      -1.5,
+      -36,
+      3,
+      38,
+      1.5
+     ],
+     "c": "graes2"
+    },
+    {
+     "id": "top",
+     "o": [
+      0,
+      -36
+     ],
+     "indhold": [
+      {
+       "ellipse": [
+        0,
+        -9,
+        3,
+        7
+       ],
+       "c": "hvid",
+       "rot": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "ellipse": [
+        0,
+        -9,
+        3,
+        7
+       ],
+       "c": "hvid",
+       "rot": [
+        40,
+        0,
+        0
+       ]
+      },
+      {
+       "ellipse": [
+        0,
+        -9,
+        3,
+        7
+       ],
+       "c": "hvid",
+       "rot": [
+        80,
+        0,
+        0
+       ]
+      },
+      {
+       "ellipse": [
+        0,
+        -9,
+        3,
+        7
+       ],
+       "c": "hvid",
+       "rot": [
+        120,
+        0,
+        0
+       ]
+      },
+      {
+       "ellipse": [
+        0,
+        -9,
+        3,
+        7
+       ],
+       "c": "hvid",
+       "rot": [
+        160,
+        0,
+        0
+       ]
+      },
+      {
+       "ellipse": [
+        0,
+        -9,
+        3,
+        7
+       ],
+       "c": "hvid",
+       "rot": [
+        200,
+        0,
+        0
+       ]
+      },
+      {
+       "ellipse": [
+        0,
+        -9,
+        3,
+        7
+       ],
+       "c": "hvid",
+       "rot": [
+        240,
+        0,
+        0
+       ]
+      },
+      {
+       "ellipse": [
+        0,
+        -9,
+        3,
+        7
+       ],
+       "c": "hvid",
+       "rot": [
+        280,
+        0,
+        0
+       ]
+      },
+      {
+       "ellipse": [
+        0,
+        -9,
+        3,
+        7
+       ],
+       "c": "hvid",
+       "rot": [
+        320,
+        0,
+        0
+       ]
+      },
+      {
+       "circle": [
+        0,
+        0,
+        5
+       ],
+       "c": "straa"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

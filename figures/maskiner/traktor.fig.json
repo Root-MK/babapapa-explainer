@@ -1,0 +1,32 @@
+{
+  "navn": "traktor",
+  "kategori": "maskiner",
+  "rig": "maskine",
+  "beskrivelse": "Lille traktor med førerhus, set fra siden. Kører mod højre.",
+  "hoejde": 98,
+  "ankre": { "top": [-20, -98], "bag": [-50, -30], "foer": [62, -40], "udstoedning": [33, -82] },
+  "dele": [
+    { "id": "body", "o": [0, 0], "indhold": [
+      { "rect": [30, -80, 6, 24, 3], "c": "traktor2" },
+      { "rect": [-46, -92, 44, 66, 7], "c": "traktor" },
+      { "rect": [-39, -85, 30, 28, 4], "c": "rude", "ns": true },
+      { "rect": [-52, -98, 56, 8, 4], "c": "traktor2" },
+      { "rect": [-10, -58, 68, 32, 7], "c": "traktor" },
+      { "line": [8, -50, 8, -34], "c": "traktor2", "w": 2 },
+      { "line": [16, -50, 16, -34], "c": "traktor2", "w": 2 },
+      { "line": [24, -50, 24, -34], "c": "traktor2", "w": 2 },
+      { "circle": [55, -46, 3.5], "c": "lys", "ns": true }
+    ] },
+    { "id": "wheelB", "o": [-28, -26], "indhold": [
+      { "circle": [0, 0, 26], "c": "daek" },
+      { "circle": [0, 0, 11.7], "c": "nav", "ns": true },
+      { "rect": [-2, -11, 4, 22, 1], "c": "daek", "ns": true },
+      { "rect": [-11, -2, 22, 4, 1], "c": "daek", "ns": true }
+    ] },
+    { "id": "wheelF", "o": [38, -15], "indhold": [
+      { "circle": [0, 0, 15], "c": "daek" },
+      { "circle": [0, 0, 6.8], "c": "nav", "ns": true },
+      { "rect": [-1.5, -6.5, 3, 13, 1], "c": "daek", "ns": true }
+    ] }
+  ]
+}

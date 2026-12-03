@@ -1,0 +1,148 @@
+{
+ "navn": "gyllevogn",
+ "kategori": "maskiner",
+ "rig": "maskine",
+ "beskrivelse": "Gyllevogn med rund tank. Stil den bag traktoren.",
+ "hoejde": 110,
+ "ankre": {
+  "top": [
+   0,
+   -110
+  ]
+ },
+ "dele": [
+  {
+   "id": "body",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "rect": [
+      70,
+      -40,
+      46,
+      6,
+      3
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      -90,
+      -110,
+      170,
+      76,
+      38
+     ],
+     "c": "silo"
+    },
+    {
+     "rect": [
+      -90,
+      -80,
+      170,
+      10,
+      0
+     ],
+     "c": "metal2",
+     "ns": true,
+     "o": 0.4
+    },
+    {
+     "circle": [
+      -70,
+      -72,
+      10
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      -100,
+      -40,
+      30,
+      26,
+      5
+     ],
+     "c": "metal2"
+    }
+   ]
+  },
+  {
+   "id": "wheelB",
+   "o": [
+    -14,
+    -30
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      30
+     ],
+     "c": "daek"
+    },
+    {
+     "circle": [
+      0,
+      0,
+      13
+     ],
+     "c": "nav",
+     "ns": true
+    },
+    {
+     "rect": [
+      -2,
+      -13,
+      4,
+      26,
+      1
+     ],
+     "c": "daek",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "id": "wheelF",
+   "o": [
+    40,
+    -30
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      30
+     ],
+     "c": "daek"
+    },
+    {
+     "circle": [
+      0,
+      0,
+      13
+     ],
+     "c": "nav",
+     "ns": true
+    },
+    {
+     "rect": [
+      -2,
+      -13,
+      4,
+      26,
+      1
+     ],
+     "c": "daek",
+     "ns": true
+    }
+   ]
+  }
+ ]
+}

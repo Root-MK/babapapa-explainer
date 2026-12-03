@@ -1,0 +1,12 @@
+{
+  "rig": "plante",
+  "beskrivelse": "Planter og træer. Stilken svajer i vinden, bladene vipper.",
+  "led": ["stilk", "top", "blad1", "blad2", "blad3"],
+  "positurer": {
+    "stille": {},
+    "vind": { "stilk": [0, 4, 1.7], "top": [0, 5, 2.1, 0.5], "blad1": [0, 8, 2.4], "blad2": [0, 8, 2.4, 1.6], "blad3": [0, 6, 2, 0.8] },
+    "storm": { "stilk": [12, 8, 4], "top": [10, 10, 5], "blad1": [20, 12, 6], "blad2": [20, 12, 6, 1], "blad3": [15, 10, 5] },
+    "blafre": { "stilk": [0, 5, 7], "top": [0, 9, 9, 0.7], "bob": [0, 2, 8] },
+    "visne":{ "stilk": 18, "top": 35, "blad1": 40, "blad2": -35, "blad3": 30 }
+  }
+}

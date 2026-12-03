@@ -1,0 +1,25 @@
+{
+  "navn": "jordbakterie",
+  "kategori": "dyr",
+  "rig": "orm",
+  "beskrivelse": "Lille stavformet jordbakterie med ansigt og svirpende hale (svøbe), set kraftigt forstørret. Fx kvælstofbindende bakterier i kløverrødder. Positur kryb svirper med halen; brug svaev til at få den til at svæve.",
+  "hoejde": 32,
+  "ankre": { "top": [12, -32], "mund": [16, -12] },
+  "dele": [
+    { "id": "seg1", "o": [-52, -16], "indhold": [
+      { "path": "M0,0 Q6,-5 12,0", "c": "jord2", "kontur": 3 },
+      { "id": "seg2", "o": [12, 0], "indhold": [
+        { "path": "M0,0 Q6,5 12,0", "c": "jord2", "kontur": 3 },
+        { "id": "seg3", "o": [12, 0], "indhold": [
+          { "path": "M0,0 Q6,-5 12,0", "c": "jord2", "kontur": 3 },
+          { "id": "head", "o": [12, 0], "indhold": [
+            { "rect": [0, -16, 56, 32, 16], "c": "data2" },
+            { "ellipse": [40, -8, 7, 4], "c": "data3", "ns": true },
+            { "circle": [12, 8, 3], "c": "data3", "ns": true },
+            { "ansigt": [30, -1, 0.8], "oejne": 6 }
+          ] }
+        ] }
+      ] }
+    ] }
+  ]
+}

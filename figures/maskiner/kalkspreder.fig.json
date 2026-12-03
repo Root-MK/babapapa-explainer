@@ -1,0 +1,53 @@
+{
+  "navn": "kalkspreder",
+  "kategori": "maskiner",
+  "rig": "maskine",
+  "beskrivelse": "Bugseret kalkspreder (centrifugalspreder) med tragt fuld af hvid kalk og to spredeskiver bagpå (rotor og rotor2 snurrer i positur arbejd). Stil den bag traktoren (x - 180); skiverne sidder ved x -79, y -34.",
+  "hoejde": 130,
+  "ankre": {
+    "top": [-5, -130],
+    "skive": [-79, -34]
+  },
+  "dele": [
+    {
+      "id": "body",
+      "o": [0, 0],
+      "indhold": [
+        { "rect": [70, -44, 62, 7, 3], "c": "metal2" },
+        { "rect": [-76, -56, 150, 14, 5], "c": "metal2" },
+        { "path": "M-78,-122 Q-5,-146 68,-122 Z", "c": "kittel" },
+        { "poly": [-82, -124, 72, -124, 44, -54, -56, -54], "c": "sproejte" },
+        { "rect": [-82, -124, 154, 10, 4], "c": "sproejte2", "ns": true },
+        { "poly": [-68, -108, 58, -108, 52, -96, -62, -96], "c": "sproejte2", "ns": true, "o": 0.35 },
+        { "rect": [-92, -50, 28, 10, 4], "c": "metal2" }
+      ]
+    },
+    {
+      "id": "rotor",
+      "o": [-90, -34],
+      "indhold": [
+        { "circle": [0, 0, 11], "c": "metal" },
+        { "rect": [-2, -11, 4, 22, 2], "c": "metal2", "ns": true },
+        { "rect": [-11, -2, 22, 4, 2], "c": "metal2", "ns": true }
+      ]
+    },
+    {
+      "id": "rotor2",
+      "o": [-68, -34],
+      "indhold": [
+        { "circle": [0, 0, 11], "c": "metal" },
+        { "rect": [-2, -11, 4, 22, 2], "c": "metal2", "ns": true },
+        { "rect": [-11, -2, 22, 4, 2], "c": "metal2", "ns": true }
+      ]
+    },
+    {
+      "id": "wheelB",
+      "o": [10, -30],
+      "indhold": [
+        { "circle": [0, 0, 30], "c": "daek" },
+        { "circle": [0, 0, 13], "c": "nav", "ns": true },
+        { "rect": [-2, -13, 4, 26, 1], "c": "daek", "ns": true }
+      ]
+    }
+  ]
+}

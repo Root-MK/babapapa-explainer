@@ -1,0 +1,41 @@
+{
+ "navn": "regnsky",
+ "kategori": "natur",
+ "rig": "ingen",
+ "beskrivelse": "Grå regnsky. Brug elementet regn under den.",
+ "hoejde": 70,
+ "ankre": {
+  "top": [
+   0,
+   -70
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -80,
+    -40,
+    160,
+    40,
+    20
+   ],
+   "c": "sten"
+  },
+  {
+   "circle": [
+    -20,
+    -40,
+    30
+   ],
+   "c": "sten"
+  },
+  {
+   "circle": [
+    24,
+    -44,
+    26
+   ],
+   "c": "sten"
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "navn": "sproejtevogn",
+ "kategori": "maskiner",
+ "rig": "maskine",
+ "beskrivelse": "Bugseret marksprøjte set fra siden: tank på hjul med bom bagpå. Stil den bag traktoren (x - 150).",
+ "hoejde": 110,
+ "ankre": {
+  "top": [
+   0,
+   -110
+  ],
+  "dyse": [
+   -74,
+   -14
+  ]
+ },
+ "dele": [
+  {
+   "id": "body",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "rect": [
+      70,
+      -40,
+      50,
+      6,
+      3
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      -60,
+      -100,
+      130,
+      62,
+      28
+     ],
+     "c": "sproejte"
+    },
+    {
+     "ellipse": [
+      5,
+      -98,
+      40,
+      6
+     ],
+     "c": "sproejte2",
+     "ns": true
+    },
+    {
+     "rect": [
+      -48,
+      -88,
+      30,
+      40,
+      6
+     ],
+     "c": "sproejte2",
+     "ns": true,
+     "o": 0.5
+    },
+    {
+     "rect": [
+      -80,
+      -86,
+      14,
+      76,
+      4
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      -86,
+      -16,
+      26,
+      6,
+      3
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      -82,
+      -12,
+      4,
+      6,
+      1
+     ],
+     "c": "metal",
+     "ns": true
+    },
+    {
+     "rect": [
+      -74,
+      -12,
+      4,
+      6,
+      1
+     ],
+     "c": "metal",
+     "ns": true
+    },
+    {
+     "rect": [
+      -66,
+      -12,
+      4,
+      6,
+      1
+     ],
+     "c": "metal",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "id": "wheelB",
+   "o": [
+    0,
+    -28
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      28
+     ],
+     "c": "daek"
+    },
+    {
+     "circle": [
+      0,
+      0,
+      12
+     ],
+     "c": "nav",
+     "ns": true
+    },
+    {
+     "rect": [
+      -2,
+      -12,
+      4,
+      24,
+      1
+     ],
+     "c": "daek",
+     "ns": true
+    }
+   ]
+  }
+ ]
+}

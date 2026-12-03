@@ -1,0 +1,136 @@
+{
+ "navn": "majs",
+ "kategori": "planter",
+ "rig": "plante",
+ "beskrivelse": "Høj majsplante med brede blade og kolbe.",
+ "hoejde": 190,
+ "ankre": {
+  "top": [
+   0,
+   -190
+  ]
+ },
+ "dele": [
+  {
+   "id": "stilk",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "rect": [
+      -4,
+      -170,
+      8,
+      172,
+      4
+     ],
+     "c": "blad2"
+    },
+    {
+     "id": "blad1",
+     "o": [
+      0,
+      -50
+     ],
+     "indhold": [
+      {
+       "path": "M0,0 Q40,-10 62,18 Q34,-2 0,8 Z",
+       "c": "blad"
+      }
+     ]
+    },
+    {
+     "id": "blad2",
+     "o": [
+      0,
+      -90
+     ],
+     "indhold": [
+      {
+       "path": "M0,0 Q-44,-12 -66,16 Q-36,-4 0,8 Z",
+       "c": "blad"
+      }
+     ]
+    },
+    {
+     "id": "blad3",
+     "o": [
+      0,
+      -120
+     ],
+     "indhold": [
+      {
+       "path": "M0,0 Q38,-20 54,4 Q30,-8 0,8 Z",
+       "c": "blad2"
+      }
+     ]
+    },
+    {
+     "ellipse": [
+      8,
+      -100,
+      8,
+      20
+     ],
+     "c": "straa",
+     "rot": [
+      18,
+      8,
+      -100
+     ]
+    },
+    {
+     "id": "top",
+     "o": [
+      0,
+      -170
+     ],
+     "indhold": [
+      {
+       "line": [
+        0,
+        0,
+        -8,
+        -20
+       ],
+       "c": "straa2",
+       "w": 2
+      },
+      {
+       "line": [
+        0,
+        0,
+        -3,
+        -20
+       ],
+       "c": "straa2",
+       "w": 2
+      },
+      {
+       "line": [
+        0,
+        0,
+        3,
+        -20
+       ],
+       "c": "straa2",
+       "w": 2
+      },
+      {
+       "line": [
+        0,
+        0,
+        8,
+        -20
+       ],
+       "c": "straa2",
+       "w": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

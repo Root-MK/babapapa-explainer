@@ -1,0 +1,148 @@
+{
+ "navn": "ukrudt",
+ "kategori": "planter",
+ "rig": "plante",
+ "beskrivelse": "Bredbladet ukrudt (fx agertidsel) med lilla blomst. Skal bekæmpes.",
+ "hoejde": 70,
+ "ankre": {
+  "top": [
+   0,
+   -70
+  ]
+ },
+ "dele": [
+  {
+   "id": "stilk",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "id": "blad1",
+     "o": [
+      0,
+      -8
+     ],
+     "indhold": [
+      {
+       "path": "M0,0 L-14,-6 -10,-12 -26,-14 -18,-20 -30,-26 -10,-22 2,-6 Z",
+       "c": "graes2"
+      }
+     ]
+    },
+    {
+     "id": "blad2",
+     "o": [
+      0,
+      -14
+     ],
+     "indhold": [
+      {
+       "path": "M0,0 L14,-6 10,-12 26,-16 18,-22 28,-30 8,-24 -2,-6 Z",
+       "c": "graes2"
+      }
+     ]
+    },
+    {
+     "rect": [
+      -2,
+      -52,
+      4,
+      54,
+      2
+     ],
+     "c": "graes2"
+    },
+    {
+     "id": "top",
+     "o": [
+      0,
+      -52
+     ],
+     "indhold": [
+      {
+       "ellipse": [
+        0,
+        -2,
+        8,
+        7
+       ],
+       "c": "graes"
+      },
+      {
+       "ellipse": [
+        -6,
+        -12,
+        2.4,
+        8
+       ],
+       "c": "ukrudt",
+       "rot": [
+        -24,
+        -6,
+        -12
+       ]
+      },
+      {
+       "ellipse": [
+        -3,
+        -12,
+        2.4,
+        8
+       ],
+       "c": "ukrudt",
+       "rot": [
+        -12,
+        -3,
+        -12
+       ]
+      },
+      {
+       "ellipse": [
+        0,
+        -12,
+        2.4,
+        8
+       ],
+       "c": "ukrudt",
+       "rot": [
+        0,
+        0,
+        -12
+       ]
+      },
+      {
+       "ellipse": [
+        3,
+        -12,
+        2.4,
+        8
+       ],
+       "c": "ukrudt",
+       "rot": [
+        12,
+        3,
+        -12
+       ]
+      },
+      {
+       "ellipse": [
+        6,
+        -12,
+        2.4,
+        8
+       ],
+       "c": "ukrudt",
+       "rot": [
+        24,
+        6,
+        -12
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

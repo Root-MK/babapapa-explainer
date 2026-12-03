@@ -1,0 +1,12 @@
+{
+  "rig": "maskine",
+  "beskrivelse": "Køretøjer og maskiner. Hjul og rotorer drejer, karrosseriet ryster let når den kører.",
+  "led": ["body", "wheelB", "wheelF", "wheel3", "wheel4", "arm", "arm2", "rotor", "rotor2"],
+  "positurer": {
+    "stille": {},
+    "koer": { "wheelB": { "spin": 300 }, "wheelF": { "spin": 520 }, "wheel3": { "spin": 300 }, "wheel4": { "spin": 520 }, "body": [0, 0.6, 34], "rotor": { "spin": 300 }, "rotor2": { "spin": 300 } },
+    "arbejd": { "wheelB": { "spin": 200 }, "wheelF": { "spin": 340 }, "wheel3": { "spin": 200 }, "wheel4": { "spin": 340 }, "body": [0, 0.6, 34], "arm": [0, 8, 2], "arm2": [0, 8, 2, 1.5], "rotor": { "spin": 540 }, "rotor2": { "spin": -540 } },
+    "foldet": { "arm": -80, "arm2": 80 },
+    "ryst": { "body": [0, 0.6, 34], "bob": [0, 0.8, 30] }
+  }
+}

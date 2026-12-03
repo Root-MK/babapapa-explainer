@@ -1,0 +1,21 @@
+{
+  "rig": "menneske",
+  "beskrivelse": "Tobenet person. Figuren vender mod højre. armR/legR er nærmest beskueren.",
+  "led": ["root", "torso", "head", "armL", "armL2", "armR", "armR2", "legL", "legR"],
+  "positurer": {
+    "stille": {},
+    "hvile": { "armR": [6, 3, 2], "armR2": -8, "armL": [-6, 3, 2, 3.14], "armL2": 8, "head": [0, 3, 1.3], "bob": [0, 0.8, 2] },
+    "vink": { "armR": -150, "armR2": [-25, 26, 8], "armL": -6, "armL2": 8, "head": [-5, 2, 4], "bob": [0, 0.8, 2] },
+    "gaa": { "legL": [0, 24, 5], "legR": [0, 24, 5, 3.1416], "armL": [0, 28, 5, 3.1416], "armL2": -14, "armR": [0, 28, 5], "armR2": -14, "head": [0, 2, 5], "bob": [-1.5, 1.5, 10, 1.57] },
+    "loeb": { "legL": [-10, 40, 9], "legR": [-10, 40, 9, 3.1416], "armL": [0, 45, 9, 3.1416], "armL2": -70, "armR": [0, 45, 9], "armR2": -70, "torso": 8, "head": -4, "bob": [-3, 3, 18, 1.57] },
+    "peg": { "armR": [-84, 3, 2], "armR2": -6, "armL": -6, "armL2": 8, "head": 6, "bob": [0, 0.8, 2] },
+    "taenk": { "armR": -35, "armR2": -125, "armL": -6, "armL2": 8, "head": [-8, 2, 1], "bob": [0, 0.8, 2] },
+    "juble": { "armR": [-160, 8, 6], "armR2": -10, "armL": [160, 8, 6, 3.14], "armL2": 10, "head": -6, "bob": [-3, 3, 12] },
+    "baer": { "armR": -55, "armR2": -45, "armL": -50, "armL2": -45, "head": 4, "bob": [0, 0.8, 2] },
+    "hold": { "armR": -62, "armR2": -55, "armL": -6, "armL2": 8, "head": 12, "bob": [0, 0.8, 2] },
+    "kig_op": { "armR": -118, "armR2": -100, "armL": -6, "armL2": 8, "head": -24, "bob": [0, 0.8, 2] },
+    "bor": { "armR": -30, "armR2": -25, "armL": -24, "armL2": -20, "torso": [14, 3, 4], "head": 10, "bob": [3, 2, 4] },
+    "traek": { "armR": -35, "armR2": -75, "armL": 35, "armL2": 75, "head": [0, 4, 3], "bob": [0, 0.8, 2] },
+    "sid": { "legL": -82, "legR": -78, "armR": -20, "armR2": -30, "armL": -10, "armL2": -20, "bob": 8 }
+  }
+}

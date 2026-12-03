@@ -1,0 +1,90 @@
+{
+ "navn": "laboratorium",
+ "kategori": "bygninger",
+ "rig": "ingen",
+ "beskrivelse": "Laboratorium med kolbe-skilt. Her analyseres jordprøver.",
+ "hoejde": 170,
+ "ankre": {
+  "top": [
+   0,
+   -170
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -160,
+    -130,
+    320,
+    130,
+    8
+   ],
+   "c": "mur"
+  },
+  {
+   "rect": [
+    -170,
+    -142,
+    340,
+    18,
+    6
+   ],
+   "c": "skjorte2"
+  },
+  {
+   "rect": [
+    -140,
+    -100,
+    60,
+    40,
+    5
+   ],
+   "c": "rude",
+   "ns": true
+  },
+  {
+   "rect": [
+    -60,
+    -100,
+    60,
+    40,
+    5
+   ],
+   "c": "rude",
+   "ns": true
+  },
+  {
+   "rect": [
+    80,
+    -100,
+    60,
+    40,
+    5
+   ],
+   "c": "rude",
+   "ns": true
+  },
+  {
+   "rect": [
+    10,
+    -80,
+    50,
+    80,
+    4
+   ],
+   "c": "skjorte2"
+  },
+  {
+   "circle": [
+    0,
+    -158,
+    16
+   ],
+   "c": "hvid"
+  },
+  {
+   "path": "M-5,-168 L5,-168 L5,-160 L11,-148 L-11,-148 L-5,-160 Z",
+   "c": "kemi"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "navn": "hvede",
+ "kategori": "planter",
+ "rig": "plante",
+ "beskrivelse": "Ung, grøn hvedeplante med aks. Afgrøden i marken.",
+ "hoejde": 92,
+ "ankre": {
+  "top": [
+   0,
+   -92
+  ]
+ },
+ "dele": [
+  {
+   "id": "stilk",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "id": "blad1",
+     "o": [
+      0,
+      -18
+     ],
+     "indhold": [
+      {
+       "path": "M0,0 Q-22,-10 -34,-34 Q-14,-18 2,-6 Z",
+       "c": "blad"
+      }
+     ]
+    },
+    {
+     "id": "blad2",
+     "o": [
+      0,
+      -26
+     ],
+     "indhold": [
+      {
+       "path": "M0,0 Q22,-12 30,-40 Q12,-22 -2,-6 Z",
+       "c": "blad2"
+      }
+     ]
+    },
+    {
+     "rect": [
+      -2,
+      -70,
+      4,
+      72,
+      2
+     ],
+     "c": "blad2"
+    },
+    {
+     "id": "top",
+     "o": [
+      0,
+      -70
+     ],
+     "indhold": [
+      {
+       "ellipse": [
+        -3,
+        -4,
+        4,
+        6
+       ],
+       "c": "blad"
+      },
+      {
+       "ellipse": [
+        3,
+        -9,
+        4,
+        6
+       ],
+       "c": "blad"
+      },
+      {
+       "ellipse": [
+        -3,
+        -14,
+        4,
+        6
+       ],
+       "c": "blad"
+      },
+      {
+       "ellipse": [
+        3,
+        -19,
+        4,
+        6
+       ],
+       "c": "blad"
+      },
+      {
+       "rect": [
+        -1,
+        -26,
+        2,
+        8,
+        1
+       ],
+       "c": "blad2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

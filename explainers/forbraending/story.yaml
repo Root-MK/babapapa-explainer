@@ -1,0 +1,265 @@
+titel: Hvor bliver dieslen af?
+undertitel: Hvad der sker med atomerne, når traktoren brænder diesel af, og hvor CO₂'en ender.
+intro: |
+  En animeret explainer om **forbrænding** i syv korte scener. Scroll ned, eller brug piletasterne.
+  Du ser atomerne bytte plads, regner på Bos CO₂ og får et par spørgsmål undervejs.
+afslutning: |
+  **Kort fortalt:** Diesel er kulbrinter: kæder af kulstof (C) og brint (H). I motoren reagerer de med ilt (O₂) fra luften. Atomerne bytter plads og bliver til kuldioxid (CO₂) og vand (H₂O), og forskellen i bindingernes energi slippes fri som varme. En del af varmen bliver til bevægelse.
+
+  Én liter diesel giver cirka 10 kWh og cirka 2,6 kg CO₂. CO₂'en vejer mere end dieslen, fordi ilten fra luften kommer med. Planterne kan tage CO₂ ind igen med fotosyntese, men kulstoffet i fossil diesel har ligget gemt i millioner af år, så det lægger ekstra CO₂ i luften. Tallene er afrundede.
+kilder:
+  - "Forbrænding af metan: CH₄ + 2 O₂ → CO₂ + 2 H₂O"
+  - "Diesel: massefylde cirka 0,84 kg/l, cirka 86 % kulstof, nedre brændværdi cirka 36 MJ/l (≈ 10 kWh/l)"
+  - "CO₂-udledning fra diesel: cirka 2,6-2,7 kg CO₂ pr. liter (Energistyrelsens standardfaktorer)"
+  - "Virkningsgrad for en moderne dieselmotor: cirka 35-45 %"
+  - "En god hvedemark: cirka 15 t tørstof pr. hektar, svarende til cirka 25 t CO₂ (se explaineren om fotosyntese)"
+
+variabler:
+  liter: 12000
+beregn:
+  co2_t: liter * 2.64 / 1000
+  mwh: liter * 10 / 1000
+  ha: co2_t / 25
+  dage: liter * 10 / 3
+
+scener:
+  # ---------------------------------------------------------------- 1
+  - id: traktoren
+    titel: 1 · Fuld tank
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: traktor, figur: traktor, x: 820, y: 716, skala: 2.2, langs: {punkter: [[0, 0], [520, 0]], t: 0}}
+      - {id: bo, figur: landmand, x: 300, y: 716, skala: 2}
+      - {id: dunk, figur: dieseldunk, x: 470, y: 716, skala: 1.4}
+      - {id: os1, element: molekyle, formel: CO2, x: 1200, y: 470, r: 14, vis: 0}
+      - {id: os2, element: molekyle, formel: H2O, x: 1260, y: 430, r: 14, vis: 0}
+      - {id: os3, element: molekyle, formel: CO2, x: 1230, y: 380, r: 14, vis: 0}
+    trin:
+      - tekst: Det her er **Bo**. Han har lige fyldt traktoren op med diesel.
+        bo: {positur: vink, udtryk: glad, siger: "Fuld tank! Så skal der pløjes."}
+      - tekst: Traktoren kører ud på marken, og tanken bliver langsomt tom. Der kommer kun lidt usynlig gas ud af udstødningen.
+        overgang: 0.9
+        traktor: {positur: koer, langs: {t: 1}}
+        bo: {positur: hvile, udtryk: taenksom}
+        os1: {vis: 1, x: 1180, y: 300}
+        os2: {vis: 1, x: 1300, y: 260}
+        os3: {vis: 1, x: 1240, y: 200}
+      - tekst: Gæt med, før vi kigger efter.
+        bo: {positur: taenk, siger: "Hvor bliver det hele egentlig af?"}
+        # gassen er steget op og væk, så den ikke gemmer sig bag quizzen
+        os1: {vis: 0, y: 140}
+        os2: {vis: 0, y: 100}
+        os3: {vis: 0, y: 60}
+        widget:
+          type: quiz
+          id: gaet
+          spoergsmaal: Hvad sker der med dieslen, når traktoren bruger den?
+          svar: ["Den forsvinder bare", "Den bliver til gas og vand, der ryger ud af udstødningen", "Den bliver til sod i motoren"]
+          rigtigt: 2
+          forklaring: "Atomerne forsvinder aldrig. De bytter plads og ryger ud som kuldioxid (CO₂) og vanddamp. Det ser vi på nu."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: overrasket}
+
+  # ---------------------------------------------------------------- 2
+  - id: braendstof
+    titel: 2 · Hvad er diesel?
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: dunk, figur: dieseldunk, x: 330, y: 760, skala: 3}
+      - {id: metan, element: molekyle, formel: CH4, x: 900, y: 470, r: 40, bogstaver: true, vis: 0}
+      - {id: kaede, element: boks, x: 900, y: 720, w: 640, h: 130, titel: "Diesel: lange kæder", linjer: ["fx C₁₂H₂₆: 12 kulstof og 26 brint i træk"], str: 24, vis: 0}
+    trin:
+      - tekst: Diesel består næsten kun af to slags atomer, **kulstof (C)** og **brint (H)**. Derfor kaldes stofferne *kulbrinter*.
+      - tekst: "Det simpleste kulbrinte er **metan, CH₄**: ét kulstof med fire brint omkring sig. C er grå, H er hvid."
+        overgang: 0.8
+        metan: {vis: 1}
+        kamera: {x: 860, y: 460, zoom: 1.3}
+      - tekst: Et diesel-molekyle er en lang kæde af den slags, med 10-20 kulstof i træk og brint hele vejen rundt.
+        kamera: {x: 800, y: 520, zoom: 1}
+        kaede: {vis: 1}
+      - tekst: Dieslen er lavet af ældgamle planter og plankton, der lå begravet i undergrunden i millioner af år. Det er derfor, den kaldes et *fossilt* brændstof.
+
+  # ---------------------------------------------------------------- 3
+  - id: luften
+    titel: 3 · Motoren spiser luft
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: traktor, figur: traktor, x: 900, y: 716, skala: 2.6}
+      - {id: o1, element: molekyle, formel: O2, x: 200, y: 330, r: 16}
+      - {id: o2, element: molekyle, formel: O2, x: 380, y: 470, r: 16}
+      - {id: n1, element: molekyle, formel: N2, x: 150, y: 450, r: 16, vis: 0}
+      - {id: n2, element: molekyle, formel: N2, x: 280, y: 250, r: 16, vis: 0}
+      - {id: n3, element: molekyle, formel: N2, x: 470, y: 330, r: 16, vis: 0}
+      - {id: n4, element: molekyle, formel: N2, x: 260, y: 560, r: 16, vis: 0}
+      - {id: n5, element: molekyle, formel: N2, x: 560, y: 480, r: 16, vis: 0}
+      - {id: indtag, element: pil, fra: [600, 380], til: [920, 470], bue: -40, vis: 0}
+    trin:
+      - tekst: Den anden ingrediens er **ilt (O₂)** fra luften. Et ilt-molekyle er to ilt-atomer, der holder sammen.
+      - tekst: Men luften er mest **kvælstof (N₂)**. Kun cirka hvert femte molekyle er ilt.
+        n1: {vis: 1}
+        n2: {vis: 1}
+        n3: {vis: 1}
+        n4: {vis: 1}
+        n5: {vis: 1}
+      - tekst: Motoren suger hele tiden luft ind og sprøjter diesel ind i den. Til én liter diesel går der cirka 10.000 liter luft.
+        overgang: 0.9
+        traktor: {positur: koer}
+        indtag: {vis: 1}
+        o1: {x: 880, y: 470}
+        o2: {x: 930, y: 500}
+      - tekst: Kvælstoffet er bare med på turen. Det er ilten, der reagerer.
+
+  # ---------------------------------------------------------------- 4
+  - id: byt
+    titel: 4 · Atomerne bytter plads
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: ild, figur: flamme, x: 800, y: 700, skala: 1.2, positur: blafre, alpha: 0}
+      - id: reak
+        element: reaktion
+        fra: [[CH4, 1], [O2, 2]]
+        til: [[CO2, 1], [H2O, 2]]
+        x: 800
+        y: 460
+        r: 30
+        afstand: 820
+        kolonner: 2
+        piltekst: "varme"
+        t: 0
+      - id: taelling
+        element: boks
+        x: 800
+        y: 810
+        w: 600
+        h: 110
+        titel: Atomer før og efter
+        linjer: ["1 C  ·  4 H  ·  4 O   →   1 C  ·  4 H  ·  4 O"]
+        str: 24
+        vis: 0
+    trin:
+      - tekst: "Her er en forbrænding helt tæt på, med metan som eksempel: **ét CH₄** og **to O₂**."
+      - tekst: Varmen i motoren giver et skub. Bindingerne springer, og atomerne slipper deres gamle makkere.
+        vaegt: 2
+        overgang: 0.95
+        ild: {alpha: 1}
+        reak: {t: 0.55}
+      - tekst: Kulstoffet tager to ilt og bliver til **CO₂**. Brinten tager ilt og bliver til **vand (H₂O)**.
+        overgang: 0.9
+        reak: {t: 1}
+      - tekst: Ingen atomer forsvinder. Diesel gør præcis det samme, bare med meget længere kæder.
+        kamera: {y: 540}
+        taelling: {vis: 1}
+
+  # ---------------------------------------------------------------- 5
+  - id: energi
+    titel: 5 · Hvor kommer kraften fra?
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: ild, figur: flamme, x: 300, y: 720, skala: 2, positur: blafre}
+      - {id: bo, figur: landmand, x: 1380, y: 760, skala: 2, flip: true, alpha: 0}
+      - {id: kwh, element: taeller, x: 760, y: 400, vaerdi: 10, enhed: kWh, etiket: energi i én liter diesel, str: 72, vis: 0}
+      - id: fordeling
+        element: soejler
+        x: 820
+        y: 760
+        w: 440
+        h: 260
+        max: 100
+        enhed: "%"
+        data:
+          - {etiket: Bevægelse, vaerdi: 40, farve: data5}
+          - {etiket: Varme, vaerdi: 60, farve: data1}
+        vis: 0
+        alpha: 0
+    trin:
+      - tekst: De nye molekyler, CO₂ og H₂O, holder bedre sammen end de gamle. Forskellen i energi slippes fri som **varme**.
+      - tekst: "Én liter diesel giver cirka **10 kWh**."
+        kwh: {vis: 1}
+        bo: {alpha: 1, positur: peg, udtryk: overrasket, siger: "Det er lige så meget energi som min mad i 3-4 dage!"}
+      - tekst: Varmen får gassen i cylinderen til at udvide sig og skubbe stemplet. Kun cirka 40 % bliver til bevægelse. Resten forsvinder som varme.
+        kwh: {y: 300, str: 56}
+        fordeling: {vis: 1, alpha: 1}
+        bo: {positur: taenk, udtryk: taenksom, siger: null}
+
+  # ---------------------------------------------------------------- 6
+  - id: regnestykke
+    titel: 6 · Bos CO₂ på et år
+    baggrund: mark
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: bo, figur: landmand, x: 220, y: 716, skala: 2}
+      - {id: dunk, figur: dieseldunk, x: 380, y: 716, skala: 1.4}
+      - {id: t_liter, element: taeller, x: 640, y: 360, vaerdi: "=liter", enhed: l, etiket: diesel pr. år, str: 60}
+      - {id: t_co2, element: taeller, x: 1000, y: 360, vaerdi: "=co2_t", enhed: t, etiket: CO₂ pr. år, str: 60, farve: data1, vis: 0}
+      - {id: t_mwh, element: taeller, x: 1360, y: 360, vaerdi: "=mwh", enhed: MWh, etiket: energi pr. år, str: 60, farve: data5, vis: 0}
+      - {id: vaegtboks, element: boks, x: 1000, y: 580, w: 700, h: 130, titel: "1 liter diesel → 2,6 kg CO₂", linjer: ["Dieslen vejer 0,84 kg. Ilten fra luften vejer resten."], str: 24, vis: 0}
+    trin:
+      - tekst: Hver liter diesel bliver til cirka **2,6 kg CO₂**. Men en liter diesel vejer kun 0,84 kg. Hvordan kan det passe?
+        bo: {positur: taenk, udtryk: taenksom}
+        widget:
+          type: quiz
+          id: vaegt
+          spoergsmaal: Hvorfor vejer CO₂'en mere end dieslen?
+          svar: ["Motoren laver nye atomer", "Ilten fra luften kommer med i CO₂'en", "Det er en fejl i regnestykket"]
+          rigtigt: 2
+          forklaring: "Hvert kulstof-atom henter to ilt-atomer i luften, og de er tunge. Derfor vejer CO₂'en cirka tre gange så meget som dieslen."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: bekymret}
+      - tekst: "Bo bruger **{fmt(liter)} liter** diesel om året. Det giver **{fmt(co2_t)} tons CO₂** og {fmt(mwh)} MWh energi. Prøv at skrue på literne."
+        t_co2: {vis: 1}
+        t_mwh: {vis: 1}
+        vaegtboks: {vis: 1}
+        bo: {positur: peg, udtryk: overrasket}
+        widget: {type: skyder, var: liter, min: 1000, max: 40000, trin: 1000, etiket: "Diesel brugt pr. år", enhed: "l"}
+
+  # ---------------------------------------------------------------- 7
+  - id: fotosyntese
+    titel: 7 · Planterne tager CO₂'en tilbage
+    baggrund: mark
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: hvede1, figur: hvede, x: 980, y: 712, skala: 2.2, positur: vind}
+      - {id: hvede2, figur: hvede, x: 1110, y: 716, skala: 2.4, positur: vind}
+      - {id: hvede3, figur: hvede, x: 1240, y: 712, skala: 2.2, positur: vind}
+      - {id: majs, figur: majs, x: 1420, y: 716, skala: 1.5, positur: vind}
+      - {id: bo, figur: landmand, x: 300, y: 716, skala: 2}
+      - {id: c1, element: molekyle, formel: CO2, x: 500, y: 260, r: 16}
+      - {id: c2, element: molekyle, formel: CO2, x: 640, y: 360, r: 16}
+      - {id: c3, element: molekyle, formel: CO2, x: 760, y: 240, r: 16}
+      - {id: t_ha, element: taeller, x: 640, y: 360, vaerdi: "=ha", decimaler: 1, enhed: ha, etiket: hvede henter samme mængde CO₂, str: 56, vis: 0}
+      - {id: ring, element: kredsloeb, x: 760, y: 340, r: 160, noder: [Luft, Planter, Mad og foder], str: 24, vis: 0}
+    trin:
+      - tekst: Nu kommer den gode nyhed. Planterne gør det modsatte af motoren. Med sollys tager de CO₂ og vand og bygger sukker.
+        overgang: 0.9
+        c1: {x: 990, y: 520}
+        c2: {x: 1120, y: 480}
+        c3: {x: 1250, y: 520}
+      - tekst: "En god hvedemark henter cirka 25 tons CO₂ pr. hektar om året. Bos diesel svarer til **{fmt(ha, 1)} hektar** hvede."
+        c1: {x: 985, y: 640, alpha: 0}
+        c2: {x: 1112, y: 640, alpha: 0}
+        c3: {x: 1245, y: 640, alpha: 0}
+        t_ha: {vis: 1}
+        bo: {positur: peg, udtryk: glad}
+        widget: {type: skyder, var: liter, min: 1000, max: 40000, trin: 1000, etiket: "Diesel brugt pr. år", enhed: "l"}
+      - tekst: Men kornet bliver spist, og så kommer CO₂'en ud igen. Det er et kredsløb. Dieslens kulstof lå uden for kredsløbet i millioner af år, så det er *ekstra* CO₂ i luften.
+        t_ha: {vis: 0}
+        ring: {vis: 1}
+        bo: {positur: taenk, udtryk: bekymret, siger: "Så skal kulstoffet blive i jorden, eller dieslen laves af planter."}
+      - tekst: Til sidst et lille tjek.
+        bo: {positur: hvile, udtryk: glad, siger: null}
+        widget:
+          type: quiz
+          id: slut
+          spoergsmaal: Hvad bliver diesel til, når den brænder?
+          svar: ["Kvælstof og sod", "CO₂ og vand", "Ilt og sukker"]
+          rigtigt: 2
+          forklaring: "Kulstoffet bliver til CO₂ og brinten til vand (H₂O). Ilten kommer fra luften. Sukker og ilt er det, planterne laver med fotosyntese."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: overrasket}

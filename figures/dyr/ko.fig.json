@@ -1,0 +1,35 @@
+{
+  "navn": "ko",
+  "kategori": "dyr",
+  "rig": "firbenet",
+  "beskrivelse": "Sortbroget malkeko med horn og lyserød mule.",
+  "hoejde": 100,
+  "ankre": { "mund": [47, -60], "top": [46, -100] },
+  "dele": [
+    { "id": "root", "o": [0, 0], "indhold": [
+      { "id": "tail", "o": [-46, -68], "indhold": [
+        { "rect": [-2, 0, 4, 30, 2], "c": "ko" },
+        { "ellipse": [0, 33, 4, 6], "c": "plet" }
+      ] },
+      { "id": "legB2", "o": [-32, -36], "indhold": [{ "rect": [-6, -2, 12, 38, 5], "c": "ko2" }] },
+      { "id": "legF2", "o": [24, -36], "indhold": [{ "rect": [-6, -2, 12, 38, 5], "c": "ko2" }] },
+      { "ellipse": [-18, -29, 10, 7], "c": "mule" },
+      { "rect": [-48, -78, 96, 50, 24], "c": "ko" },
+      { "ellipse": [-12, -58, 14, 10], "c": "plet", "ns": true },
+      { "ellipse": [20, -44, 8, 6], "c": "plet", "ns": true },
+      { "id": "legB1", "o": [-20, -36], "indhold": [{ "rect": [-6, -2, 12, 38, 5], "c": "ko" }, { "rect": [-6, 30, 12, 6, 2], "c": "plet", "ns": true }] },
+      { "id": "legF1", "o": [36, -36], "indhold": [{ "rect": [-6, -2, 12, 38, 5], "c": "ko" }, { "rect": [-6, 30, 12, 6, 2], "c": "plet", "ns": true }] },
+      { "id": "head", "o": [46, -70], "indhold": [
+        { "ellipse": [19, -15, 8, 5], "c": "ko2" },
+        { "ellipse": [-17, -15, 8, 5], "c": "ko2" },
+        { "ellipse": [9, -24, 3, 6], "c": "horn" },
+        { "ellipse": [-7, -24, 3, 6], "c": "horn" },
+        { "rect": [-14, -22, 30, 36, 13], "c": "ko" },
+        { "rect": [-16, 2, 34, 16, 8], "c": "mule" },
+        { "circle": [7, 10, 1.5], "c": "blaek", "ns": true },
+        { "circle": [-5, 10, 1.5], "c": "blaek", "ns": true },
+        { "ansigt": [1, -6, 1], "oejne": 6, "mund": false }
+      ] }
+    ] }
+  ]
+}

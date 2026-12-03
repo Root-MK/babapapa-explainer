@@ -1,0 +1,212 @@
+{
+ "navn": "mejetaersker",
+ "kategori": "maskiner",
+ "rig": "maskine",
+ "beskrivelse": "Mejetærsker set fra siden med skærebord og haspel (rotor drejer).",
+ "hoejde": 200,
+ "ankre": {
+  "top": [
+   0,
+   -200
+  ]
+ },
+ "dele": [
+  {
+   "id": "body",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "rect": [
+      -120,
+      -170,
+      190,
+      120,
+      22
+     ],
+     "c": "traktor"
+    },
+    {
+     "rect": [
+      10,
+      -200,
+      80,
+      60,
+      10
+     ],
+     "c": "traktor"
+    },
+    {
+     "rect": [
+      20,
+      -192,
+      60,
+      40,
+      8
+     ],
+     "c": "rude",
+     "ns": true
+    },
+    {
+     "rect": [
+      -130,
+      -190,
+      110,
+      30,
+      10
+     ],
+     "c": "traktor2"
+    },
+    {
+     "rect": [
+      -160,
+      -186,
+      60,
+      10,
+      5
+     ],
+     "c": "metal2",
+     "rot": [
+      -10,
+      -130,
+      -186
+     ]
+    },
+    {
+     "rect": [
+      70,
+      -80,
+      120,
+      28,
+      6
+     ],
+     "c": "metal2"
+    },
+    {
+     "rect": [
+      180,
+      -96,
+      14,
+      60,
+      5
+     ],
+     "c": "metal"
+    }
+   ]
+  },
+  {
+   "id": "rotor",
+   "o": [
+    150,
+    -100
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      32
+     ],
+     "c": "traktor2",
+     "kontur": 5
+    },
+    {
+     "line": [
+      -32,
+      0,
+      32,
+      0
+     ],
+     "c": "traktor2",
+     "w": 5
+    },
+    {
+     "line": [
+      0,
+      -32,
+      0,
+      32
+     ],
+     "c": "traktor2",
+     "w": 5
+    }
+   ]
+  },
+  {
+   "id": "wheelB",
+   "o": [
+    -90,
+    -30
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      30
+     ],
+     "c": "daek"
+    },
+    {
+     "circle": [
+      0,
+      0,
+      13
+     ],
+     "c": "nav",
+     "ns": true
+    },
+    {
+     "rect": [
+      -2,
+      -13,
+      4,
+      26,
+      1
+     ],
+     "c": "daek",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "id": "wheelF",
+   "o": [
+    30,
+    -48
+   ],
+   "indhold": [
+    {
+     "circle": [
+      0,
+      0,
+      48
+     ],
+     "c": "daek"
+    },
+    {
+     "circle": [
+      0,
+      0,
+      20
+     ],
+     "c": "nav",
+     "ns": true
+    },
+    {
+     "rect": [
+      -3,
+      -20,
+      6,
+      40,
+      1
+     ],
+     "c": "daek",
+     "ns": true
+    }
+   ]
+  }
+ ]
+}

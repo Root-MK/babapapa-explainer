@@ -1,0 +1,224 @@
+{
+ "navn": "drone_oppefra",
+ "kategori": "maskiner",
+ "rig": "flyver",
+ "beskrivelse": "Drone set oppefra med fire snurrende rotorer. Til scener på kort.",
+ "hoejde": 160,
+ "ankre": {
+  "top": [
+   0,
+   -80
+  ]
+ },
+ "dele": [
+  {
+   "id": "body",
+   "o": [
+    0,
+    0
+   ],
+   "indhold": [
+    {
+     "line": [
+      -50,
+      -50,
+      50,
+      50
+     ],
+     "c": "metal2",
+     "w": 10
+    },
+    {
+     "line": [
+      50,
+      -50,
+      -50,
+      50
+     ],
+     "c": "metal2",
+     "w": 10
+    },
+    {
+     "rect": [
+      -30,
+      -30,
+      60,
+      60,
+      16
+     ],
+     "c": "hvid"
+    },
+    {
+     "circle": [
+      0,
+      0,
+      10
+     ],
+     "c": "skaerm",
+     "ns": true
+    },
+    {
+     "circle": [
+      0,
+      0,
+      4
+     ],
+     "c": "skaerm2",
+     "ns": true
+    },
+    {
+     "id": "rotor",
+     "o": [
+      -56,
+      -56
+     ],
+     "indhold": [
+      {
+       "circle": [
+        0,
+        0,
+        34
+       ],
+       "c": "vinge",
+       "o": 0.35,
+       "ns": true
+      },
+      {
+       "rect": [
+        -32,
+        -3,
+        64,
+        6,
+        3
+       ],
+       "c": "metal2",
+       "ns": true
+      },
+      {
+       "circle": [
+        0,
+        0,
+        6
+       ],
+       "c": "metal2"
+      }
+     ]
+    },
+    {
+     "id": "rotor2",
+     "o": [
+      56,
+      -56
+     ],
+     "indhold": [
+      {
+       "circle": [
+        0,
+        0,
+        34
+       ],
+       "c": "vinge",
+       "o": 0.35,
+       "ns": true
+      },
+      {
+       "rect": [
+        -32,
+        -3,
+        64,
+        6,
+        3
+       ],
+       "c": "metal2",
+       "ns": true
+      },
+      {
+       "circle": [
+        0,
+        0,
+        6
+       ],
+       "c": "metal2"
+      }
+     ]
+    },
+    {
+     "id": "rotor3",
+     "o": [
+      56,
+      56
+     ],
+     "indhold": [
+      {
+       "circle": [
+        0,
+        0,
+        34
+       ],
+       "c": "vinge",
+       "o": 0.35,
+       "ns": true
+      },
+      {
+       "rect": [
+        -32,
+        -3,
+        64,
+        6,
+        3
+       ],
+       "c": "metal2",
+       "ns": true
+      },
+      {
+       "circle": [
+        0,
+        0,
+        6
+       ],
+       "c": "metal2"
+      }
+     ]
+    },
+    {
+     "id": "rotor4",
+     "o": [
+      -56,
+      56
+     ],
+     "indhold": [
+      {
+       "circle": [
+        0,
+        0,
+        34
+       ],
+       "c": "vinge",
+       "o": 0.35,
+       "ns": true
+      },
+      {
+       "rect": [
+        -32,
+        -3,
+        64,
+        6,
+        3
+       ],
+       "c": "metal2",
+       "ns": true
+      },
+      {
+       "circle": [
+        0,
+        0,
+        6
+       ],
+       "c": "metal2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

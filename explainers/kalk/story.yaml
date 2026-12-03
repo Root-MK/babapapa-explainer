@@ -1,0 +1,276 @@
+titel: Hvorfor landmanden kalker
+undertitel: Om syre, base og pH i jorden, og hvordan en bunke knust kalksten får hveden til at trives igen.
+intro: |
+  En animeret explainer om **pH i landbrugsjord** i syv korte scener. Scroll ned, eller brug piletasterne.
+  Undervejs kan du skrue på pH med en skyder og se, hvad der sker med planterne, og til sidst svare på tre spørgsmål.
+afslutning: |
+  **Kort fortalt:** pH fortæller, hvor mange syre-ioner (H⁺) der er i jordvandet. Lav pH betyder mange H⁺ og sur jord. Regn, gødning og høst gør langsomt jorden surere år for år.
+
+  Kalk (calciumcarbonat, CaCO₃) reagerer med syren og bliver til vand, kuldioxid og calcium. Så stiger pH igen, næringsstofferne bliver tilgængelige, og planterne trives. Derfor kalker landmanden typisk hvert 4.-6. år. Tallene for næringsstoffer i skyderen er forenklede, men formen passer med de klassiske diagrammer.
+kilder:
+  - "pH = -log[H⁺]: én enhed lavere pH betyder 10 gange flere H⁺-ioner"
+  - "Kalkens neutralisering: CaCO₃ + 2 H⁺ → Ca²⁺ + H₂O + CO₂"
+  - "Tommelfingerregel i dansk planteavl: pH (reguleringstal) ca. 6-7 på lerjord og lidt lavere på sandjord; typisk kalkning 2-4 tons pr. hektar hvert 4.-6. år"
+  - "Næringsstoffernes tilgængelighed efter pH: forenklet efter Truogs klassiske diagram (1946)"
+
+variabler:
+  ph: 5
+  ph2: 5.2
+beregn:
+  hvis: "ph >= 8 ? 0 : ph >= 7 ? (8 - ph) * 0.03 : ph >= 6 ? 0.03 + (7 - ph) * 0.07 : ph >= 5 ? 0.1 + (6 - ph) * 0.2 : ph >= 4 ? 0.3 + (5 - ph) * 0.7 : 1"
+  sund: clamp(1 - abs(ph2 - 6.5) / 1.6, 0, 1)
+
+scener:
+  # ---------------------------------------------------------------- 1
+  - id: problem
+    titel: 1 · Hveden vil ikke gro
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: h1, figur: hvede, x: 1020, y: 712, skala: 2, positur: visne}
+      - {id: h2, figur: hvede, x: 1170, y: 716, skala: 1.8, positur: visne}
+      - {id: h3, figur: hvede, x: 1320, y: 712, skala: 2, positur: visne}
+      - {id: bo, figur: landmand, x: 420, y: 716, skala: 2}
+      - {id: mette, figur: raadgiver, x: 1850, y: 716, skala: 2, flip: true}
+      - {id: bor, figur: jordbor, i: {figur: mette, led: armR2, y: 23}, skala: 0.9, alpha: 0}
+      - {id: maaling, element: taeller, x: 1170, y: 420, vaerdi: 5.2, decimaler: 1, enhed: "", etiket: "pH i jorden", str: 90, farve: data1, vis: 0}
+    trin:
+      - tekst: Det her er **Bo**. Han dyrker hvede. Men i år er hveden lav og gullig, selv om han har gødet som altid.
+        bo: {positur: peg, udtryk: bekymret, siger: "Hvorfor vil hveden ikke gro?"}
+      - tekst: Bo ringer til planteavlskonsulenten **Mette**. Hun tager en jordprøve og sender den til laboratoriet.
+        overgang: 0.8
+        bo: {positur: hvile, udtryk: taenksom}
+        mette: {x: 760, positur: bor}
+        bor: {alpha: 1}
+      - tekst: Svaret er et tal, der hedder **pH**. Bos jord har pH 5,2. Det er for lavt.
+        mette: {positur: peg, siger: "Din jord er blevet for sur!"}
+        bor: {alpha: 0}
+        maaling: {vis: 1}
+        bo: {udtryk: overrasket}
+
+  # ---------------------------------------------------------------- 2
+  - id: skala
+    titel: 2 · Hvad er pH?
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: s1, element: boks, x: 380, y: 400, w: 140, h: 64, farve: data1, kant: data1}
+      - {id: s2, element: boks, x: 520, y: 400, w: 140, h: 64, farve: data2, kant: data2}
+      - {id: s3, element: boks, x: 660, y: 400, w: 140, h: 64, farve: data3, kant: data3}
+      - {id: s4, element: boks, x: 800, y: 400, w: 140, h: 64, farve: data4, kant: data4}
+      - {id: s5, element: boks, x: 940, y: 400, w: 140, h: 64, farve: data5, kant: data5}
+      - {id: s6, element: boks, x: 1080, y: 400, w: 140, h: 64, farve: kemi, kant: kemi}
+      - {id: s7, element: boks, x: 1220, y: 400, w: 140, h: 64, farve: overall, kant: overall}
+      - {id: t0, element: tekst, tekst: "0", x: 310, y: 470, str: 30}
+      - {id: t7, element: tekst, tekst: "7", x: 800, y: 470, str: 30}
+      - {id: t14, element: tekst, tekst: "14", x: 1290, y: 470, str: 30}
+      - {id: sur, element: tekst, tekst: "← sur", x: 420, y: 510, str: 30, farve: data1}
+      - {id: neutral, element: tekst, tekst: "neutral", x: 800, y: 510, str: 30}
+      - {id: basisk, element: tekst, tekst: "basisk →", x: 1180, y: 510, str: 30, farve: overall}
+      - {id: mark, element: pil, x: "=310 + ph * 70", fra: [0, 300], til: [0, 360], farve: tekst, bredde: 8}
+      - {id: marktekst, element: tekst, tekst: "pH {fmt(ph, 1)}", x: "=310 + ph * 70", y: 285, str: 34}
+      - {id: eks1, element: tekst, tekst: "citron 2", x: 450, y: 560, str: 26, vis: 0}
+      - {id: eks2, element: tekst, tekst: "regnvand 5,6", x: 702, y: 596, str: 26, vis: 0}
+      - {id: eks3, element: tekst, tekst: "rent vand 7", x: 860, y: 560, str: 26, vis: 0}
+      - {id: eks4, element: tekst, tekst: "sæbe 10", x: 1010, y: 596, str: 26, vis: 0}
+      - {id: hplus, element: prikker, x: 500, y: 640, gitter: [10, 4, 600, 190], froe: 5, form: prik, nummer: false, farve: data1, r: 13, vis: "=hvis"}
+      - {id: hlabel, element: tekst, tekst: "H⁺-ioner i en dråbe jordvand", x: 800, y: 860, str: 26, vis: 0}
+    trin:
+      - tekst: "pH er en skala fra **0 til 14**. Midt på, ved 7, er det **neutralt** som rent vand. Under 7 er det **surt**, og over 7 er det **basisk**."
+      - tekst: Et par kendte eksempler. Citronsaft er meget sur, og sæbevand er basisk. Selv regnvand er en smule surt.
+        eks1: {vis: 1}
+        eks2: {vis: 1}
+        eks3: {vis: 1}
+        eks4: {vis: 1}
+      - tekst: "Surt betyder, at der er mange **H⁺-ioner**: bittesmå syre-partikler. Træk i skyderen og se, hvor mange der er."
+        hlabel: {vis: 1}
+        widget: {type: skyder, var: ph, min: 3, max: 9, trin: 0.1, etiket: "pH", decimaler: 1}
+      - tekst: "Skalaen er snedig: **én enhed lavere pH betyder ti gange flere H⁺**. Bos jord med pH 5,2 er altså cirka 20 gange surere end jord med pH 6,5."
+        hlabel: {vis: 1}
+
+  # ---------------------------------------------------------------- 3
+  - id: forsurer
+    titel: 3 · Hvorfor bliver jorden sur?
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: sky, figur: regnsky, x: 700, y: 330, skala: 2.2, alpha: 0}
+      - {id: regn, element: regn, x: 700, y: 320, w: 700, h: 400, vis: 0}
+      - {id: ca, element: prikker, x: 220, y: 740, gitter: [14, 2, 1160, 60], froe: 2, form: prik, nummer: false, farve: hvid, r: 10}
+      - {id: syre, element: prikker, x: 260, y: 760, gitter: [12, 2, 1080, 60], froe: 9, form: prik, nummer: false, farve: data1, r: 9, vis: 0}
+      - {id: traktor, figur: traktor, x: -200, y: 700, skala: 1.3}
+      - {id: gylle, figur: gyllevogn, x: -420, y: 700, skala: 1.3}
+      - {id: mt, figur: mejetaersker, x: -400, y: 700, skala: 1.1}
+      - {id: phmaal, element: taeller, x: 1380, y: 420, vaerdi: 6.5, decimaler: 1, etiket: "pH i jorden", str: 80}
+    trin:
+      - tekst: "Jord er ikke sur fra starten. Den indeholder **calcium** (hvide prikker), som holder syren i skak. Men tre ting trækker langsomt pH ned."
+      - tekst: "**1. Regn.** Regnvand er lidt surt. Det siver gennem jorden og skyller calcium ned under rødderne."
+        overgang: 0.8
+        sky: {alpha: 1, svaev: 6}
+        regn: {vis: 1}
+        ca: {y: 800, vis: 0.7}
+        phmaal: {vaerdi: 6.2}
+      - tekst: "**2. Gødning.** Når kvælstofgødning med ammonium omdannes i jorden, frigives der H⁺. Det er ren syre."
+        overgang: 0.8
+        sky: {alpha: 0}
+        regn: {vis: 0}
+        traktor: {x: 1000, positur: koer}
+        gylle: {x: 780, positur: koer}
+        syre: {vis: 1}
+        phmaal: {vaerdi: 5.8}
+      - tekst: "**3. Høst.** Kornet og halmen tager calcium og magnesium med sig ud af marken. Det kommer ikke igen af sig selv."
+        overgang: 0.8
+        traktor: {x: 2200}
+        gylle: {x: 1980}
+        mt: {x: 900, positur: arbejd}
+        ca: {vis: 0.45}
+        phmaal: {vaerdi: 5.2}
+      - tekst: Hvert år falder pH en lille smule. Efter nogle år uden kalk ender man som Bo med sur jord.
+        mt: {x: 2300}
+
+  # ---------------------------------------------------------------- 4
+  - id: kemi
+    titel: 4 · Kalk æder syren
+    baggrund: flad
+    tekstplads: top
+    kamera: {x: 800, y: 470, zoom: 1}
+    figurer:
+      - {id: sten, element: boks, x: 800, y: 470, w: 420, h: 170, titel: "Kalk", linjer: ["CaCO₃ = calciumcarbonat"], farve: hvid, kant: sten}
+      - {id: jord, element: boks, x: 800, y: 690, w: 1000, h: 250, farve: jord, kant: jord2, vis: 0}
+      - {id: hp, element: prikker, x: 360, y: 610, gitter: [10, 3, 880, 170], froe: 4, form: prik, nummer: false, farve: data1, r: 14, vis: 0}
+      - {id: hptekst, element: tekst, tekst: "røde prikker = H⁺ (syre)", x: 800, y: 860, str: 28, vis: 0}
+      - {id: drys, element: prikker, x: 430, y: 300, gitter: [8, 2, 740, 90], froe: 6, form: prik, nummer: false, farve: hvid, r: 11, vis: 0}
+      - {id: formel, element: tekst, tekst: "CaCO₃ + 2 H⁺  →  Ca²⁺ + H₂O + CO₂", x: 760, y: 400, str: 42, vis: 0}
+      - {id: vand, element: molekyle, formel: H2O, x: 980, y: 510, r: 24, vis: 0}
+      - {id: co2, element: molekyle, formel: CO2, x: 1170, y: 510, r: 24, vis: 0}
+      - {id: maal, element: taeller, x: 1400, y: 300, vaerdi: 5.2, decimaler: 1, etiket: "pH", str: 72, farve: data1, vis: 0}
+      - {id: maal2, element: taeller, x: 1400, y: 300, vaerdi: 5.2, decimaler: 1, etiket: "pH", str: 72, farve: data5, vis: 0}
+    trin:
+      - tekst: "**Kalk** er knust kalksten. Kemisk hedder det **calciumcarbonat**, CaCO₃. Det er det samme stof som kridt og muslingeskaller."
+      - tekst: Her er Bos sure jord set helt tæt på. Den er fuld af H⁺.
+        sten: {vis: 0}
+        jord: {vis: 1}
+        hp: {vis: 1}
+        hptekst: {vis: 1}
+        maal: {vis: 1}
+      - tekst: Bo spreder kalk ud over marken. Regnen opløser det langsomt, og det siver ned i jorden.
+        overgang: 0.9
+        drys: {vis: 1, y: 640}
+      - tekst: "Carbonat-delen af kalken **griber to H⁺ ad gangen**. Sammen bliver de til vand (H₂O) og kuldioxid (CO₂). Syren er væk."
+        overgang: 0.9
+        formel: {vis: 1}
+        hp: {vis: 0.15}
+        drys: {vis: 0.25}
+        vand: {vis: 1, x: 640}
+        co2: {vis: 1, x: 900}
+      - tekst: CO₂ forsvinder op i luften, og **calcium** bliver i jorden som næring. Færre H⁺ betyder højere pH.
+        co2: {y: 260, x: 1100}
+        maal: {vaerdi: 6.5, vis: 0}
+        maal2: {vaerdi: 6.5, vis: 1}
+
+  # ---------------------------------------------------------------- 5
+  - id: kalkning
+    titel: 5 · Bo kalker
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: bo, figur: landmand, x: 1480, y: 716, skala: 1.8, flip: true}
+      - {id: traktor, figur: traktor, x: 420, y: 700, skala: 1.4, langs: {punkter: [[0, 0], [800, 0]], t: 0}}
+      - {id: spreder, figur: kalkspreder, x: 165, y: 700, skala: 1.4, langs: {punkter: [[0, 0], [800, 0]], t: 0}}
+      - {id: stoev, element: spray, i: {figur: spreder, led: body}, x: -79, y: -30, dyser: 4, afstand: 22, hoejde: 40, farve: hvid, taend: 0}
+      - {id: forbrug, element: taeller, x: 800, y: 420, vaerdi: 3, decimaler: 0, enhed: "tons/ha", etiket: "kalk ca. hvert 5. år", str: 70, vis: 0}
+    trin:
+      - tekst: Bo fylder kalkspredereren. Den har to spredeskiver bagpå, der kaster kalken ud i en bred vifte.
+        bo: {positur: peg, siger: "Nu skal der kalk på!"}
+      - tekst: Han kører marken over. Typisk spreder man **2-4 tons kalk pr. hektar**.
+        overgang: 0.9
+        traktor: {positur: koer, langs: {t: 1}}
+        spreder: {positur: arbejd, langs: {t: 1}}
+        stoev: {taend: 1}
+        bo: {positur: hvile, udtryk: glad}
+        forbrug: {vis: 1}
+      - tekst: Kalk virker langsomt. Der går nogle måneder, før pH er steget, men så holder virkningen i flere år.
+        traktor: {positur: stille}
+        spreder: {positur: stille}
+        stoev: {taend: 0}
+        bo: {positur: juble, udtryk: begejstret}
+
+  # ---------------------------------------------------------------- 6
+  - id: trives
+    titel: 6 · Den rigtige pH
+    baggrund: {type: mark, lade: false}
+    tekstplads: top
+    figurer:
+      - {id: g1, figur: hvede, x: 240, y: 712, skala: "=1.5 + sund", positur: vind, alpha: "=sund"}
+      - {id: g2, figur: hvede, x: 400, y: 716, skala: "=1.4 + sund", positur: vind, alpha: "=sund"}
+      - {id: g3, figur: hvede, x: 560, y: 712, skala: "=1.5 + sund", positur: vind, alpha: "=sund"}
+      - {id: v1, figur: hvede, x: 240, y: 712, skala: 1.5, positur: visne, alpha: "=1 - sund"}
+      - {id: v2, figur: hvede, x: 400, y: 716, skala: 1.4, positur: visne, alpha: "=1 - sund"}
+      - {id: v3, figur: hvede, x: 560, y: 712, skala: 1.5, positur: visne, alpha: "=1 - sund"}
+      - {id: dom, element: tekst, tekst: "pH {fmt(ph2, 1)}: {ph2 < 5.6 ? 'for surt' : ph2 > 7.4 ? 'for basisk' : 'godt'}", x: 400, y: 380, str: 40}
+      - id: naering
+        element: soejler
+        x: 1100
+        y: 620
+        w: 640
+        h: 260
+        max: 100
+        enhed: "%"
+        data:
+          - {etiket: "N", vaerdi: "=clamp(100 - abs(ph2 - 6.8) * 40, 10, 100)", farve: data5}
+          - {etiket: "P", vaerdi: "=clamp(100 - abs(ph2 - 6.6) * 60, 10, 100)", farve: data4}
+          - {etiket: "K", vaerdi: "=clamp(100 - abs(ph2 - 7) * 35, 15, 100)", farve: data3}
+          - {etiket: "Mg", vaerdi: "=clamp(100 - abs(ph2 - 7) * 45, 10, 100)", farve: data2}
+          - {etiket: "Al", vaerdi: "=clamp((5.5 - ph2) * 70, 0, 100)", farve: ukrudt}
+      - {id: naertekst, element: tekst, tekst: "Hvor let planten får fat i næringen", x: 1100, y: 290, str: 26}
+    trin:
+      - tekst: "Hvorfor betyder pH så meget for planten? **Træk i skyderen** og se hveden og næringsstofferne til højre."
+        widget: {type: skyder, var: ph2, min: 4, max: 8.5, trin: 0.1, etiket: "Jordens pH", decimaler: 1}
+      - tekst: "I sur jord bindes **fosfor (P)** fast, og **aluminium (Al)** bliver opløst. Aluminium skader rødderne, så de ikke kan suge vand og næring."
+        widget: {type: skyder, var: ph2, min: 4, max: 8.5, trin: 0.1, etiket: "Jordens pH", decimaler: 1}
+      - tekst: "Omkring **pH 6-7** er næsten alle næringsstoffer let tilgængelige. På sandjord er lidt lavere fint, på lerjord lidt højere."
+        widget: {type: skyder, var: ph2, min: 4, max: 8.5, trin: 0.1, etiket: "Jordens pH", decimaler: 1}
+
+  # ---------------------------------------------------------------- 7
+  - id: quiz
+    titel: 7 · Test dig selv
+    baggrund: mark
+    tekstplads: top
+    figurer:
+      - {id: bo, figur: landmand, x: 420, y: 716, skala: 2}
+      - {id: mette, figur: raadgiver, x: 680, y: 716, skala: 2, flip: true}
+      - {id: q1h, figur: hvede, x: 1020, y: 712, skala: 2.4, positur: vind}
+      - {id: q2h, figur: hvede, x: 1170, y: 716, skala: 2.2, positur: vind}
+      - {id: q3h, figur: hvede, x: 1320, y: 712, skala: 2.4, positur: vind}
+    trin:
+      - tekst: Et år senere står hveden grøn og tæt. Lad os se, om du har fået det hele med.
+        bo: {positur: juble, udtryk: begejstret, siger: "Se min hvede nu!"}
+        widget:
+          type: quiz
+          id: q1
+          spoergsmaal: Hvad betyder det, at jorden har lav pH?
+          svar: ["Der er mange H⁺-ioner, så jorden er sur", "Der er meget kalk i jorden", "Jorden er basisk"]
+          rigtigt: 1
+          forklaring: Lav pH betyder mange H⁺. Hver enhed ned betyder ti gange flere.
+          reaktion: {figur: mette, rigtig: begejstret, forkert: bekymret}
+      - tekst: Næste spørgsmål.
+        bo: {positur: taenk, udtryk: taenksom}
+        widget:
+          type: quiz
+          id: q2
+          spoergsmaal: Hvad gør jorden surere år for år?
+          svar: ["Sol og varme", "Regn, kvælstofgødning og høst", "Kalk og kridt"]
+          rigtigt: 2
+          forklaring: Regnen skyller calcium væk, gødningen frigiver H⁺, og høsten fjerner calcium og magnesium.
+          reaktion: {figur: mette, rigtig: begejstret, forkert: bekymret}
+      - tekst: Og det sidste.
+        bo: {positur: hvile, udtryk: glad}
+        widget:
+          type: quiz
+          id: q3
+          spoergsmaal: Hvad sker der, når kalken møder syren i jorden?
+          svar: ["Kalken gøder med kvælstof", "Kalken dræber ukrudtet", "Carbonat binder H⁺, og pH stiger"]
+          rigtigt: 3
+          forklaring: "CaCO₃ + 2 H⁺ bliver til Ca²⁺, vand og CO₂. Færre H⁺ giver højere pH."
+          reaktion: {figur: bo, rigtig: begejstret, forkert: overrasket}
