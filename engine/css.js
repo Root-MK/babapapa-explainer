@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--fg);margin:0}
 .overlay{position:absolute;inset:0;pointer-events:none}
 .caption{position:absolute;left:3%;bottom:4%;width:min(32em,46%);pointer-events:none}
 .tp-top .caption{bottom:auto;top:4%}
-.tp-hoejre .caption{left:auto;right:3%}
+.tp-hoejre .caption{left:auto;right:3%;bottom:calc(4% + 3.2rem)}
 .tp-venstre .caption{bottom:auto;top:50%;transform:translateY(-50%)}
 .card{background:var(--kort);color:var(--kortTekst);border-radius:18px;padding:1rem 1.25rem;box-shadow:var(--skygge);font-size:clamp(.95rem,1.45vw,1.3rem);line-height:1.45;pointer-events:auto}
 .card strong{font-weight:800}
@@ -62,6 +62,10 @@ body{background:var(--bg);color:var(--fg);margin:0}
 .nav .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--daempet);background:transparent;padding:0;cursor:pointer;opacity:.8}
 .nav .dot[aria-current=true]{background:var(--accent);border-color:var(--accent);opacity:1}
 .knapper{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));display:flex;gap:6px;z-index:5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vejledning .auto{border:0;background:var(--accent);color:var(--accentTekst);border-radius:999px;padding:.45rem 1.1rem;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:var(--skygge)}
+.vejledning .auto[aria-pressed=true]{background:var(--kort);color:var(--kortTekst);outline:2px solid var(--accent)}
+.knapper .auto[aria-pressed=true]{background:var(--accent);color:var(--accentTekst)}
 .knapper button{border:1px solid var(--linje);background:var(--kort);color:var(--kortTekst);border-radius:12px;padding:.45rem .8rem;font-weight:700;cursor:pointer;box-shadow:var(--skygge)}
 .slut .kilder{font-size:.9rem;color:var(--daempet);padding-left:1.2rem;margin:0}
 @media (max-width:760px),(max-aspect-ratio:1/1){

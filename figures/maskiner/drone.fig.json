@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "flyver",
  "beskrivelse": "Drone med kamera, set fra siden. Positur flyv eller scan (kameraet drejer).",
+ "description_en": "Drone with a camera, seen from the side. Pose fly or scan (the camera turns).",
  "hoejde": 70,
  "ankre": {
   "top": [

@@ -2,6 +2,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { roots } from './roots.js';
 import { loadRegistry, pickData } from './registry.js';
 import { validateRegistry } from './validate.js';
 import { bundle, pageHtml } from './build.js';
@@ -9,7 +10,13 @@ import { ELEMENTS } from '../../engine/elements.js';
 import { BACKGROUNDS } from '../../engine/scenery.js';
 import { EXPRESSIONS } from '../../engine/face.js';
 import { hasFace } from '../../engine/figure.js';
-import { CATALOG_CSS } from '../../engine/catalog.js';
+import { EFFECTS } from '../../engine/effects.js';
+import { ENTRANCES, SCENE_IN } from '../../engine/story.js';
+import { EASE } from '../../engine/util.js';
+import { CATALOG_CSS, FIGURARK_CSS } from '../../engine/catalog.js';
+import { catalogMarkdownEn } from './catalog-en.js';
+import { ui } from '../../engine/i18n.js';
+import { VALUES } from '../../engine/aliases.js';
 
 export function catalogMarkdown(reg) {
   const L = [];
@@ -44,6 +51,12 @@ export function catalogMarkdown(reg) {
   L.push('## Elementer');
   for (const [n, e] of Object.entries(ELEMENTS)) L.push(`- \`${n}\`: ${e.beskrivelse} Parametre: ${Object.entries(e.params).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(', ')}`);
   L.push('');
+  L.push('## Bevægelse');
+  L.push(`- Effekter (på alle figurer og elementer): ${EFFECTS.filter((e) => e !== 'ingen').map((e) => `\`${e}\``).join(', ')}. Skriv \`effekt: pulser\` eller \`effekt: {type: hop, styrke: 1, fart: 1}\`, og \`effekt: ingen\` stopper den.`);
+  L.push(`- Ind og ud i et trin: \`ind:\`/\`ud:\` ${ENTRANCES.map((e) => `\`${e}\``).join(', ')}. \`forsinkelse: 0-1\` og \`gentag: {forskyd: 0.1}\` forskyder.`);
+  L.push(`- Blødhed (\`blid\`) pr. trin eller figur: ${Object.keys(EASE).map((e) => `\`${e}\``).join(', ')}.`);
+  L.push(`- Sceneskift (\`ind\` på scenen): ${SCENE_IN.map((e) => `\`${e}\``).join(', ')}.`);
+  L.push('');
   L.push('## Baggrunde');
   for (const [n, b] of Object.entries(BACKGROUNDS)) L.push(`- \`${n}\`${Object.keys(b.params).length ? ` (${Object.entries(b.params).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(', ')})` : ''}: ${b.beskrivelse}`);
   L.push('');
@@ -51,22 +64,73 @@ export function catalogMarkdown(reg) {
 }
 
 export function buildCatalog(root) {
-  const reg = loadRegistry(root);
+  const R = roots(root);
+  const reg = loadRegistry(R);
   const errors = validateRegistry(reg);
   if (errors.length) return { errors };
   const md = catalogMarkdown(reg);
-  fs.writeFileSync(path.join(root, 'figures', 'KATALOG.md'), md);
-  const data = pickData(reg, Object.keys(reg.figures));
-  const html = pageHtml({
-    title: 'Figurkatalog',
-    description: 'Alle figurer og elementer i explainer-biblioteket.',
-    fontsQuery: Object.values(reg.skins)[0].font.google,
-    script: bundle(path.join(root, 'engine'), ['catalog']),
-    data,
-    entry: 'catalog',
-  }).replace('</style>', `${CATALOG_CSS}</style>`);
-  const out = path.join(root, 'dist', 'katalog.html');
+  // I et brugerprojekt skrives kataloget i projektets figures/, så det også viser egne figurer.
+  // KATALOG.md er dansk, CATALOG.md engelsk.
+  const mdFile = path.join(R.project, 'figures', 'KATALOG.md');
+  fs.mkdirSync(path.dirname(mdFile), { recursive: true });
+  fs.writeFileSync(mdFile, md);
+  const mdFileEn = path.join(R.project, 'figures', 'CATALOG.md');
+  fs.writeFileSync(mdFileEn, catalogMarkdownEn(reg));
+  const script = bundle(path.join(R.engine, 'engine'), ['catalog']);
+  const page = (lang) =>
+    pageHtml({
+      title: ui(lang).catalog,
+      description: lang === 'en' ? 'All figures and elements in the explainer library.' : 'Alle figurer og elementer i explainer-biblioteket.',
+      fontsQuery: Object.values(reg.skins)[0].font.google,
+      script,
+      data: { ...pickData(reg, Object.keys(reg.figures)), lang },
+      entry: 'catalog',
+      lang,
+    }).replace('</style>', `${CATALOG_CSS}</style>`);
+  const out = path.join(R.project, 'dist', 'katalog.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, html);
-  return { errors: [], out, figures: Object.keys(reg.figures).length, md };
+  fs.writeFileSync(out, page('da'));
+  const outEn = path.join(R.project, 'dist', 'catalog.html');
+  fs.writeFileSync(outEn, page('en'));
+  return { errors: [], out, outEn, mdFile, mdFileEn, figures: Object.keys(reg.figures).length, md };
+}
+
+// Figurark: vælg figurer efter navn eller kategori (flere med mellemrum) og skriv en side, som
+// tools/figurark.mjs fotograferer til dist/ark/figur-<navn>.jpg. Uden valg: fejl med forslag.
+export function selectFigures(reg, picks) {
+  const names = [];
+  const unknown = [];
+  for (const raw of picks) {
+    // Engelske figurnavne virker også (farmer → landmand).
+    const p = reg.figures[raw] ? raw : VALUES.figur[raw] || raw;
+    const hit = reg.figures[p] ? [p] : Object.values(reg.figures).filter((f) => f.kategori === p).map((f) => f.navn).sort();
+    if (hit.length) names.push(...hit.filter((n) => !names.includes(n)));
+    else unknown.push(raw);
+  }
+  const cats = [...new Set(Object.values(reg.figures).map((f) => f.kategori))].sort();
+  const errors = [];
+  if (!picks.length) errors.push(`Angiv en figur eller kategori: npm run figurark -- landmand (kategorier: ${cats.join(', ')})`);
+  for (const u of unknown) errors.push(`Ukendt figur eller kategori "${u}". Kategorier: ${cats.join(', ')}`);
+  return { names, errors };
+}
+
+export function figurarkPages(root, picks) {
+  const R = roots(root);
+  const reg = loadRegistry(R);
+  const { names, errors } = selectFigures(reg, picks);
+  if (errors.length) return { errors, pages: [] };
+  const script = bundle(path.join(R.engine, 'engine'), ['catalog']);
+  const pages = names.map((navn) => ({
+    navn,
+    html: pageHtml({
+      title: `Figurark: ${navn}`,
+      description: `Alle positurer og udtryk for ${navn}.`,
+      fontsQuery: Object.values(reg.skins)[0].font.google,
+      script,
+      data: { ...pickData(reg, [navn]), ark: { figurer: [navn] } },
+      entry: 'catalog',
+      mount: 'mountFigurark',
+    }).replace('</style>', `${FIGURARK_CSS}</style>`),
+  }));
+  return { errors: [], pages };
 }

@@ -1,0 +1,203 @@
+{
+ "navn": "mikrotjeneste",
+ "kategori": "it",
+ "rig": "maskine",
+ "beskrivelse": "Mikrotjeneste eller backend-service: grøn sekskant med ansigt og et tandhjul, der snurrer i positur koer eller arbejd.",
+ "description_en": "Microservice or backend service: a green hexagon with a face and a gear that spins in pose koer or arbejd.",
+ "hoejde": 120,
+ "ankre": {
+  "top": [
+   0,
+   -120
+  ],
+  "venstre": [
+   -65.0,
+   -60.0
+  ],
+  "hoejre": [
+   65.0,
+   -60.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "mund": [
+   0,
+   -44
+  ]
+ },
+ "dele": [
+  {
+   "id": "rotor",
+   "o": [
+    42,
+    -96
+   ],
+   "indhold": [
+    {
+     "rect": [
+      -3.78,
+      -21.759999999999998,
+      7.56,
+      9.76,
+      2
+     ],
+     "c": "metal2",
+     "rot": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -3.78,
+      -21.759999999999998,
+      7.56,
+      9.76,
+      2
+     ],
+     "c": "metal2",
+     "rot": [
+      45.0,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -3.78,
+      -21.759999999999998,
+      7.56,
+      9.76,
+      2
+     ],
+     "c": "metal2",
+     "rot": [
+      90.0,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -3.78,
+      -21.759999999999998,
+      7.56,
+      9.76,
+      2
+     ],
+     "c": "metal2",
+     "rot": [
+      135.0,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -3.78,
+      -21.759999999999998,
+      7.56,
+      9.76,
+      2
+     ],
+     "c": "metal2",
+     "rot": [
+      180.0,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -3.78,
+      -21.759999999999998,
+      7.56,
+      9.76,
+      2
+     ],
+     "c": "metal2",
+     "rot": [
+      225.0,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -3.78,
+      -21.759999999999998,
+      7.56,
+      9.76,
+      2
+     ],
+     "c": "metal2",
+     "rot": [
+      270.0,
+      0,
+      0
+     ]
+    },
+    {
+     "rect": [
+      -3.78,
+      -21.759999999999998,
+      7.56,
+      9.76,
+      2
+     ],
+     "c": "metal2",
+     "rot": [
+      315.0,
+      0,
+      0
+     ]
+    },
+    {
+     "circle": [
+      0,
+      0,
+      18
+     ],
+     "c": "metal2"
+    },
+    {
+     "circle": [
+      0,
+      0,
+      6.84
+     ],
+     "c": "panel",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "poly": [
+    0,
+    -116,
+    52,
+    -86,
+    52,
+    -26,
+    0,
+    4,
+    -52,
+    -26,
+    -52,
+    -86
+   ],
+   "c": "data4"
+  },
+  {
+   "ansigt": [
+    0,
+    -56,
+    1.35
+   ],
+   "oejne": 13
+  }
+ ]
+}

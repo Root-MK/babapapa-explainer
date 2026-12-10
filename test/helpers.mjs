@@ -19,7 +19,7 @@ export function tmpdir(prefix = 'bp-') {
 // Kopi af repoet (uden dist/test/node_modules) til tests, der skriver filer.
 export function tmpRepo() {
   const dir = tmpdir();
-  for (const d of ['engine', 'figures', 'poses', 'skins', 'explainers', 'skill']) {
+  for (const d of ['engine', 'figures', 'poses', 'skins', 'explainers', 'skills']) {
     if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(dir, d), { recursive: true });
   }
   return dir;

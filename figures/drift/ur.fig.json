@@ -1,0 +1,287 @@
+{
+ "navn": "ur",
+ "kategori": "drift",
+ "rig": "maskine",
+ "beskrivelse": "Ur: tid, latens, timeout eller planlagte job (cron). Viserne snurrer i positur koer (hurtigt) eller arbejd.",
+ "description_en": "Clock: time, latency, timeouts or scheduled jobs (cron). The hands spin in pose koer or arbejd.",
+ "hoejde": 112,
+ "ankre": {
+  "top": [
+   0,
+   -112
+  ],
+  "venstre": [
+   -56.0,
+   -56.0
+  ],
+  "hoejre": [
+   56.0,
+   -56.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "circle": [
+    0,
+    -56,
+    54
+   ],
+   "c": "panel"
+  },
+  {
+   "circle": [
+    0,
+    -56,
+    54
+   ],
+   "c": "metal2",
+   "kontur": 8,
+   "ns": true
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    0,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    30,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    60,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    90,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    120,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    150,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    180,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    210,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    240,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    270,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    300,
+    0,
+    -56
+   ]
+  },
+  {
+   "rect": [
+    -2,
+    -104,
+    4,
+    10,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "rot": [
+    330,
+    0,
+    -56
+   ]
+  },
+  {
+   "id": "rotor2",
+   "o": [
+    0,
+    -56
+   ],
+   "indhold": [
+    {
+     "rect": [
+      -3.5,
+      -28,
+      7,
+      30,
+      3.5
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  },
+  {
+   "id": "rotor",
+   "o": [
+    0,
+    -56
+   ],
+   "indhold": [
+    {
+     "rect": [
+      -2.5,
+      -42,
+      5,
+      44,
+      2.5
+     ],
+     "c": "data1",
+     "ns": true
+    },
+    {
+     "circle": [
+      0,
+      0,
+      6
+     ],
+     "c": "skaerm",
+     "ns": true
+    }
+   ]
+  }
+ ]
+}

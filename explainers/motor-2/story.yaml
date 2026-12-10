@@ -51,12 +51,15 @@ scener:
         etiket: noder i siden
         str: 84
         vis: 0
+      - {id: ing, figur: ingenioer, x: 400, y: 870, skala: 1.4, positur: taenk, udtryk: bekymret}
     trin:
       - tekst: Explaineren om præcisionssprøjtning hakkede. Den første mistanke var JavaScript, men tallene pegede et andet sted hen.
       - tekst: Hver eneste form havde sit eget skyggefilter. Nu ligger skyggen på hele figuren, og der er langt færre filtre.
+        ing: {positur: peg, udtryk: overrasket}
         filtre: {vaerdi: 96, farve: data5}
         overgang: 0.8
       - tekst: Motorens JavaScript bruger under et halvt millisekund pr. billede. Det er **tegningen** af mange noder, der koster.
+        ing: {positur: forklar, udtryk: taenksom}
         js: {vis: 1}
         noder: {vis: 1}
 
@@ -76,15 +79,18 @@ scener:
       - {id: js, element: tekst, x: 610, y: 680, str: 30, tekst: "JavaScript i alt: 0,4 ms", vis: 0}
       - {id: maling, element: tekst, x: 1370, y: 720, str: 30, tekst: "Resten af 16 ms", vis: 0, farve: ukrudt}
       - {id: fokus, element: ring, x: 1370, y: 500, r: 150, vis: 0}
+      - {id: ing, figur: ingenioer, x: 990, y: 890, skala: 1.1, positur: forklar, udtryk: glad}
     trin:
       - tekst: Hvert billede (60 gange i sekundet) går gennem fire led. Først læser motoren, hvor siden er scrollet hen.
       - tekst: Så regner den alle figurers tilstand ud og skriver kun de attributter, der faktisk har ændret sig. Det er allerede hurtigt.
+        ing: {positur: tael, udtryk: taenksom}
         b2: {vis: 1}
         b3: {vis: 1}
         p1: {vis: 1}
         p2: {vis: 1}
         js: {vis: 1}
       - tekst: Det sidste led er browserens. Hver ændret transform får browseren til at male figurer og baggrundslag om. Det er her, hakket opstår.
+        ing: {positur: peg, udtryk: bekymret}
         b4: {vis: 1}
         p3: {vis: 1}
         maling: {vis: 1}
@@ -102,14 +108,17 @@ scener:
       - {id: g4, element: boks, x: 290, y: 640, w: 470, h: 230, str: 22, titel: "P4 · Hvilemodus", linjer: ["Står scrollen stille, opdateres", "kun figurer der bevæger sig,", "og løkken sover uden scener."], vis: 0, farve: data5, tekstfarve: hvid, kant: data5}
       - {id: g5, element: boks, x: 800, y: 640, w: 470, h: 230, str: 22, titel: "P5 · Smelt former sammen", linjer: ["Faste former i samme led og", "farve bliver én path ved build.", "Færre noder at male."], vis: 0}
       - {id: g6, element: boks, x: 1310, y: 640, w: 470, h: 230, str: 22, titel: "P6 · Minificér motoren", linjer: ["90 KB kode med kommentarer", "bliver til ca. 35 KB (skøn).", "Hurtigere indlæsning."], vis: 0, farve: data5, tekstfarve: hvid, kant: data5}
+      - {id: ing, figur: ingenioer, x: 1470, y: 245, skala: 1.5, flip: true, positur: taenk, udtryk: taenksom}
     trin:
       - tekst: "To forslag gør kamerakørsler billige: lagene flyttes af grafikkortet, og skyggen bliver almindelige former."
         g1: {vis: 1}
         g2: {vis: 1}
       - tekst: "To forslag giver færre noder: kun de scener, man er i nærheden af, bygges, og faste former smeltes sammen."
+        ing: {positur: tael, udtryk: glad}
         g3: {vis: 1}
         g5: {vis: 1}
       - tekst: "De to grønne er små og sikre, så de kommer først: hvilemodus og minificering."
+        ing: {positur: jubel, udtryk: begejstret}
         g4: {vis: 1}
         g6: {vis: 1}
 
@@ -140,11 +149,14 @@ scener:
           - {etiket: "Historien", vaerdi: 92000, farve: data5}
           - {etiket: "Nye assets og motor", vaerdi: 104000, farve: data2}
           - {etiket: "Fejlfinding og docs", vaerdi: 35000, farve: ukrudt}
+      - {id: ing, figur: ingenioer, x: 400, y: 870, skala: 1.4, positur: forklar, udtryk: overrasket}
     trin:
       - tekst: "Eksperimentet: en ny agent uden forhåndsviden fik skills og motor og lavede en explainer om fotosyntese. Den brugte 230.310 tokens i alt."
       - tekst: "Agentens eget skøn over fordelingen: under halvdelen gik til selve historien. Resten gik til nye assets (glukose, reaktion, blad og grønkorn) og til fejl og docs."
+        ing: {positur: peg, udtryk: taenksom}
         fordeling: {vis: 1}
       - tekst: "Det dyre i historie-delen var at **se** resultatet. Browser-panelet var skjult, så agenten måtte bygge en midlertidig headless Chrome for at tage skærmbilleder. Næste kemi-explainer er næsten kun YAML."
+        ing: {positur: skuldertraek, udtryk: bekymret, siger: "80 skærmbilleder!"}
 
   # ------------------------------------------------------------ 5
   - id: kontaktark
@@ -171,9 +183,11 @@ scener:
         enhed: tokens sparet
         etiket: "pr. gennemgang (skøn)"
         str: 64
+      - {id: ing, figur: ingenioer, x: 1530, y: 860, skala: 1.2, flip: true, positur: forklar, udtryk: glad}
     trin:
       - tekst: "Forslag **A1 · Kontaktark**: `npm run ark` tegner alle trin som små billeder på én side direkte fra motoren, uden at browseren skal animere. Agenten ser 12 trin pr. skærmbillede, og `#trin-7` hopper direkte til et trin."
       - tekst: "Træk i skyderen. Jo længere explaineren er, jo mere sparer kontaktarket."
+        ing: {positur: jubel, udtryk: begejstret}
         widget:
           type: skyder
           var: trin
@@ -195,13 +209,16 @@ scener:
       - {id: a5, element: boks, x: 290, y: 640, w: 470, h: 230, str: 22, titel: "A5 · Katalog som data", linjer: ["KATALOG.json med størrelser,", "ankre, led og positurer, og", "npm run info -- ko."], vis: 0}
       - {id: a6, element: boks, x: 800, y: 640, w: 470, h: 230, str: 22, titel: "A6 · Fejl fanges tidligt", linjer: ["--json med linje og forslag.", "Alle tekster med {{ }} tjekkes", "ved build, ikke ved kørsel."], vis: 0}
       - {id: a7, element: boks, x: 1310, y: 640, w: 470, h: 230, str: 22, titel: "A7 · Figurgenerator", linjer: ["Ny person: vælg tøj, hår og", "hat. Krop og rig følger med,", "så stilen altid passer."], vis: 0}
+      - {id: ing, figur: ingenioer, x: 1470, y: 245, skala: 1.5, flip: true, positur: forklar, udtryk: glad}
     trin:
       - tekst: "Kontaktarket bliver endnu stærkere med **A2 · Kvalitetstjek**. Motoren kender kameraet og alle figurer, så den kan regne de fleste layoutfejl ud uden browser."
         a2: {vis: 1}
       - tekst: "De næste to gør historien kortere og bedre: placering med ord i stedet for koordinater, og opskrifter til de scener, der går igen."
+        ing: {positur: tael, udtryk: taenksom}
         a3: {vis: 1}
         a4: {vis: 1}
       - tekst: "Til sidst gør vi registret let at slå op i og fejlene lette at læse for en maskine. Nye figurer bliver ensartede automatisk."
+        ing: {positur: vink, udtryk: begejstret}
         a5: {vis: 1}
         a6: {vis: 1}
         a7: {vis: 1}
@@ -237,15 +254,19 @@ scener:
       - {id: w3, element: boks, x: 1310, y: 540, w: 470, h: 360, str: 23, titel: "Bølge 3 · til sidst", linjer: ["A4 Opskrifter", "A6 Fejl som JSON", "A7 Figurgenerator", "P2 + P5 Færre noder", "Finpudsning"], vis: 0}
       - {id: q1, element: pil, fra: [530, 540], til: [560, 540], bredde: 7, vis: 0}
       - {id: q2, element: pil, fra: [1040, 540], til: [1070, 540], bredde: 7, vis: 0}
+      - {id: ing, figur: ingenioer, x: 1470, y: 340, skala: 1.5, flip: true, positur: peg, udtryk: glad}
     trin:
       - tekst: "Bølge 1 fjerner det dyreste først. Når agenten ikke længere skal tage 80 skærmbilleder, falder prisen pr. explainer mest."
       - tekst: "Bølge 2 løfter kvaliteten. Placering med ord og et katalog som data betyder færre fejl og mindre gætteri."
+        ing: {positur: tael}
         w2: {vis: 1}
         q1: {vis: 1}
       - tekst: "Bølge 3 er finpudsning: opskrifter, maskinlæsbare fejl og en figurgenerator. Hver ting tester vi som før, med 100 % dækning."
+        ing: {positur: jubel, udtryk: begejstret}
         w3: {vis: 1}
         q2: {vis: 1}
       - tekst: "Hvilket område skal vi starte med?"
+        ing: {x: 960, positur: taenk, udtryk: taenksom}
         widget:
           type: quiz
           id: valg

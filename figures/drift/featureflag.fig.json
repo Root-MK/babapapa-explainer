@@ -1,0 +1,80 @@
+{
+ "navn": "featureflag",
+ "kategori": "drift",
+ "rig": "ingen",
+ "beskrivelse": "Feature flag: flag på en stang med en kontakt i foden. Slå en funktion til og fra uden at udrulle igen.",
+ "description_en": "Feature flag: a flag on a pole with a switch in its base. Turn a feature on and off without deploying again.",
+ "hoejde": 140,
+ "ankre": {
+  "top": [
+   0,
+   -140
+  ],
+  "venstre": [
+   -50.0,
+   -70.0
+  ],
+  "hoejre": [
+   50.0,
+   -70.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -4,
+    -140,
+    6,
+    116,
+    3
+   ],
+   "c": "metal2"
+  },
+  {
+   "poly": [
+    2,
+    -138,
+    56,
+    -122,
+    2,
+    -104
+   ],
+   "c": "data4"
+  },
+  {
+   "rect": [
+    -40,
+    -26,
+    80,
+    24,
+    12
+   ],
+   "c": "skaerm"
+  },
+  {
+   "circle": [
+    18,
+    -14,
+    9
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    -26,
+    -18,
+    26,
+    8,
+    4
+   ],
+   "c": "metal",
+   "ns": true,
+   "o": 0.6
+  }
+ ]
+}

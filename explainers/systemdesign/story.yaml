@@ -1,0 +1,238 @@
+# Systemdesign med IT-figurerne: en webshop fra klik til database, kø, hemmeligheder og drift.
+maalgruppe: fagfolk
+tema: software
+titel: Hvad sker der, når du trykker "Køb"?
+undertitel: En webshop i skyen, lag for lag. Fra DNS og Front Door gennem netværk, containere, cache og database til kø, hemmeligheder og udrulning.
+intro: Mia køber et par sko. På et halvt sekund går hendes klik gennem et dusin tjenester. Vi følger det og ser, hvorfor hver del er der.
+afslutning: "**Kort fortalt:** Kanten (Front Door og WAF) beskytter, netværket isolerer, containere skalerer, cachen aflaster databasen, køen afkobler det langsomme, og identitet og Key Vault holder hemmelighederne ude af koden. Pipeline og overvågning gør, at det kan ændres sikkert."
+kilder: ["Azure Well-Architected Framework", "The Twelve-Factor App"]
+variabler: {brugere: 2000, hitrate: 90}
+beregn:
+  db_kald: brugere * (1 - hitrate / 100)
+  containere: max(2, ceil(brugere / 800))
+
+scener:
+  - id: klik
+    titel: 1 · Et klik og et navn
+    baggrund: flad
+    tekstplads: top
+    figurer:
+      - {id: mia, figur: person2, x: 170, y: 740, skala: 1.5}
+      - {id: web, figur: browser, x: 460, y: 640, skala: 1.3}
+      - {id: dns, figur: dns, x: 860, y: 700, skala: 1.1, alpha: 0}
+      - {id: net, figur: internetsky, x: 1330, y: 560, skala: 1.3, alpha: 0}
+      - {id: slaa, element: flow, punkter: [web.hoejre, {ved: dns, dy: -150}], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: ud, element: flow, punkter: [{ved: dns, dy: -150}, net.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: pakke, figur: besked, x: 560, y: 520, skala: 0.8, alpha: 0}
+    trin:
+      - tekst: Mia trykker **Køb** i browseren. Før noget kan sendes, skal browseren vide, hvilken IP-adresse shop.dk har.
+        mia: {positur: peg, udtryk: glad, siger: "Køb!"}
+        web: {effekt: pulser}
+      - tekst: DNS slår navnet op og svarer med en adresse. Svaret caches i minutter, så næste opslag er gratis.
+        dns: {alpha: 1, ind: op, blid: spring}
+        slaa: {flyd: 1, vis: 1}
+        mia: {siger: null, positur: hvile}
+        web: {effekt: ingen}
+      - tekst: Requesten pakkes i TLS og sendes ud på internettet. Det er ikke dit netværk, så alt herfra er krypteret.
+        net: {alpha: 1, ind: hoejre}
+        ud: {flyd: 1, vis: 1}
+        pakke: {alpha: 1, x: 1150, y: 470}
+
+  - id: kant
+    titel: 2 · Kanten tager imod
+    baggrund: flad
+    ind: panorer
+    tekstplads: top
+    figurer:
+      - {id: net, figur: internetsky, x: 220, y: 560, skala: 1.1}
+      - {id: fd, figur: frontdoor, x: 720, y: 740, skala: 1.3}
+      - {id: waf, figur: waf, x: 1060, y: 700, skala: 1.1, alpha: 0}
+      - {id: cdn, figur: cdn, x: 720, y: 300, skala: 0.9, alpha: 0}
+      - {id: ind, element: flow, punkter: [net.hoejre, fd.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: videre, element: flow, punkter: [fd.hoejre, waf.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: bug, figur: bug, x: 1400, y: 690, skala: 0.9, flip: true, alpha: 0}
+      - {id: stop, element: ring, ved: waf, r: 90, vis: 0, farve: data1, etiket: blokeret}
+    trin:
+      - tekst: Front Door står i over hundrede byer. Mia rammer den nærmeste, og TLS afsluttes tæt på hende, så hver rundtur bliver kort.
+        ind: {flyd: 1, vis: 1}
+        fd: {effekt: pulser}
+      - tekst: Billeder og CSS kommer direkte fra CDN-cachen ved kanten. Kun selve købet skal helt hjem til regionen.
+        cdn: {alpha: 1, ind: skala, blid: spring}
+        fd: {effekt: ingen}
+      - tekst: Foran appen sidder en WAF. Den kender angrebsmønstre som SQL-injection og stopper dem, før de rammer din kode.
+        waf: {alpha: 1, ind: op}
+        videre: {flyd: 1, vis: 1}
+        bug: {alpha: 1, ind: hoejre, udtryk: sur}
+        stop: {vis: 1}
+        cdn: {alpha: 0}
+        kamera: {x: 1000, y: 520, zoom: 1.3}
+
+  - id: netvaerk
+    titel: 3 · Inde i netværket
+    baggrund: flad
+    ind: zoom
+    tekstplads: top
+    figurer:
+      - {id: vnet, element: zone, x: 860, y: 560, w: 1360, h: 560, titel: "VNet · Vesteuropa", farve: kemi, vis: 0}
+      - {id: app, element: zone, x: 640, y: 590, w: 620, h: 440, titel: "subnet: app", farve: data4, vis: 0}
+      - {id: data, element: zone, x: 1250, y: 590, w: 480, h: 440, titel: "subnet: data", farve: atomNa, vis: 0}
+      - {id: lb, figur: loadbalancer, x: 140, y: 600, skala: 1.1}
+      - {id: c, figur: container, x: 560, y: 470, skala: 0.85, gentag: {antal: 3, dy: 130, forskyd: 0.15}, alpha: 0}
+      - {id: til0, element: flow, punkter: [lb.ud1, c0.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: til1, element: flow, punkter: [lb.ud2, c1.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: til2, element: flow, punkter: [lb.ud3, c2.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: cache, figur: cache, x: 1130, y: 560, skala: 1.1, alpha: 0}
+      - {id: db, figur: database, x: 1360, y: 760, skala: 1.1, alpha: 0}
+      - {id: hent, element: flow, punkter: [c1.hoejre, cache.venstre], rute: vandret, form: prik, flyd: 0, vis: 0}
+      - {id: miss, element: flow, punkter: [cache.hoejre, db.top], rute: vandret, form: prik, flyd: 0, vis: 0}
+      - {id: tal, element: taeller, x: 1250, y: 200, vaerdi: "=db_kald", enhed: kald/s, etiket: "rammer databasen", vis: 0, str: 40}
+    trin:
+      - tekst: Trafikken lander i et virtuelt netværk. Kun load balanceren har en offentlig adresse. Alt bag den er privat.
+        vnet: {vis: 1}
+        app: {vis: 1}
+        data: {vis: 1}
+      - tekst: "Appen kører som ens containere. Load balanceren fordeler kaldene, og ved {fmt(brugere)} brugere skal der {containere} til."
+        c*: {alpha: 1, ind: venstre}
+        til0: {flyd: 1, vis: 1}
+        til1: {flyd: 1, vis: 1}
+        til2: {flyd: 1, vis: 1}
+        widget: {type: skyder, var: brugere, min: 200, max: 8000, trin: 200, etiket: "Samtidige brugere"}
+      - tekst: "Containerne gemmer intet selv. Kurve og sessioner ligger i cachen, så en hvilken som helst container kan tage næste kald."
+        cache: {alpha: 1, ind: skala, blid: spring}
+        hent: {flyd: 1, vis: 1}
+        c1: {udtryk: begejstret}
+      - tekst: "Kun cache-miss rammer databasen. Ved {hitrate} % hitrate er det {fmt(db_kald)} kald i sekundet i stedet for {fmt(brugere)}."
+        db: {alpha: 1, ind: op}
+        miss: {flyd: 1, vis: 1}
+        tal: {vis: 1}
+        cache: {udtryk: glad}
+        widget: {type: skyder, var: hitrate, min: 0, max: 99, etiket: "Cache-hitrate", enhed: "%"}
+
+  - id: koe
+    titel: 4 · Det langsomme i en kø
+    baggrund: flad
+    ind: panorer
+    tekstplads: top
+    figurer:
+      - {id: c, figur: container, x: 200, y: 640, skala: 1}
+      - {id: q, figur: koe, x: 640, y: 620, skala: 1.2}
+      - {id: fn, figur: funktion, x: 1060, y: 640, skala: 1.1, alpha: 0}
+      - {id: blob, figur: lager, x: 1400, y: 520, skala: 0.9, alpha: 0}
+      - {id: mail, figur: besked, x: 1400, y: 760, skala: 1, alpha: 0}
+      - {id: put, element: flow, punkter: [c.hoejre, q.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: tag, element: flow, punkter: [q.hoejre, fn.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: pdf, element: flow, punkter: [fn.hoejre, blob.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: send, element: flow, punkter: [fn.hoejre, mail.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+    trin:
+      - tekst: Ordren er gemt, og Mia får svar med det samme. Faktura og mail er langsomme, så de lægges i en kø i stedet for at vente på dem.
+        put: {flyd: 1, vis: 1}
+        c: {udtryk: glad}
+      - tekst: En serverless-funktion vågner, når der ligger noget i køen. Ingen beskeder, ingen regning.
+        fn: {alpha: 1, ind: skala, blid: spring}
+        tag: {flyd: 1, vis: 1}
+      - tekst: Funktionen laver fakturaen som PDF i blob storage og sender mailen. Fejler mailserveren, bliver beskeden i køen og prøves igen.
+        blob: {alpha: 1, ind: op}
+        mail: {alpha: 1, ind: hoejre}
+        pdf: {flyd: 1, vis: 1}
+        send: {flyd: 1, vis: 1}
+        fn: {udtryk: begejstret}
+
+  - id: hemmeligt
+    titel: 5 · Hemmeligheder uden for koden
+    baggrund: flad
+    ind: fade
+    tekstplads: top
+    figurer:
+      - {id: c, figur: container, x: 280, y: 640, skala: 1.1}
+      - {id: id, figur: identitet, x: 700, y: 520, skala: 1.1, alpha: 0}
+      - {id: tok, figur: token, x: 700, y: 760, skala: 1, alpha: 0}
+      - {id: kv, figur: noegleboks, x: 1150, y: 680, skala: 1.3}
+      - {id: db, figur: database, x: 1440, y: 680, skala: 0.9}
+      - {id: spoerg, element: pil, fra: {ved: c.hoejre, dy: -20}, til: id.venstre, bue: 30, vis: 0}
+      - {id: hent, element: pil, fra: tok.hoejre, til: kv.venstre, bue: -20, vis: 0}
+      - {id: cfg, element: kode, x: 700, y: 260, w: 640, str: 22, titel: appsettings.json, vis: 0, linjer: ["{{", "  \"Db\": \"Server=...;Password=hemmelig\"", "}}"], fremhaev: [1]}
+    trin:
+      - tekst: Den klassiske fejl er en adgangskode i konfigurationen. Så ligger den i Git, i hvert image og i hver log.
+        cfg: {vis: 1}
+        c: {udtryk: bekymret}
+      - tekst: I stedet får containeren en managed identity. Den beviser, hvem den er, og får et kortlivet token. Ingen kode at lække.
+        cfg: {linjer: ["{{", "  \"Db\": \"@KeyVault(db-forbindelse)\"", "}}"], fremhaev: [1]}
+        id: {alpha: 1, ind: op}
+        tok: {alpha: 1, ind: venstre, forsinkelse: 0.3}
+        spoerg: {vis: 1}
+        c: {udtryk: glad}
+      - tekst: Med tokenet henter den hemmeligheden i Key Vault, som logger hvert opslag og kan rotere nøglen uden en ny udrulning.
+        hent: {vis: 1}
+        kv: {positur: arbejd}
+
+  - id: drift
+    titel: 6 · Fra kode til drift
+    baggrund: flad
+    ind: panorer
+    tekstplads: top
+    figurer:
+      - {id: dev, figur: ingenioer, x: 120, y: 760, skala: 1.2}
+      - {id: git, figur: git, x: 330, y: 700, skala: 0.9}
+      - {id: pipe, figur: pipeline, x: 720, y: 700, skala: 1.2}
+      - {id: pk, figur: pakke, x: 1060, y: 700, skala: 0.9, alpha: 0}
+      - {id: k8s, figur: klynge, x: 1390, y: 700, skala: 0.9}
+      - {id: push, element: flow, punkter: [git.hoejre, pipe.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: ud, element: flow, punkter: [pipe.hoejre, k8s.venstre], rute: vandret, form: pakke, flyd: 0, vis: 0}
+      - {id: bug, figur: bug, x: 720, y: 560, skala: 0.7, alpha: 0}
+      - {id: mon, figur: dashboard, x: 1100, y: 380, skala: 0.9, alpha: 0}
+      - {id: bel, figur: alarm, x: 1330, y: 300, skala: 0.7, alpha: 0}
+    trin:
+      - tekst: En udvikler merger en rettelse. Pipelinen bygger, kører testene og laver et image med et entydigt versionsnummer.
+        push: {flyd: 1, vis: 1}
+        pipe: {positur: koer}
+        dev: {positur: peg, udtryk: glad}
+      - tekst: En test fanger en fejl, før den når kunderne. Pipelinen stopper, og intet bliver udrullet.
+        bug: {alpha: 1, ind: op, udtryk: overrasket, effekt: ryst}
+        pipe: {positur: stille}
+        dev: {positur: taenk, udtryk: taenksom}
+      - tekst: Rettet og grøn. Det nye image rulles ud lidt ad gangen, mens overvågningen holder øje med fejlrate og svartid.
+        bug: {alpha: 0, ud: ned}
+        pipe: {positur: koer}
+        pk: {alpha: 1, ind: skala}
+        ud: {flyd: 1, vis: 1}
+        mon: {alpha: 1, ind: op}
+        dev: {positur: jubel, udtryk: glad}
+      - tekst: Stiger fejlraten, går alarmen, og udrulningen rulles tilbage af sig selv. Ingen skal vågne klokken tre om natten for at gøre det.
+        bel: {alpha: 1, ind: skala, effekt: ryst}
+        dev: {positur: skuldertraek, udtryk: neutral}
+
+  - id: review
+    titel: 7 · Review-tjekliste
+    baggrund: flad
+    ind: fade
+    tekstplads: top
+    figurer:
+      - {id: ing, figur: ingenioer, x: 170, y: 860, skala: 1.1}
+      - id: tjek
+        element: tabel
+        x: 920
+        y: 580
+        w: 1040
+        str: 22
+        vis: 0
+        kolonner: [Egenskab, Her, Spørg i review]
+        raekker:
+          - [Tilgængelighed, Flere containere + zoner, "Hvad sker der, når én dør?"]
+          - [Sikkerhed, WAF + managed identity, Hvor ligger hemmelighederne?]
+          - [Skalering, "{containere} containere", Er appen stateless?]
+          - [Afkobling, Kø + funktion, Hvad hvis mailen fejler?]
+          - [Drift, Pipeline + alarmer, Kan vi rulle tilbage?]
+    trin:
+      - tekst: Et arkitektur-review handler om de samme spørgsmål hver gang. Tabellen er et godt sted at starte.
+        tjek: {vis: 1}
+        ing: {positur: forklar, udtryk: taenksom}
+      - tekst: Et sidste spørgsmål. Hvor skal indkøbskurven ligge, så alle containere kan læse den?
+        ing: {positur: taenk}
+        widget:
+          type: quiz
+          id: kurv
+          spoergsmaal: Hvor skal kurven ligge?
+          svar: ["I containerens hukommelse", "I den fælles cache", "I en fil på containerens disk"]
+          rigtigt: 2
+          forklaring: I den fælles cache. Containere kommer og går, så de må ikke selv gemme noget, andre skal bruge bagefter.
+          reaktion: {figur: ing, rigtig: jubel, forkert: skuldertraek}

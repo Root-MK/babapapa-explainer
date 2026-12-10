@@ -1,0 +1,91 @@
+# The English twin of demo-mini: only English keys and names.
+language: en
+audience: adults
+theme: farming
+title: Meet Bo
+subtitle: A small test of the engine with two scenes.
+intro: Bo is a farmer. Here you see how figures, bubbles and the camera work together.
+variables:
+  cows: 3
+compute:
+  milk: cows * 28.5
+
+scenes:
+  - id: hello
+    title: Hello
+    background: field
+    figures:
+      - id: bo
+        figure: farmer
+        x: 520
+      - id: cow
+        figure: cow
+        x: 1500
+        flip: true
+      - id: tractor
+        figure: tractor
+        x: 1150
+        scale: 1.3
+    steps:
+      - text: This is **Bo**. He has a field, a cow and a tractor.
+        bo: {pose: wave, says: "Hello there!"}
+      - text: The cow walks onto the field.
+        cow: {x: 900, pose: walk, enter: right}
+        bo: {pose: point, expression: excited}
+      - text: Bo looks up. What is up there?
+        cow: {pose: graze}
+        bo: {pose: look_up, expression: surprised, says: "What is that?"}
+        camera: {y: -1400, zoom: 0.8}
+      - text: Far up in space, high above the clouds.
+        camera: {y: -3200, zoom: 1}
+
+  - id: milk
+    title: Milk
+    background: cowshed
+    caption: top
+    figures:
+      - id: bo
+        figure: farmer
+        x: 400
+        pose: explain
+      - id: count
+        element: counter
+        x: 1100
+        y: 440
+        value: "=milk"
+        decimals: 1
+        unit: litres
+        label: milk per day
+      - id: bars
+        element: bars
+        x: 1100
+        y: 840
+        w: 420
+        h: 250
+        max: 300
+        show: 0
+        data:
+          - {label: "Now", value: "=milk", color: data5}
+          - {label: "Goal", value: 285, color: data2}
+    steps:
+      - text: "Bo's cows give {fmt(milk, 1)} litres a day. Drag the slider."
+        widget:
+          type: slider
+          var: cows
+          min: 1
+          max: 10
+          label: Number of cows
+          unit: cows
+      - text: Here is how far Bo is from his goal.
+        bars: {show: 1}
+        bo: {pose: count, expression: thoughtful}
+      - text: Quick question.
+        bo: {pose: shrug}
+        widget:
+          type: quiz
+          id: q1
+          question: How much milk does one cow give here?
+          answers: ["About 10 litres", "About 28.5 litres", "About 100 litres"]
+          correct: 2
+          explanation: "The story computes 28.5 litres per cow."
+          reaction: {figure: bo, correct: excited, wrong: worried}

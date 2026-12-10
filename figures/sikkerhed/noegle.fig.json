@@ -1,0 +1,75 @@
+{
+ "navn": "noegle",
+ "kategori": "sikkerhed",
+ "rig": "ingen",
+ "beskrivelse": "Nøgle: API-nøgle, adgangsnøgle, hemmelighed eller krypteringsnøgle.",
+ "description_en": "Key: an API key, access key, secret or encryption key.",
+ "hoejde": 56,
+ "ankre": {
+  "top": [
+   0,
+   -56
+  ],
+  "venstre": [
+   -62.0,
+   -28.0
+  ],
+  "hoejre": [
+   62.0,
+   -28.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "circle": [
+    -40,
+    -28,
+    22
+   ],
+   "c": "data3"
+  },
+  {
+   "circle": [
+    -40,
+    -28,
+    9
+   ],
+   "c": "panel",
+   "ns": true
+  },
+  {
+   "rect": [
+    -22,
+    -34,
+    82,
+    12,
+    4
+   ],
+   "c": "data3"
+  },
+  {
+   "rect": [
+    36,
+    -24,
+    10,
+    18,
+    2
+   ],
+   "c": "data3"
+  },
+  {
+   "rect": [
+    50,
+    -24,
+    10,
+    13,
+    2
+   ],
+   "c": "data3"
+  }
+ ]
+}

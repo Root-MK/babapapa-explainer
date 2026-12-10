@@ -1,0 +1,67 @@
+{
+ "navn": "laas",
+ "kategori": "sikkerhed",
+ "rig": "ingen",
+ "beskrivelse": "Hængelås: kryptering, TLS/HTTPS, låst adgang.",
+ "description_en": "Padlock: encryption, TLS/HTTPS, locked access.",
+ "hoejde": 112,
+ "ankre": {
+  "top": [
+   0,
+   -112
+  ],
+  "venstre": [
+   -45.0,
+   -56.0
+  ],
+  "hoejre": [
+   45.0,
+   -56.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "path": "M-26,-62 L-26,-82 A26,26 0 0 1 26,-82 L26,-62",
+   "c": "metal2",
+   "kontur": 11,
+   "ns": true
+  },
+  {
+   "rect": [
+    -42,
+    -66,
+    84,
+    64,
+    12
+   ],
+   "c": "data3"
+  },
+  {
+   "circle": [
+    0,
+    -40,
+    9
+   ],
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "poly": [
+    -5,
+    -38,
+    5,
+    -38,
+    7,
+    -16,
+    -7,
+    -16
+   ],
+   "c": "skaerm",
+   "ns": true
+  }
+ ]
+}

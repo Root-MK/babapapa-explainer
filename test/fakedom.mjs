@@ -123,6 +123,7 @@ export function makeEnv({ reduced = false, storage = true, vh = 900 } = {}) {
   };
   const app = new Node('div', 'html', doc);
   doc.els.app = app;
+  doc.documentElement = new Node('html', 'html', doc);
   const store = {};
   const win = {
     innerHeight: vh,

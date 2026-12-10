@@ -1,0 +1,179 @@
+{
+ "navn": "bog",
+ "kategori": "drift",
+ "rig": "ingen",
+ "beskrivelse": "Dokumentation, runbook eller wiki: åben bog med tekst og et bogmærke.",
+ "description_en": "Documentation, runbook or wiki: an open book with text and a bookmark.",
+ "hoejde": 110,
+ "ankre": {
+  "top": [
+   0,
+   -110
+  ],
+  "venstre": [
+   -65.0,
+   -55.0
+  ],
+  "hoejre": [
+   65.0,
+   -55.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "path": "M-64,-96 Q-32,-110 0,-96 L0,-6 Q-32,-20 -64,-6 Z",
+   "c": "jakke"
+  },
+  {
+   "path": "M64,-96 Q32,-110 0,-96 L0,-6 Q32,-20 64,-6 Z",
+   "c": "jakke"
+  },
+  {
+   "path": "M-58,-98 Q-30,-108 -2,-96 L-2,-12 Q-30,-22 -58,-12 Z",
+   "c": "panel"
+  },
+  {
+   "path": "M58,-98 Q30,-108 2,-96 L2,-12 Q30,-22 58,-12 Z",
+   "c": "hvid"
+  },
+  {
+   "poly": [
+    34,
+    -102,
+    46,
+    -102,
+    46,
+    -72,
+    40,
+    -78,
+    34,
+    -72
+   ],
+   "c": "data1"
+  },
+  {
+   "rect": [
+    -50,
+    -84,
+    40,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    -50,
+    -70,
+    40,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    -50,
+    -56,
+    40,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    -50,
+    -42,
+    40,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    -50,
+    -28,
+    40,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    10,
+    -84,
+    36,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    10,
+    -70,
+    24,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    10,
+    -56,
+    36,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    10,
+    -42,
+    24,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    10,
+    -28,
+    36,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.6
+  }
+ ]
+}

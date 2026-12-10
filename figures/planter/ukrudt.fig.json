@@ -3,6 +3,7 @@
  "kategori": "planter",
  "rig": "plante",
  "beskrivelse": "Bredbladet ukrudt (fx agertidsel) med lilla blomst. Skal bekæmpes.",
+ "description_en": "Broad-leaved weed (such as creeping thistle) with a purple flower. Must be controlled.",
  "hoejde": 70,
  "ankre": {
   "top": [

@@ -3,6 +3,7 @@
   "kategori": "maskiner",
   "rig": "maskine",
   "beskrivelse": "Bugseret kalkspreder (centrifugalspreder) med tragt fuld af hvid kalk og to spredeskiver bagpå (rotor og rotor2 snurrer i positur arbejd). Stil den bag traktoren (x - 180); skiverne sidder ved x -79, y -34.",
+  "description_en": "Towed lime spreader (spinner spreader) with a hopper full of white lime and two spinning discs at the back (rotor and rotor2 spin in pose work). Put it behind the tractor (x - 180); the discs are at x -79, y -34.",
   "hoejde": 130,
   "ankre": {
     "top": [-5, -130],

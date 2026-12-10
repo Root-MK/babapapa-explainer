@@ -110,3 +110,17 @@ test('fejl i struktur', () => {
   const e = new YamlError('x', 2);
   assert.equal(e.line, 2);
 });
+
+test('flow-værdier over flere linjer', () => {
+  const doc = parseYaml(`a: {x: 1,
+  y: [2,
+     3], z: "}{ ]['"}
+b:
+  - {id: k,
+     tekst: 'a, b'}
+  - [1, 2]
+c: 3`);
+  assert.deepEqual(doc, { a: { x: 1, y: [2, 3], z: "}{ ][\'" }, b: [{ id: 'k', tekst: 'a, b' }, [1, 2]], c: 3 });
+  // Mangler afslutningen helt, siger fejlen det.
+  assert.throws(() => parseYaml('a: {x: 1,\n  y: 2'), /Mangler "}"/);
+});

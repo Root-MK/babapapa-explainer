@@ -30,6 +30,27 @@ export function quadPts(a, b, bend, n = 24) {
   return out;
 }
 
+// rute: lige (som skrevet), vinkel (vandret-lodret-vandret, eller lodret-vandret-lodret når
+// stykket er mest lodret) eller bue (blød bue på hvert stykke). Bruges af pil, sti og flow.
+// vinkel: først lodret, så vandret (godt fra en figurs top eller bund, fx "bat.plus").
+// vandret: først vandret, så lodret (godt fra en side, fx "chip.venstre"). bue: blød bue på hvert stykke.
+export const RUTER = ['lige', 'vinkel', 'vandret', 'bue'];
+export function routePts(pts, rute) {
+  if (!RUTER.includes(rute) || rute === 'lige') return pts;
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1];
+    const [bx, by] = pts[i];
+    if (rute === 'bue') out.push(...quadPts(pts[i - 1], pts[i], Math.hypot(bx - ax, by - ay) * 0.2, 12).slice(1));
+    else {
+      if (ax !== bx && ay !== by) out.push(rute === 'vinkel' ? [ax, by] : [bx, ay]);
+      out.push(pts[i]);
+    }
+  }
+  return out;
+}
+const ruteTjek = (p) => (p.rute === undefined || RUTER.includes(p.rute) ? [] : [`rute skal være ${RUTER.join(', ')} (fik "${p.rute}").${hint(p.rute, RUTER)}`]);
+
 // Afkort en polyline til en brøkdel af dens længde.
 export function truncate(pts, frac) {
   if (frac >= 1) return pts;
@@ -93,6 +114,7 @@ const tekst = {
 const boks = {
   beskrivelse: 'Kort/panel med titel og linjer. Midten ligger i (x, y).',
   params: { w: 360, h: 180, titel: '', linjer: [], farve: 'panel', kant: 'panel2', tekstfarve: 'tekst', str: 26, vis: 1 },
+  ankre: (p) => ({ top: [0, -p.h / 2], bund: [0, p.h / 2], venstre: [-p.w / 2, 0], hoejre: [p.w / 2, 0] }),
   render(p, skin, pre) {
     const top = -p.h / 2;
     return h(
@@ -125,8 +147,9 @@ const boks = {
 };
 
 const pil = {
-  beskrivelse: 'Buet pil fra et punkt til et andet. fra og til er verdenskoordinater (x og y er 0, så pilen kan flyttes samlet). bue = hvor meget den bøjer. vis tegner den frem.',
-  params: { x: 0, y: 0, fra: [0, 0], til: [200, 0], bue: 0, vis: 1, farve: 'pil', bredde: 7, stiplet: false, hoved: true },
+  beskrivelse: 'Buet pil fra et punkt til et andet. fra og til er verdenskoordinater (x og y er 0, så pilen kan flyttes samlet) eller henvisninger som "bat.plus". bue = hvor meget den bøjer. rute: vinkel (lodret, så vandret) eller vandret (vandret, så lodret) tegner den med et ret knæk. vis tegner den frem.',
+  params: { x: 0, y: 0, fra: [0, 0], til: [200, 0], bue: 0, rute: 'lige', vis: 1, farve: 'pil', bredde: 7, stiplet: false, hoved: true },
+  tjek: ruteTjek,
   render: (p, skin, pre) =>
     h(
       'g',
@@ -135,7 +158,7 @@ const pil = {
       p.hoved ? h('polygon', { ref: `${pre}h`, fill: color(skin, p.farve) }) : null
     ),
   update(refs, p, t, ctx) {
-    const pts = truncate(quadPts(p.fra, p.til, p.bue), clamp(p.vis));
+    const pts = truncate(p.rute === 'vinkel' || p.rute === 'vandret' ? routePts([p.fra, p.til], p.rute) : quadPts(p.fra, p.til, p.rute === 'bue' && !p.bue ? Math.hypot(p.til[0] - p.fra[0], p.til[1] - p.fra[1]) * 0.2 : p.bue), clamp(p.vis));
     setA(refs[`${ctx.pre}p`], 'd', pathD(pts));
     // Ved vis 0 er stien ét punkt, som den runde stregende ellers tegner som en prik.
     setA(refs[`${ctx.pre}p`], 'opacity', p.vis > 0.02 ? 1 : 0);
@@ -149,11 +172,12 @@ const pil = {
 };
 
 const sti = {
-  beskrivelse: 'Stiplet rute gennem punkter (verdenskoordinater, x og y er 0), fx en drones flyverute. vis tegner den frem.',
-  params: { x: 0, y: 0, punkter: [[0, 0], [200, 0]], vis: 1, farve: 'pil', bredde: 5, stiplet: true },
+  beskrivelse: 'Stiplet rute gennem punkter (verdenskoordinater, x og y er 0, eller henvisninger som "bat.plus"), fx en drones flyverute. rute: lige, vinkel (lodret først), vandret (vandret først) eller bue. vis tegner den frem.',
+  params: { x: 0, y: 0, punkter: [[0, 0], [200, 0]], rute: 'lige', vis: 1, farve: 'pil', bredde: 5, stiplet: true },
+  tjek: ruteTjek,
   render: (p, skin, pre) => h('path', { ref: `${pre}p`, fill: 'none', stroke: color(skin, p.farve), 'stroke-width': p.bredde, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': p.stiplet ? `${p.bredde * 2} ${p.bredde * 2}` : undefined }),
   update(refs, p, t, ctx) {
-    setA(refs[`${ctx.pre}p`], 'd', pathD(truncate(p.punkter, clamp(p.vis))));
+    setA(refs[`${ctx.pre}p`], 'd', pathD(truncate(routePts(p.punkter, p.rute), clamp(p.vis))));
     setA(refs[`${ctx.pre}p`], 'opacity', p.vis > 0.02 ? 1 : 0);
   },
 };
@@ -170,38 +194,66 @@ const taeller = {
   },
 };
 
+// Forklaring (legende) til diagrammer med flere serier: farvet prik og navn på række.
+const legend = (serier, skin, x0, y, str) => {
+  let x = x0;
+  return serier.map((se, j) => {
+    const g = h('g', null, h('rect', { x, y: y - str * 0.75, width: str * 0.9, height: str * 0.9, rx: 5, ...paint(skin, se.farve || `data${(j % 5) + 1}`) }), txt(x + str * 1.2, y, str * 0.9, color(skin, 'tekst'), se.navn || '', { 'text-anchor': 'start', 'font-family': 'var(--tekst)' }));
+    x += str * 1.6 + String(se.navn || '').length * str * 0.55;
+    return g;
+  });
+};
+
 const soejler = {
-  beskrivelse: 'Søjlediagram. data: [{etiket, vaerdi, farve}]. Bunden ligger ved y = 0.',
-  params: { data: [], max: 100, w: 520, h: 300, enhed: '', decimaler: 0, vis: 1 },
+  beskrivelse: 'Søjlediagram. data: [{etiket, vaerdi, farve}]. Med flere serier: serier: [{navn, farve}] og data: [{etiket, vaerdier: [a, b, ...]}]; stablet: true stabler dem, ellers står de side om side. Forklaringen står over diagrammet. Bunden ligger ved y = 0.',
+  params: { data: [], serier: [], stablet: false, max: 100, w: 520, h: 300, enhed: '', decimaler: 0, vis: 1 },
+  tjek: (p) => (!p.serier.length || p.data.every((d) => Array.isArray(d.vaerdier) && d.vaerdier.length === p.serier.length) ? [] : [`soejler med ${p.serier.length} serier skal have vaerdier: [...] med ${p.serier.length} tal i hver søjle`]),
   render(p, skin, pre) {
     const n = p.data.length;
-    const bw = p.w / Math.max(1, n) * 0.62;
+    const ns = p.serier.length;
+    const slot = p.w / Math.max(1, n);
+    const bw = slot * 0.62;
+    const sub = ns && !p.stablet ? bw / ns : bw;
     const ink = color(skin, 'tekst');
     return h(
       'g',
       { ref: `${pre}g` },
       h('path', { d: `M${-p.w / 2 - 20},0 H${p.w / 2 + 20}`, stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.6 }),
       p.data.map((d, i) => {
-        const cx = -p.w / 2 + (i + 0.5) * (p.w / n);
-        return h(
-          'g',
-          null,
-          h('rect', { ref: `${pre}b${i}`, x: cx - bw / 2, width: bw, rx: 8, y: 0, height: 0, ...paint(skin, d.farve || 'data4') }),
-          txt(cx, 0, 26, ink, '', { ref: `${pre}v${i}`, 'font-weight': 700 }),
-          txt(cx, 40, 24, ink, d.etiket, { 'font-family': 'var(--tekst)' })
-        );
-      })
+        const cx = -p.w / 2 + (i + 0.5) * slot;
+        const bars = ns
+          ? p.serier.map((se, j) => h('rect', { ref: `${pre}b${i}_${j}`, x: p.stablet ? cx - bw / 2 : cx - bw / 2 + j * sub, width: sub, rx: 6, y: 0, height: 0, ...paint(skin, se.farve || `data${(j % 5) + 1}`) }))
+          : [h('rect', { ref: `${pre}b${i}`, x: cx - bw / 2, width: bw, rx: 8, y: 0, height: 0, ...paint(skin, d.farve || 'data4') })];
+        return h('g', null, bars, txt(cx, 0, 26, ink, '', { ref: `${pre}v${i}`, 'font-weight': 700 }), txt(cx, 40, 24, ink, d.etiket, { 'font-family': 'var(--tekst)' }));
+      }),
+      ns ? legend(p.serier, skin, -p.w / 2, -p.h - 50, 24) : null
     );
   },
   update(refs, p, t, ctx) {
     // Akse og etiketter toner ind i starten af vis, søjlerne vokser hele vejen.
     setA(refs[`${ctx.pre}g`], 'opacity', r2(clamp(p.vis * 4)));
+    const k = (p.h / (p.max || 1)) * clamp(p.vis);
+    const label = (v) => fmt(v, p.decimaler) + (p.enhed ? ' ' + p.enhed : '');
     p.data.forEach((d, i) => {
-      const hgt = Math.max(0, (d.vaerdi / (p.max || 1)) * p.h * clamp(p.vis));
-      setA(refs[`${ctx.pre}b${i}`], 'y', r2(-hgt));
-      setA(refs[`${ctx.pre}b${i}`], 'height', r2(hgt));
-      setA(refs[`${ctx.pre}v${i}`], 'y', r2(-hgt - 14));
-      setT(refs[`${ctx.pre}v${i}`], fmt(d.vaerdi, p.decimaler) + (p.enhed ? ' ' + p.enhed : ''));
+      let top = 0;
+      if (p.serier.length) {
+        let acc = 0;
+        p.serier.forEach((_, j) => {
+          const hgt = Math.max(0, d.vaerdier[j] * k);
+          const el = refs[`${ctx.pre}b${i}_${j}`];
+          setA(el, 'y', r2(-(p.stablet ? acc : 0) - hgt));
+          setA(el, 'height', r2(hgt));
+          acc += hgt;
+          top = p.stablet ? acc : Math.max(top, hgt);
+        });
+        setT(refs[`${ctx.pre}v${i}`], p.stablet ? label(d.vaerdier.reduce((a, b) => a + b, 0)) : '');
+      } else {
+        top = Math.max(0, d.vaerdi * k);
+        setA(refs[`${ctx.pre}b${i}`], 'y', r2(-top));
+        setA(refs[`${ctx.pre}b${i}`], 'height', r2(top));
+        setT(refs[`${ctx.pre}v${i}`], label(d.vaerdi));
+      }
+      setA(refs[`${ctx.pre}v${i}`], 'y', r2(-top - 14));
     });
   },
 };
@@ -818,23 +870,43 @@ const sproejtekort = {
 };
 
 const kurve = {
-  beskrivelse: 'Linjediagram. vaerdier: [tal...], etiketter: [tekst...]. vis tegner kurven frem. Bunden ligger ved y = 0.',
-  params: { vaerdier: [], etiketter: [], max: 100, w: 600, h: 300, farve: 'data5', vis: 1 },
+  beskrivelse: 'Linjediagram. vaerdier: [tal...] og etiketter: [tekst...] under x-aksen. Flere kurver: serier: [{navn, vaerdier, farve}] med forklaring. xakse og yakse er aksernes navne. markoer (gerne et udtryk) er en position langs x (0 = første værdi, 1 = næste, også kommatal); en prik følger den første kurve og viser værdien. vis tegner kurverne frem. Y-aksen (venstre kant) ligger ved x = 0 og bunden ved y = 0, så diagrammet går fra x til x + w (søjler er derimod centreret om x).',
+  params: { vaerdier: [], etiketter: [], serier: [], max: 100, w: 600, h: 300, farve: 'data5', xakse: '', yakse: '', markoer: null, decimaler: 0, enhed: '', vis: 1 },
+  tjek: (p) => (p.serier.every((se) => se && Array.isArray(se.vaerdier)) ? [] : ['kurve.serier skal være en liste som [{navn: "A", vaerdier: [1, 2, 3]}]']),
   render(p, skin, pre) {
     const ink = color(skin, 'tekst');
-    const n = p.vaerdier.length;
+    const lines = p.serier.length ? p.serier : [{ vaerdier: p.vaerdier, farve: p.farve }];
+    const n = lines[0].vaerdier.length;
     return h(
       'g',
-      null,
+      { ref: `${pre}g` },
       h('path', { d: `M0,${-p.h} V0 H${p.w}`, fill: 'none', stroke: ink, 'stroke-width': 3, opacity: 0.6 }),
-      h('path', { ref: `${pre}p`, fill: 'none', stroke: color(skin, p.farve), 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
-      p.etiketter.map((e, i) => txt(r2((i / Math.max(1, n - 1)) * p.w), 38, 22, ink, e, { 'font-family': 'var(--tekst)' }))
+      lines.map((se, j) => h('path', { ref: `${pre}p${j}`, fill: 'none', stroke: color(skin, se.farve || `data${(j % 5) + 1}`), 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })),
+      p.etiketter.map((e, i) => txt(r2((i / Math.max(1, n - 1)) * p.w), 38, 22, ink, e, { 'font-family': 'var(--tekst)' })),
+      p.xakse ? txt(p.w / 2, 80, 24, ink, p.xakse, { 'font-family': 'var(--tekst)', 'font-weight': 700 }) : null,
+      p.yakse ? txt(0, 0, 24, ink, p.yakse, { transform: `translate(-40,${-p.h / 2}) rotate(-90)`, 'font-family': 'var(--tekst)', 'font-weight': 700 }) : null,
+      p.serier.length ? legend(p.serier, skin, 0, -p.h - 30, 22) : null,
+      p.markoer === null ? null : h('g', { ref: `${pre}m` }, h('circle', { r: 13, ...paint(skin, 'signal') }), txt(0, -26, 24, ink, '', { ref: `${pre}mt`, 'font-weight': 800 }))
     );
   },
   update(refs, p, t, ctx) {
-    const n = p.vaerdier.length;
-    const pts = p.vaerdier.map((v, i) => [(i / Math.max(1, n - 1)) * p.w, -(v / (p.max || 1)) * p.h]);
-    setA(refs[`${ctx.pre}p`], 'd', pathD(truncate(pts, clamp(p.vis))));
+    const lines = p.serier.length ? p.serier : [{ vaerdier: p.vaerdier }];
+    const n = lines[0].vaerdier.length;
+    const pt = (v, i) => [(i / Math.max(1, n - 1)) * p.w, -(v / (p.max || 1)) * p.h];
+    // Akser og etiketter toner ind i starten af vis, kurverne tegnes hele vejen.
+    setA(refs[`${ctx.pre}g`], 'opacity', r2(clamp(p.vis * 4)));
+    lines.forEach((se, j) => setA(refs[`${ctx.pre}p${j}`], 'd', pathD(truncate(se.vaerdier.map(pt), clamp(p.vis)))));
+    const m = refs[`${ctx.pre}m`];
+    if (m) {
+      const vs = lines[0].vaerdier;
+      const x = clamp(p.markoer, 0, Math.max(0, n - 1));
+      const i = Math.min(Math.floor(x), Math.max(0, n - 2));
+      const v = n > 1 ? vs[i] + (vs[i + 1] - vs[i]) * (x - i) : vs[0] || 0;
+      const [px, py] = pt(v, x);
+      setA(m, 'transform', `translate(${r2(px)},${r2(py)})`);
+      setA(m, 'opacity', r2(clamp(p.vis)));
+      setT(refs[`${ctx.pre}mt`], fmt(v, p.decimaler) + (p.enhed ? ' ' + p.enhed : ''));
+    }
   },
 };
 
@@ -1002,28 +1074,33 @@ function pointAt(pts, cum, d) {
   return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, Math.atan2(b[1] - a[1], b[0] - a[0])];
 }
 const flow = {
-  beskrivelse: `Noget der strømmer langs en rute: strøm i ledninger (form: elektron), vand i rør (draabe), data i kabler (pakke), varme eller blod (prik), retning (pil). Former: ${FLOW_FORMS.join(', ')}. punkter er verdenskoordinater (x og y er 0) som i sti. leder: true tegner ledningen/røret (tyk, lederfarve). fart er enheder pr. sekund (negativ = baglæns, 0 = står stille). flyd (0-1) styrer hvor stor en del af partiklerne der løber, så strømmen kan tændes og slukkes. vis tegner ledningen frem.`,
-  params: { x: 0, y: 0, punkter: [[0, 0], [400, 0]], leder: true, tyk: 16, lederfarve: 'metal2', farve: 'stroem', form: 'elektron', antal: 12, fart: 120, r: 9, flyd: 1, vis: 1 },
-  tjek: (p) => (FLOW_FORMS.includes(p.form) ? [] : [`flow kender ikke formen "${p.form}". Brug ${FLOW_FORMS.join(', ')}.${hint(p.form, FLOW_FORMS)}`]),
+  beskrivelse: `Noget der strømmer langs en rute: strøm i ledninger (form: elektron), vand i rør (draabe), data i kabler (pakke), varme eller blod (prik), retning (pil). Former: ${FLOW_FORMS.join(', ')}. punkter er verdenskoordinater (x og y er 0) som i sti, eller henvisninger som "bat.plus". rute: vinkel (lodret først) eller vandret (vandret først) trækker ledningen med rette knæk, så to punkter er nok. leder: true tegner ledningen/røret (tyk, lederfarve). fart er enheder pr. sekund (negativ = baglæns, 0 = står stille). flyd (0-1) styrer hvor stor en del af partiklerne der løber, så strømmen kan tændes og slukkes. vis tegner ledningen frem.`,
+  params: { x: 0, y: 0, punkter: [[0, 0], [400, 0]], rute: 'lige', leder: true, tyk: 16, lederfarve: 'metal2', farve: 'stroem', form: 'elektron', antal: 12, fart: 120, r: 9, flyd: 1, vis: 1 },
+  tjek: (p) => [...(FLOW_FORMS.includes(p.form) ? [] : [`flow kender ikke formen "${p.form}". Brug ${FLOW_FORMS.join(', ')}.${hint(p.form, FLOW_FORMS)}`]), ...ruteTjek(p)],
   render(p, skin, pre) {
     return h(
       'g',
       null,
-      p.leder ? h('path', { ref: `${pre}l`, d: pathD(p.punkter), fill: 'none', stroke: color(skin, p.lederfarve), 'stroke-width': p.tyk, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': '1 1' }) : null,
+      p.leder ? h('path', { ref: `${pre}l`, d: pathD(routePts(p.punkter, p.rute)), fill: 'none', stroke: color(skin, p.lederfarve), 'stroke-width': p.tyk, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': '1 1' }) : null,
       Array.from({ length: p.antal }, (_, i) => flowParticle(skin, p, i, pre))
     );
   },
   update(refs, p, t, ctx) {
-    const key = p.punkter.flat().join();
-    if (ctx.cache.key !== key) Object.assign(ctx.cache, { key, cum: polyMeasure(p.punkter) });
-    const cum = ctx.cache.cum;
+    // Punkterne kan flytte sig (henvisninger til figurer, der bevæger sig): så måles ruten igen.
+    const key = p.rute + p.punkter.flat().join();
+    if (ctx.cache.key !== key) {
+      const pts = routePts(p.punkter, p.rute);
+      Object.assign(ctx.cache, { key, pts, cum: polyMeasure(pts) });
+      if (p.leder) setA(refs[`${ctx.pre}l`], 'd', pathD(pts));
+    }
+    const { cum, pts } = ctx.cache;
     const L = cum[cum.length - 1] || 1;
     const v = clamp(p.vis);
     if (p.leder) setA(refs[`${ctx.pre}l`], 'stroke-dashoffset', r2(1 - v));
     const on = clamp(p.flyd) * p.antal;
     for (let i = 0; i < p.antal; i++) {
       const u = (((i / p.antal + (t * p.fart) / L) % 1) + 1) % 1;
-      const [x, y, a] = pointAt(p.punkter, cum, u * L);
+      const [x, y, a] = pointAt(pts, cum, u * L);
       const el = refs[`${ctx.pre}f${i}`];
       // Partikler vises kun på den del af ruten, der er tegnet, og kun så mange som flyd siger.
       const show = u <= v ? clamp(on - i) : 0;
@@ -1100,6 +1177,7 @@ const gateBody = (type) => {
 const port = {
   beskrivelse: `Logisk port med standardsymbol: type ${Object.keys(GATES).join(', ')}. a og b er indgange (0 eller 1, gerne udtryk); udgangen regnes ud. Ledninger med 1 lyser (farve), 0 er grå. Midten i (x, y); indgange i (x-80, y-20) og (x-80, y+20) (IKKE: (x-80, y)), udgang i (x+80, y) ved skala 1, så flow-ledninger kan sættes på.`,
   params: { type: 'OG', a: 0, b: 0, farve: 'stroem', etiket: true, vis: 1 },
+  ankre: (p) => (p.type === 'IKKE' ? { a: [-80, 0], ud: [80, 0] } : { a: [-80, -20], b: [-80, 20], ud: [80, 0] }),
   tjek: (p) => (GATES[p.type] ? [] : [`port kender ikke typen "${p.type}". Brug ${Object.keys(GATES).join(', ')}.${hint(p.type, Object.keys(GATES))}`]),
   render(p, skin, pre) {
     const one = p.type === 'IKKE';
@@ -1154,6 +1232,7 @@ const gloed = {
 const kontakt = {
   beskrivelse: 'Afbryder (kontakt) mellem to poler: taendt 0 = åben (armen løftet), 1 = lukket. Glider mellem trin. Polerne ligger i (x - laengde/2, y) og (x + laengde/2, y), så flow-ledninger kan sættes på; lad flyd følge taendt.',
   params: { taendt: 0, laengde: 90, farve: 'metal2', vis: 1 },
+  ankre: (p) => ({ venstre: [-p.laengde / 2, 0], hoejre: [p.laengde / 2, 0] }),
   render: (p, skin, pre) =>
     h(
       'g',
@@ -1214,4 +1293,277 @@ function latticeCells(p) {
   return cells;
 }
 
-export const ELEMENTS = { afgroede, tekst, boks, pil, sti, taeller, soejler, kurve, molekyle, reaktion, kredsloeb, regn, straale, signal, spray, ring, prikker, zonekort, sproejtekort, roedder, skala, krystal, flow, boelge, maaler, port, gloed, kontakt };
+// ---------- diagrammer: cirkel, tidslinje, sammenlign, tabel ----------
+// Sektor (eller ring-stykke) fra vinkel a0 til a1 i grader, 0 = op, med uret.
+export function arcPath(r, inner, a0, a1) {
+  const P = (rad, a) => [r2(rad * Math.sin((a * Math.PI) / 180)), r2(-rad * Math.cos((a * Math.PI) / 180))];
+  if (a1 - a0 >= 359.99) return arcPath(r, inner, a0, a0 + 180) + ' ' + arcPath(r, inner, a0 + 180, a1);
+  const big = a1 - a0 > 180 ? 1 : 0;
+  const [x0, y0] = P(r, a0);
+  const [x1, y1] = P(r, a1);
+  if (!inner) return `M0,0 L${x0},${y0} A${r},${r} 0 ${big} 1 ${x1},${y1} Z`;
+  const [x2, y2] = P(inner, a1);
+  const [x3, y3] = P(inner, a0);
+  return `M${x0},${y0} A${r},${r} 0 ${big} 1 ${x1},${y1} L${x2},${y2} A${inner},${inner} 0 ${big} 0 ${x3},${y3} Z`;
+}
+
+const dataTjek = (navn, list, key) => (Array.isArray(list) && list.every((d) => d && typeof d === 'object' && key in d) ? [] : [`${navn} skal være en liste som [{${key}: ..., ...}]`]);
+
+const cirkel = {
+  beskrivelse: 'Cirkel- eller donutdiagram for andele. data: [{etiket, vaerdi, farve}] (vaerdi kan være et udtryk). hul (0-0.8) laver en donut. enhed: "%" viser andelen i procent, ellers selve værdien med enheden. vis tegner sektorerne frem med uret. Midten i (x, y).',
+  params: { data: [], r: 180, hul: 0, enhed: '%', decimaler: 0, etiketter: true, str: 26, vis: 1 },
+  tjek: (p) => dataTjek('cirkel.data', p.data, 'vaerdi'),
+  render(p, skin, pre) {
+    const ink = color(skin, 'tekst');
+    return h(
+      'g',
+      null,
+      p.data.map((d, i) => h('path', { ref: `${pre}s${i}`, ...paint(skin, d.farve || `data${(i % 5) + 1}`) })),
+      p.etiketter ? p.data.map((d, i) => txt(0, 0, p.str, ink, '', { ref: `${pre}t${i}`, 'font-family': 'var(--tekst)', 'font-weight': 700 })) : null
+    );
+  },
+  update(refs, p, t, ctx) {
+    const total = p.data.reduce((s, d) => s + Math.max(0, d.vaerdi), 0) || 1;
+    const end = clamp(p.vis) * 360;
+    let a = 0;
+    p.data.forEach((d, i) => {
+      const span = (Math.max(0, d.vaerdi) / total) * 360;
+      const a1 = Math.min(a + span, end);
+      const el = refs[`${ctx.pre}s${i}`];
+      setA(el, 'd', a1 > a + 0.01 ? arcPath(p.r, p.r * clamp(p.hul, 0, 0.8), a, a1) : 'M0,0');
+      const lab = refs[`${ctx.pre}t${i}`];
+      if (lab) {
+        const mid = ((a + a + span) / 2) * (Math.PI / 180);
+        const rad = p.hul > 0 ? p.r * (1 + clamp(p.hul, 0, 0.8)) / 2 : p.r * 0.62;
+        setA(lab, 'x', r2(rad * Math.sin(mid)));
+        setA(lab, 'y', r2(-rad * Math.cos(mid) + p.str * 0.35));
+        setA(lab, 'opacity', end >= a + span * 0.6 && span > 12 ? 1 : 0);
+        const v = p.enhed === '%' ? `${fmt((Math.max(0, d.vaerdi) / total) * 100, p.decimaler)} %` : `${fmt(d.vaerdi, p.decimaler)}${p.enhed ? ' ' + p.enhed : ''}`;
+        setT(lab, d.etiket ? `${template(d.etiket, ctx.vars)} ${v}` : v);
+      }
+      a += span;
+    });
+  },
+};
+
+const tidslinje = {
+  beskrivelse: 'Vandret tidslinje med begivenheder: [{aar, tekst}]. Akse fra -w/2 til w/2 med midten i (x, y); fra og til er årene i enderne (standard: første og sidste begivenhed). vis tegner aksen og begivenhederne frem fra venstre. markoer: et år (gerne et udtryk), hvor en trekant står.',
+  params: { begivenheder: [], w: 1200, fra: null, til: null, markoer: null, str: 24, farve: 'pil', vis: 1 },
+  tjek: (p) => (Array.isArray(p.begivenheder) && p.begivenheder.every((b) => b && typeof b.aar === 'number') ? [] : ['tidslinje.begivenheder skal være en liste som [{aar: 1990, tekst: "..."}]']),
+  render(p, skin, pre) {
+    const ink = color(skin, 'tekst');
+    return h(
+      'g',
+      null,
+      h('path', { ref: `${pre}a`, d: `M${-p.w / 2},0 H${p.w / 2}`, stroke: ink, 'stroke-width': 5, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': '1 1', opacity: 0.7 }),
+      p.begivenheder.map((b, i) => {
+        const up = i % 2 === 0;
+        return h(
+          'g',
+          { ref: `${pre}e${i}` },
+          h('circle', { r: 11, ...paint(skin, p.farve) }),
+          h('path', { d: `M0,${up ? -14 : 14} V${up ? -50 : 50}`, stroke: ink, 'stroke-width': 2, opacity: 0.6 }),
+          txt(0, up ? -62 : 76, p.str * 1.15, ink, String(b.aar), { 'font-weight': 800 }),
+          b.tekst ? txt(0, up ? -62 - p.str * 1.3 : 76 + p.str * 1.2, p.str, ink, b.tekst, { 'font-family': 'var(--tekst)' }) : null
+        );
+      }),
+      p.markoer === null ? null : h('g', { ref: `${pre}m` }, h('polygon', { points: '-14,-34 14,-34 0,-12', ...paint(skin, 'signal') }), txt(0, -44, p.str, ink, '', { ref: `${pre}mt`, 'font-weight': 800 }))
+    );
+  },
+  update(refs, p, t, ctx) {
+    const years = p.begivenheder.map((b) => b.aar);
+    const lo = p.fra === null ? Math.min(...years) : p.fra;
+    const hi = p.til === null ? Math.max(...years) : p.til;
+    const xOf = (y) => -p.w / 2 + ((y - lo) / (hi - lo || 1)) * p.w;
+    const v = clamp(p.vis);
+    setA(refs[`${ctx.pre}a`], 'stroke-dashoffset', r2(1 - v));
+    p.begivenheder.forEach((b, i) => {
+      const x = xOf(b.aar);
+      const show = clamp(((v * p.w - (x + p.w / 2)) / p.w) * 12 + 1);
+      setA(refs[`${ctx.pre}e${i}`], 'transform', `translate(${r2(x)},0) scale(${r2(show)})`);
+    });
+    const m = refs[`${ctx.pre}m`];
+    if (m) {
+      setA(m, 'transform', `translate(${r2(xOf(p.markoer))},0)`);
+      setA(m, 'opacity', r2(v));
+      setT(refs[`${ctx.pre}mt`], String(Math.round(p.markoer)));
+    }
+  },
+};
+
+const sammenlign = {
+  beskrivelse: 'To kolonner side om side, fx før/efter eller A/B. titler: [venstre, højre], venstre og hoejre: lister af linjer (tekst med {udtryk} er ok). fremhaev: [linjenumre fra 0], som får en farvet baggrund på begge sider. vis tegner venstre side frem først og så højre. Midten i (x, y).',
+  params: { titler: ['Før', 'Efter'], venstre: [], hoejre: [], fremhaev: [], w: 900, h: 380, farver: ['data2', 'data5'], str: 26, vis: 1 },
+  tjek: (p) => (Array.isArray(p.titler) && p.titler.length === 2 && Array.isArray(p.venstre) && Array.isArray(p.hoejre) ? [] : ['sammenlign skal have titler: [a, b] og to lister venstre og hoejre']),
+  render(p, skin, pre) {
+    const ink = color(skin, 'tekst');
+    const cw = p.w / 2 - 30;
+    const side = (k, lines, x0) =>
+      h(
+        'g',
+        { ref: `${pre}${k}` },
+        h('rect', { x: x0, y: -p.h / 2, width: cw, height: p.h, rx: 24, ...paint(skin, 'panel') }),
+        h('rect', { x: x0, y: -p.h / 2, width: cw, height: 64, rx: 24, ...paint(skin, p.farver[k === 'L' ? 0 : 1]) }),
+        txt(x0 + cw / 2, -p.h / 2 + 44, p.str * 1.2, color(skin, 'hvid'), p.titler[k === 'L' ? 0 : 1], { 'font-weight': 800 }),
+        lines.map((l, i) => {
+          const y = -p.h / 2 + 100 + i * p.str * 1.7;
+          return h(
+            'g',
+            null,
+            p.fremhaev.includes(i) ? h('rect', { x: x0 + 12, y: y - p.str * 1.05, width: cw - 24, height: p.str * 1.5, rx: 10, fill: color(skin, 'sol'), opacity: 0.45 }) : null,
+            txt(x0 + cw / 2, y, p.str, ink, '', { ref: `${pre}${k}${i}`, 'font-family': 'var(--tekst)' })
+          );
+        })
+      );
+    return h('g', null, side('L', p.venstre, -p.w / 2), side('R', p.hoejre, 30), txt(0, 10, p.str * 1.4, ink, '→', { ref: `${pre}pil`, 'font-weight': 800 }));
+  },
+  update(refs, p, t, ctx) {
+    const v = clamp(p.vis);
+    setA(refs[`${ctx.pre}L`], 'opacity', r2(clamp(v * 2)));
+    setA(refs[`${ctx.pre}R`], 'opacity', r2(clamp(v * 2 - 1)));
+    setA(refs[`${ctx.pre}pil`], 'opacity', r2(clamp(v * 2 - 0.8)));
+    p.venstre.forEach((l, i) => setT(refs[`${ctx.pre}L${i}`], template(String(l), ctx.vars)));
+    p.hoejre.forEach((l, i) => setT(refs[`${ctx.pre}R${i}`], template(String(l), ctx.vars)));
+  },
+};
+
+const tabel = {
+  beskrivelse: 'Tabel med kolonner (overskrifter, også med {udtryk}) og raekker: [[celle, ...], ...]. Celler kan være tal eller tekst med {udtryk}, så de følger skydere. fremhaev: [rækkenumre fra 0]. vis viser rækkerne én efter én. Midten i (x, y).',
+  params: { kolonner: [], raekker: [], fremhaev: [], w: 760, str: 26, decimaler: 0, farve: 'panel', vis: 1 },
+  tjek: (p) => {
+    if (!(Array.isArray(p.kolonner) && Array.isArray(p.raekker) && p.raekker.every(Array.isArray))) return ['tabel skal have kolonner: [...] og raekker: [[...], [...]]'];
+    // Den klassiske YAML-fælde: et komma i en tekst uden anførselstegn bliver til en ekstra celle.
+    const i = p.kolonner.length ? p.raekker.findIndex((r) => r.length > p.kolonner.length) : -1;
+    return i < 0 ? [] : [`tabel: række ${i + 1} har ${p.raekker[i].length} celler, men der er ${p.kolonner.length} kolonner. Står der et komma i en tekst, så sæt teksten i anførselstegn.`];
+  },
+  render(p, skin, pre) {
+    const ink = color(skin, 'tekst');
+    const rh = p.str * 1.9;
+    const n = p.raekker.length + 1;
+    const top = (-n * rh) / 2;
+    const nc = Math.max(1, p.kolonner.length);
+    const cx = (j) => -p.w / 2 + (j + 0.5) * (p.w / nc);
+    return h(
+      'g',
+      { ref: `${pre}g` },
+      h('rect', { x: -p.w / 2, y: top, width: p.w, height: n * rh, rx: 18, ...paint(skin, p.farve) }),
+      h('rect', { x: -p.w / 2, y: top, width: p.w, height: rh, rx: 18, ...paint(skin, 'panel2') }),
+      p.kolonner.map((c, j) => txt(cx(j), top + rh * 0.66, p.str, ink, '', { ref: `${pre}h${j}`, 'font-weight': 800 })),
+      p.raekker.map((row, i) =>
+        h(
+          'g',
+          { ref: `${pre}r${i}` },
+          p.fremhaev.includes(i) ? h('rect', { x: -p.w / 2 + 8, y: top + (i + 1) * rh + 4, width: p.w - 16, height: rh - 8, rx: 10, fill: color(skin, 'sol'), opacity: 0.45 }) : null,
+          row.map((c, j) => txt(cx(j), top + (i + 1.66) * rh, p.str, ink, '', { ref: `${pre}c${i}_${j}`, 'font-family': 'var(--tekst)' }))
+        )
+      )
+    );
+  },
+  update(refs, p, t, ctx) {
+    const n = p.raekker.length;
+    // Rammen og overskrifterne toner ind i starten af vis, rækkerne kommer én efter én.
+    setA(refs[`${ctx.pre}g`], 'opacity', r2(clamp(p.vis * 4)));
+    p.kolonner.forEach((c, j) => setT(refs[`${ctx.pre}h${j}`], template(String(c), ctx.vars)));
+    p.raekker.forEach((row, i) => {
+      setA(refs[`${ctx.pre}r${i}`], 'opacity', r2(clamp(clamp(p.vis) * n - i)));
+      row.forEach((c, j) => setT(refs[`${ctx.pre}c${i}_${j}`], typeof c === 'number' ? fmt(c, p.decimaler) : template(String(c), ctx.vars)));
+    });
+  },
+};
+
+// ---------- systemer: zoner og kode ----------
+
+const zone = {
+  beskrivelse: 'Område eller grænse om en gruppe af figurer: VNet, subnet, region, ressourcegruppe, Kubernetes-klynge eller tillidsgrænse. Stiplet ramme med let fyld og en titel-fane øverst til venstre. Læg den først i figurer, så den ligger bagerst. Midten i (x, y); w og h kan glide mellem trin. vis toner den frem.',
+  params: { w: 600, h: 360, titel: '', farve: 'kemi', fyld: 0.12, stiplet: true, str: 24, vis: 1 },
+  ankre: (p) => ({ top: [0, -p.h / 2], bund: [0, p.h / 2], venstre: [-p.w / 2, 0], hoejre: [p.w / 2, 0] }),
+  render(p, skin, pre) {
+    const c = color(skin, p.farve);
+    return h(
+      'g',
+      { ref: `${pre}g` },
+      h('rect', { ref: `${pre}f`, rx: 26, fill: c, opacity: p.fyld }),
+      h('rect', { ref: `${pre}k`, rx: 26, fill: 'none', stroke: c, 'stroke-width': 4, 'stroke-dasharray': p.stiplet ? '16 11' : undefined }),
+      p.titel
+        ? h(
+            'g',
+            { ref: `${pre}t` },
+            h('rect', { ref: `${pre}tr`, x: 0, y: -p.str * 0.85, height: p.str * 1.7, rx: p.str * 0.85, fill: c }),
+            h('text', { ref: `${pre}tt`, x: p.str * 0.7, y: p.str * 0.36, 'font-size': p.str, 'font-weight': 700, fill: color(skin, 'panel'), 'font-family': 'var(--display)' }, '')
+          )
+        : null
+    );
+  },
+  update(refs, p, t, ctx) {
+    const [x, y] = [-p.w / 2, -p.h / 2];
+    for (const k of ['f', 'k']) {
+      const el = refs[`${ctx.pre}${k}`];
+      setA(el, 'x', r2(x));
+      setA(el, 'y', r2(y));
+      setA(el, 'width', r2(Math.max(0, p.w)));
+      setA(el, 'height', r2(Math.max(0, p.h)));
+    }
+    if (p.titel) {
+      const text = template(String(p.titel), ctx.vars);
+      setT(refs[`${ctx.pre}tt`], text);
+      // Fanen gættes ud fra antal tegn (målinger koster en omtegning).
+      setA(refs[`${ctx.pre}tr`], 'width', r2(text.length * p.str * 0.58 + p.str * 1.4));
+      setA(refs[`${ctx.pre}t`], 'transform', `translate(${r2(x + 22)},${r2(y)})`);
+    }
+    setA(refs[`${ctx.pre}g`], 'opacity', r2(clamp(p.vis)));
+  },
+};
+
+const MONO = 'ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace';
+
+const kode = {
+  beskrivelse: 'Kodevindue (editor eller terminal) med linjer, der skrives frem: konfiguration, Dockerfile, YAML, SQL, kommandoer eller logs. linjer: [tekst, ...], titel står i vinduets top (fx et filnavn). vis (0-1) skriver linjerne frem tegn for tegn. fremhaev: [linjenumre fra 0] får en lys baggrund og kan skifte mellem trin. Linjer med # eller // forrest er kommentarer. Tekst med {udtryk} udfyldes; skriv {{ og }} for krøllede parenteser. Midten i (x, y).',
+  params: { linjer: [], titel: '', w: 620, str: 24, fremhaev: [], vis: 1 },
+  tjek: (p) => (Array.isArray(p.linjer) && Array.isArray(p.fremhaev) ? [] : ['kode skal have linjer: [...] (og fremhaev: [...] som en liste af linjenumre)']),
+  ankre: (p) => {
+    const hh = kodeH(p) / 2;
+    return { top: [0, -hh], bund: [0, hh], venstre: [-p.w / 2, 0], hoejre: [p.w / 2, 0] };
+  },
+  render(p, skin, pre) {
+    const H = kodeH(p);
+    const top = -H / 2;
+    const lh = p.str * 1.5;
+    const x0 = -p.w / 2;
+    return h(
+      'g',
+      { ref: `${pre}g` },
+      h('rect', { x: x0, y: top, width: p.w, height: H, rx: 18, ...paint(skin, 'skaerm') }),
+      h('rect', { x: x0, y: top, width: p.w, height: 44, rx: 18, fill: color(skin, 'metal2') }),
+      h('rect', { x: x0, y: top + 26, width: p.w, height: 18, fill: color(skin, 'metal2') }),
+      ['data1', 'data2', 'data4'].map((c, i) => h('circle', { cx: x0 + 24 + i * 20, cy: top + 22, r: 6, fill: color(skin, c) })),
+      p.titel ? txt(0, top + 30, p.str * 0.8, color(skin, 'panel'), '', { ref: `${pre}ti`, 'font-family': MONO }) : null,
+      p.linjer.map((l, i) =>
+        h(
+          'g',
+          null,
+          h('rect', { ref: `${pre}hl${i}`, x: x0 + 10, y: top + 56 + i * lh, width: p.w - 20, height: lh, rx: 8, fill: color(skin, 'stroem'), opacity: 0 }),
+          h('text', { ref: `${pre}l${i}`, x: x0 + 26, y: top + 56 + i * lh + p.str * 1.08, 'font-size': p.str, fill: color(skin, /^\s*(#|\/\/)/.test(String(l)) ? 'metal' : 'skaerm2'), 'font-family': MONO, 'xml:space': 'preserve' }, '')
+        )
+      )
+    );
+  },
+  update(refs, p, t, ctx) {
+    const n = p.linjer.length;
+    setA(refs[`${ctx.pre}g`], 'opacity', r2(clamp(p.vis * 5)));
+    if (p.titel) setT(refs[`${ctx.pre}ti`], template(String(p.titel), ctx.vars));
+    // Linjerne skrives frem tegn for tegn, én efter én.
+    p.linjer.forEach((l, i) => {
+      // SVG slår mellemrum sammen, så indrykning laves med hårde mellemrum.
+      const text = template(String(l), ctx.vars).replace(/^ +/, (m) => ' '.repeat(m.length));
+      const part = clamp(clamp(p.vis) * n - i);
+      setT(refs[`${ctx.pre}l${i}`], part >= 1 ? text : text.slice(0, Math.floor(part * text.length)));
+      setA(refs[`${ctx.pre}hl${i}`], 'opacity', p.fremhaev.includes(i) ? 0.22 : 0);
+    });
+  },
+};
+
+function kodeH(p) {
+  return 56 + Math.max(1, p.linjer.length) * p.str * 1.5 + 18;
+}
+
+export const ELEMENTS = { afgroede, tekst, boks, pil, sti, taeller, soejler, kurve, molekyle, reaktion, kredsloeb, regn, straale, signal, spray, ring, prikker, zonekort, sproejtekort, roedder, skala, krystal, flow, boelge, maaler, port, gloed, kontakt, cirkel, tidslinje, sammenlign, tabel, zone, kode };

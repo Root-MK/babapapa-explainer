@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "ingen",
  "beskrivelse": "Jordbor til jordprøver. Origo er håndtaget, så det kan sidde i en hånd (i: {figur, led: armR2, y: 23}).",
+ "description_en": "Soil auger for soil samples. The origin is the handle, so it can sit in a hand (attach: {figure, joint: armR2, y: 23}).",
  "hoejde": 110,
  "ankre": {
   "top": [

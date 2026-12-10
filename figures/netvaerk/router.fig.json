@@ -1,0 +1,139 @@
+{
+ "navn": "router",
+ "kategori": "netvaerk",
+ "rig": "ingen",
+ "beskrivelse": "Router eller wifi-router: flad boks med antenner og blinkende lamper. Sender pakker videre mellem net.",
+ "description_en": "Router or Wi-Fi router: a flat box with antennas and blinking lights. Forwards packets between networks.",
+ "hoejde": 112,
+ "ankre": {
+  "top": [
+   0,
+   -112
+  ],
+  "venstre": [
+   -75.0,
+   -56.0
+  ],
+  "hoejre": [
+   75.0,
+   -56.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "line": [
+    -46,
+    -46,
+    -58,
+    -108
+   ],
+   "w": 5,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    46,
+    -46,
+    58,
+    -108
+   ],
+   "w": 5,
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -58,
+    -110,
+    6
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    58,
+    -110,
+    6
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -75,
+    -50,
+    150,
+    44,
+    12
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -60,
+    -6,
+    18,
+    6,
+    2
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    42,
+    -6,
+    18,
+    6,
+    2
+   ],
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -46,
+    -28,
+    4
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "circle": [
+    -26,
+    -28,
+    4
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "circle": [
+    -6,
+    -28,
+    4
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    14,
+    -28,
+    4
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "circle": [
+    34,
+    -28,
+    4
+   ],
+   "c": "kemi",
+   "ns": true
+  }
+ ]
+}

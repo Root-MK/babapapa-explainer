@@ -1,0 +1,171 @@
+{
+ "navn": "lager",
+ "kategori": "data",
+ "rig": "ingen",
+ "beskrivelse": "Blob-/objektlager, fx Azure Storage eller S3: blå kasse fuld af filer, billeder og videoer.",
+ "description_en": "Blob/object storage such as Azure Storage or S3: a blue crate full of files, images and videos.",
+ "hoejde": 116,
+ "ankre": {
+  "top": [
+   0,
+   -116
+  ],
+  "venstre": [
+   -75.0,
+   -58.0
+  ],
+  "hoejre": [
+   75.0,
+   -58.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "poly": [
+    -50,
+    -116,
+    -18.32,
+    -116,
+    -6,
+    -103.68,
+    -6,
+    -60,
+    -50,
+    -60
+   ],
+   "c": "panel"
+  },
+  {
+   "poly": [
+    -18.32,
+    -116,
+    -18.32,
+    -103.68,
+    -6,
+    -103.68
+   ],
+   "c": "panel2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -42,
+    -95.68,
+    25.2,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -42,
+    -80.84,
+    16.8,
+    5,
+    2.5
+   ],
+   "c": "metal2",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "rect": [
+    -4,
+    -110,
+    46,
+    40,
+    4
+   ],
+   "c": "data4"
+  },
+  {
+   "poly": [
+    4,
+    -78,
+    16,
+    -96,
+    26,
+    -84,
+    34,
+    -94,
+    38,
+    -78
+   ],
+   "c": "data5",
+   "ns": true
+  },
+  {
+   "circle": [
+    30,
+    -100,
+    4
+   ],
+   "c": "data3",
+   "ns": true
+  },
+  {
+   "rect": [
+    26,
+    -104,
+    40,
+    34,
+    4
+   ],
+   "c": "data1"
+  },
+  {
+   "poly": [
+    40,
+    -95,
+    40,
+    -79,
+    53,
+    -87
+   ],
+   "c": "hvid",
+   "ns": true
+  },
+  {
+   "poly": [
+    -72,
+    -74,
+    72,
+    -74,
+    62,
+    0,
+    -62,
+    0
+   ],
+   "c": "jakke"
+  },
+  {
+   "rect": [
+    -76,
+    -80,
+    152,
+    14,
+    5
+   ],
+   "c": "kulde"
+  },
+  {
+   "rect": [
+    -30,
+    -48,
+    60,
+    8,
+    4
+   ],
+   "c": "kulde",
+   "ns": true,
+   "o": 0.6
+  }
+ ]
+}

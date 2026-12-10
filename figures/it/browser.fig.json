@@ -1,0 +1,159 @@
+{
+ "navn": "browser",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "Webbrowser med faner, adresselinje og en side: frontend, webapp eller SPA set fra brugeren. Anker skaerm er sidens midte.",
+ "description_en": "Web browser with tabs, an address bar and a page: the frontend, web app or SPA as the user sees it. Anchor skaerm is the middle of the page.",
+ "hoejde": 132,
+ "ankre": {
+  "top": [
+   0,
+   -132
+  ],
+  "venstre": [
+   -95.0,
+   -66.0
+  ],
+  "hoejre": [
+   95.0,
+   -66.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "skaerm": [
+   0,
+   -56
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -95,
+    -132,
+    190,
+    132,
+    10
+   ],
+   "c": "metal"
+  },
+  {
+   "circle": [
+    -80,
+    -118,
+    4.5
+   ],
+   "c": "data1",
+   "ns": true
+  },
+  {
+   "circle": [
+    -66,
+    -118,
+    4.5
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -52,
+    -118,
+    4.5
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    -36,
+    -125,
+    120,
+    14,
+    7
+   ],
+   "c": "panel",
+   "ns": true
+  },
+  {
+   "rect": [
+    -88,
+    -104,
+    176,
+    98,
+    5
+   ],
+   "c": "hvid"
+  },
+  {
+   "rect": [
+    -80,
+    -98,
+    160,
+    22,
+    4
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    -80,
+    -70,
+    74,
+    56,
+    4
+   ],
+   "c": "panel2",
+   "ns": true
+  },
+  {
+   "rect": [
+    2,
+    -70,
+    78,
+    12,
+    3
+   ],
+   "c": "metal",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    2,
+    -52,
+    60,
+    8,
+    3
+   ],
+   "c": "metal",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    2,
+    -38,
+    70,
+    8,
+    3
+   ],
+   "c": "metal",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "rect": [
+    2,
+    -24,
+    40,
+    10,
+    5
+   ],
+   "c": "data4",
+   "ns": true
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "navn": "klynge",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "Container-klynge, fx Kubernetes/AKS: kontrolplan øverst, der styrer tre noder på en fælles platform.",
+ "description_en": "Container cluster such as Kubernetes/AKS: a control plane at the top steering three nodes on a shared platform.",
+ "hoejde": 176,
+ "ankre": {
+  "top": [
+   0,
+   -176
+  ],
+  "venstre": [
+   -110.0,
+   -88.0
+  ],
+  "hoejre": [
+   110.0,
+   -88.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "line": [
+    0,
+    -134,
+    -70,
+    -86
+   ],
+   "w": 4,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    0,
+    -134,
+    0,
+    -86
+   ],
+   "w": 4,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    0,
+    -134,
+    70,
+    -86
+   ],
+   "w": 4,
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -110,
+    -22,
+    220,
+    22,
+    8
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -98,
+    -86,
+    56,
+    64,
+    6
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -90,
+    -78,
+    40,
+    14,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -90,
+    -60,
+    40,
+    14,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -84,
+    -36,
+    3.5
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -28,
+    -86,
+    56,
+    64,
+    6
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -20,
+    -78,
+    40,
+    14,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -20,
+    -60,
+    40,
+    14,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    -14,
+    -36,
+    3.5
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    42,
+    -86,
+    56,
+    64,
+    6
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    50,
+    -78,
+    40,
+    14,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    50,
+    -60,
+    40,
+    14,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "circle": [
+    56,
+    -36,
+    3.5
+   ],
+   "c": "skaerm2",
+   "ns": true
+  },
+  {
+   "rect": [
+    -44,
+    -176,
+    88,
+    46,
+    10
+   ],
+   "c": "atomNa"
+  },
+  {
+   "circle": [
+    0,
+    -153,
+    14
+   ],
+   "c": "panel",
+   "ns": true
+  },
+  {
+   "circle": [
+    0,
+    -153,
+    6
+   ],
+   "c": "atomNa",
+   "ns": true
+  }
+ ]
+}

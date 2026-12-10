@@ -1,0 +1,80 @@
+{
+ "navn": "api",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "API eller endpoint (REST, GraphQL): stikkontakt-plade med { } og API. Det sted, andre systemer kobler sig på.",
+ "description_en": "API or endpoint (REST, GraphQL): a socket plate with { } and API. The place other systems plug into.",
+ "hoejde": 112,
+ "ankre": {
+  "top": [
+   0,
+   -112
+  ],
+  "venstre": [
+   -65.0,
+   -56.0
+  ],
+  "hoejre": [
+   65.0,
+   -56.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -62,
+    -112,
+    124,
+    112,
+    14
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -48,
+    -98,
+    96,
+    52,
+    10
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -22,
+    -86,
+    8,
+    26,
+    4
+   ],
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "rect": [
+    14,
+    -86,
+    8,
+    26,
+    4
+   ],
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "text": [
+    0,
+    -16,
+    26
+   ],
+   "t": "API",
+   "c": "skaerm2",
+   "ns": true
+  }
+ ]
+}

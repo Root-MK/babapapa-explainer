@@ -8,6 +8,7 @@ import { bounds } from './figure.js';
 import { ELEMENTS } from './elements.js';
 import { EXPRESSIONS } from './face.js';
 import { COMMON } from './story.js';
+import { ui, skinTitle } from './i18n.js';
 
 // Eksempelparametre, så elementerne ser fornuftige ud i et lille kort.
 export const DEMO = {
@@ -17,8 +18,14 @@ export const DEMO = {
   pil: { p: { fra: [-150, 40], til: [150, 0], bue: 60 }, box: [-180, -100, 360, 200] },
   sti: { p: { punkter: [[-150, 40], [-50, -40], [50, 40], [150, -40]] }, box: [-180, -80, 360, 160] },
   taeller: { p: { vaerdi: 1234, enhed: 'liter', etiket: 'Sprøjtemiddel' }, box: [-220, -80, 440, 140] },
+  cirkel: { p: { data: [{ etiket: 'Sol', vaerdi: 45 }, { etiket: 'Vind', vaerdi: 35 }, { etiket: 'Andet', vaerdi: 20 }], r: 130, hul: 0.45, str: 18 }, box: [-150, -150, 300, 300] },
+  tidslinje: { p: { begivenheder: [{ aar: 1947, tekst: 'Transistor' }, { aar: 1971, tekst: 'Chip' }, { aar: 2007, tekst: 'Smartphone' }], w: 360, markoer: 1990, str: 18 }, box: [-210, -150, 420, 280] },
+  sammenlign: { p: { titler: ['Før', 'Efter'], venstre: ['100 kg', 'Hele marken'], hoejre: ['35 kg', 'Kun ukrudt'], fremhaev: [0], w: 380, h: 200, str: 20 }, box: [-200, -110, 400, 220] },
+  zone: { p: { w: 340, h: 200, titel: 'VNet', str: 20 }, box: [-180, -125, 360, 240] },
+  kode: { p: { titel: 'Dockerfile', linjer: ['FROM node:22', '# kopier koden', 'COPY . /app', 'CMD ["npm", "start"]'], fremhaev: [2], w: 340, str: 18 }, box: [-180, -105, 360, 210] },
+  tabel: { p: { kolonner: ['Stof', 'Mængde'], raekker: [['N', 120], ['P', 20], ['K', 80]], fremhaev: [0], w: 320, str: 20 }, box: [-170, -90, 340, 180] },
   soejler: { p: { data: [{ etiket: 'Før', vaerdi: 100, farve: 'data2' }, { etiket: 'Efter', vaerdi: 35, farve: 'data5' }], w: 320, h: 200, enhed: '%' }, box: [-200, -260, 400, 320] },
-  kurve: { p: { vaerdier: [80, 70, 40, 30], etiketter: ['2022', '2023', '2024', '2025'], w: 320, h: 180 }, box: [-30, -210, 380, 270] },
+  kurve: { p: { serier: [{ navn: 'Mark A', vaerdier: [80, 70, 40, 30] }, { navn: 'Mark B', vaerdier: [60, 65, 55, 50], farve: 'data2' }], etiketter: ['2022', '2023', '2024', '2025'], w: 320, h: 180, xakse: 'år', markoer: 1.5 }, box: [-60, -250, 420, 360] },
   molekyle: { p: { formel: 'NH3' }, box: [-110, -90, 220, 200] },
   reaktion: { p: { fra: [['CH4', 1], ['O2', 2]], til: [['CO2', 1], ['H2O', 2]], t: 1, r: 11, afstand: 320, piltekst: 'ild' }, box: [-260, -110, 520, 220] },
   kredsloeb: { p: { r: 120, str: 22 }, box: [-200, -190, 400, 380] },
@@ -44,6 +51,7 @@ export const DEMO = {
 export function mountCatalog(env, data) {
   const { doc, win } = env;
   const app = doc.getElementById('app');
+  const T = ui(data.lang);
   const S = { skin: data.skins.papirklip ? 'papirklip' : Object.keys(data.skins)[0], cards: [], running: true };
 
   function figureCard(fig, skin, idx) {
@@ -59,18 +67,18 @@ export function mountCatalog(env, data) {
     const card = { inst, refs, state: { ...actor.base } };
     const controls = [];
     if (poses.length) {
-      controls.push(hel(doc, 'label', { text: 'Positur' }));
+      controls.push(hel(doc, 'label', { text: T.pose }));
       controls.push(hel(doc, 'select', { id: `${pre}pose`, onchange: (e) => (card.state.positur = e.target.value) }, poses.map((p) => hel(doc, 'option', { value: p, text: p, selected: p === card.state.positur }))));
     }
     if (refs[`${inst.pre}face:glad`]) {
-      controls.push(hel(doc, 'label', { text: 'Udtryk' }));
+      controls.push(hel(doc, 'label', { text: T.expression }));
       controls.push(hel(doc, 'select', { id: `${pre}ex`, onchange: (e) => (card.state.udtryk = e.target.value) }, EXPRESSIONS.map((x) => hel(doc, 'option', { value: x, text: x }))));
     }
     card.el = hel(doc, 'article', { class: 'kort-fig', id: `fig-${fig.navn}` }, [
       hel(doc, 'div', { class: 'scene-lille' }, [svg]),
       hel(doc, 'h3', { text: fig.navn }),
       hel(doc, 'p', { class: 'meta', text: `${fig.kategori} · rig: ${fig.rig}` }),
-      hel(doc, 'p', { text: fig.beskrivelse }),
+      hel(doc, 'p', { text: (data.lang === 'en' && fig.description_en) || fig.beskrivelse }),
       hel(doc, 'div', { class: 'vaelg' }, controls),
     ]);
     return card;
@@ -88,7 +96,7 @@ export function mountCatalog(env, data) {
     card.el = hel(doc, 'article', { class: 'kort-fig', id: `el-${name}` }, [
       hel(doc, 'div', { class: 'scene-lille' }, [svg]),
       hel(doc, 'h3', { text: name }),
-      hel(doc, 'p', { class: 'meta', text: `element · parametre: ${Object.keys(def.params).join(', ')}` }),
+      hel(doc, 'p', { class: 'meta', text: `element · ${T.params}: ${Object.keys(def.params).join(', ')}` }),
       hel(doc, 'p', { text: def.beskrivelse }),
     ]);
     return card;
@@ -105,26 +113,26 @@ export function mountCatalog(env, data) {
     S.cards = figs.map((f, i) => figureCard(f, skin, i));
     const els = Object.keys(DEMO).map((n, i) => elementCard(n, skin, i));
     S.cards.push(...els);
-    const skinButtons = Object.values(data.skins).map((s) => hel(doc, 'button', { type: 'button', 'aria-pressed': s.navn === S.skin ? 'true' : 'false', text: s.titel, onclick: () => setSkin(s.navn) }));
+    const skinButtons = Object.values(data.skins).map((s) => hel(doc, 'button', { type: 'button', 'aria-pressed': s.navn === S.skin ? 'true' : 'false', text: skinTitle(T, s), onclick: () => setSkin(s.navn) }));
     const cats = [...new Set(figs.map((f) => f.kategori))];
     app.appendChild(
       hel(doc, 'header', { class: 'wrap' }, [
-        hel(doc, 'span', { class: 'eyebrow', text: 'Bibliotek' }),
-        hel(doc, 'h1', { text: 'Figurkatalog' }),
-        hel(doc, 'p', { class: 'under', text: `${figs.length} figurer og ${els.length} elementer. Vælg positur og udtryk på hver figur, og skift skind for hele kataloget.` }),
-        hel(doc, 'div', { class: 'skind', role: 'group', 'aria-label': 'Grafisk stil' }, skinButtons),
+        hel(doc, 'span', { class: 'eyebrow', text: T.library }),
+        hel(doc, 'h1', { text: T.catalog }),
+        hel(doc, 'p', { class: 'under', text: T.catalogUnder(figs.length, els.length) }),
+        hel(doc, 'div', { class: 'skind', role: 'group', 'aria-label': T.style }, skinButtons),
       ])
     );
     for (const c of cats) {
       app.appendChild(hel(doc, 'section', { class: 'wrap' }, [hel(doc, 'h2', { text: c }), hel(doc, 'div', { class: 'gitter' }, S.cards.filter((k) => k.inst.fig && k.inst.fig.kategori === c).map((k) => k.el))]));
     }
-    app.appendChild(hel(doc, 'section', { class: 'wrap' }, [hel(doc, 'h2', { text: 'elementer' }), hel(doc, 'div', { class: 'gitter' }, els.map((k) => k.el))]));
+    app.appendChild(hel(doc, 'section', { class: 'wrap' }, [hel(doc, 'h2', { text: T.elements }), hel(doc, 'div', { class: 'gitter' }, els.map((k) => k.el))]));
     app.appendChild(
       hel(doc, 'section', { class: 'wrap' }, [
-        hel(doc, 'h2', { text: 'talebobler' }),
+        hel(doc, 'h2', { text: T.bubbles }),
         hel(doc, 'div', { class: 'boble-demo' }, [
-          hel(doc, 'div', { class: 'bubble', id: 'boble-kort', text: 'Hej!' }),
-          hel(doc, 'div', { class: 'bubble', id: 'boble-lang', text: 'Det her er en meget længere replik, som viser at boblen vokser med teksten og bryder over flere linjer, når der er brug for det.' }),
+          hel(doc, 'div', { class: 'bubble', id: 'boble-kort', text: T.hello }),
+          hel(doc, 'div', { class: 'bubble', id: 'boble-lang', text: T.longBubble }),
         ]),
       ])
     );
@@ -158,6 +166,58 @@ export function mountCatalog(env, data) {
     },
   };
 }
+
+// Figurark: hver valgt figur i alle positurer og (med ansigt) alle udtryk, i hvert skind,
+// som et stillbillede. Siden fotograferes af "npm run figurark", så man kan se en ny figur
+// eller positur med ét billede i stedet for at klikke sig gennem kataloget.
+export const ARK_T = 0.4; // tidspunkt for stillbilledet (øjnene er åbne, gang midt i et skridt)
+
+export function mountFigurark(env, data) {
+  const { doc, win } = env;
+  const app = doc.getElementById('app');
+  app.className = 'app figurark';
+  const cells = [];
+  const cell = (fig, skin, state, label) => {
+    const pre = `f${cells.length}-`;
+    const actor = { id: 'a', figur: fig.navn, base: { ...COMMON, x: 0, y: 0, ...state } };
+    const inst = buildActor(actor, data, skin, pre);
+    const [x0, y0, x1, y1] = bounds(fig);
+    const pad = 20;
+    const refs = {};
+    const svg = toDom(h('svg', { viewBox: `${x0 - pad} ${y0 - pad} ${x1 - x0 + pad * 2} ${y1 - y0 + pad * 2}`, role: 'img', 'aria-label': `${fig.navn}: ${label}` }, skinDefs(skin), inst.node), doc, refs);
+    cells.push({ inst, refs, state: actor.base, skin });
+    return hel(doc, 'figure', { class: 'celle', style: `background:${skin.side.bg};color:${skin.side.fg}` }, [svg, hel(doc, 'figcaption', { text: label })]);
+  };
+  for (const navn of data.ark.figurer) {
+    const fig = data.figures[navn];
+    const rig = data.rigs[fig.rig];
+    const poses = rig ? Object.keys(rig.positurer) : [];
+    const rest = poses.includes('stille') ? 'stille' : poses[0];
+    const kids = [hel(doc, 'h2', { text: `${fig.navn} · ${fig.kategori} · rig: ${fig.rig}` })];
+    for (const skin of Object.values(data.skins)) {
+      kids.push(hel(doc, 'h3', { text: skin.titel }));
+      const row = poses.length ? poses.map((p) => cell(fig, skin, { positur: p, udtryk: 'glad' }, p)) : [cell(fig, skin, { udtryk: 'glad' }, ui(data.lang).still)];
+      kids.push(hel(doc, 'div', { class: 'raekke' }, row));
+      const probe = cells[cells.length - 1];
+      if (probe.refs[`${probe.inst.pre}face:glad`]) kids.push(hel(doc, 'div', { class: 'raekke' }, EXPRESSIONS.map((x) => cell(fig, skin, { positur: rest, udtryk: x }, x))));
+    }
+    app.appendChild(hel(doc, 'section', { class: 'ark', id: `ark-${navn}` }, kids));
+  }
+  cells.forEach((c) => applyActor(c.inst, c.refs, c.state, ARK_T, { vars: {}, skin: c.skin, overrides: {} }));
+  win.__figurark = { klar: true, celler: cells.length };
+  return { cells };
+}
+
+export const FIGURARK_CSS = `
+.figurark{padding:12px;background:#ece6dc}
+.figurark .ark{display:flex;flex-direction:column;gap:8px}
+.figurark h2{margin:0;font:700 22px var(--display, system-ui)}
+.figurark h3{margin:6px 0 0;font:600 15px system-ui;color:#555}
+.figurark .raekke{display:flex;flex-wrap:wrap;gap:8px}
+.figurark .celle{margin:0;width:150px;border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.figurark .celle svg{width:138px;height:150px}
+.figurark figcaption{font:600 12px system-ui}
+`;
 
 export const CATALOG_CSS = `
 .katalog .gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}

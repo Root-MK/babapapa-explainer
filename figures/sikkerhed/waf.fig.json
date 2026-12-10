@@ -1,0 +1,47 @@
+{
+ "navn": "waf",
+ "kategori": "sikkerhed",
+ "rig": "ingen",
+ "beskrivelse": "Web Application Firewall (WAF), fx i Application Gateway eller Front Door: skjold med </>, der stopper angreb som SQL-injection.",
+ "description_en": "Web Application Firewall (WAF), for example in Application Gateway or Front Door: a shield with </> that stops attacks like SQL injection.",
+ "hoejde": 136,
+ "ankre": {
+  "top": [
+   0,
+   -136
+  ],
+  "venstre": [
+   -60.0,
+   -68.0
+  ],
+  "hoejre": [
+   60.0,
+   -68.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "path": "M0,-136 L58,-114 L58,-64 Q58,-20 0,0 Q-58,-20 -58,-64 L-58,-114 Z",
+   "c": "jakke"
+  },
+  {
+   "path": "M0,-120 L44,-103 L44,-64 Q44,-30 0,-14 Q-44,-30 -44,-64 L-44,-103 Z",
+   "c": "kulde",
+   "ns": true
+  },
+  {
+   "text": [
+    0,
+    -56,
+    30
+   ],
+   "t": "</>",
+   "c": "skaerm",
+   "ns": true
+  }
+ ]
+}

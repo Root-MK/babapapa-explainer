@@ -1,0 +1,79 @@
+{
+ "navn": "funktion",
+ "kategori": "it",
+ "rig": "ingen",
+ "beskrivelse": "Serverless-funktion, fx Azure Functions eller AWS Lambda: gul kugle med lyn og ansigt mellem krøllede parenteser. Kører kun, når der sker noget.",
+ "description_en": "Serverless function such as Azure Functions or AWS Lambda: a yellow ball with a lightning bolt and a face between curly brackets. Runs only when something happens.",
+ "hoejde": 124,
+ "ankre": {
+  "top": [
+   0,
+   -124
+  ],
+  "venstre": [
+   -80.0,
+   -62.0
+  ],
+  "hoejre": [
+   80.0,
+   -62.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "mund": [
+   0,
+   -42
+  ]
+ },
+ "dele": [
+  {
+   "path": "M-58,-110 Q-74,-110 -74,-94 L-74,-72 Q-74,-62 -84,-60 Q-74,-58 -74,-48 L-74,-26 Q-74,-10 -58,-10",
+   "c": "skaerm",
+   "kontur": 7,
+   "ns": true
+  },
+  {
+   "path": "M58,-110 Q74,-110 74,-94 L74,-72 Q74,-62 84,-60 Q74,-58 74,-48 L74,-26 Q74,-10 58,-10",
+   "c": "skaerm",
+   "kontur": 7,
+   "ns": true
+  },
+  {
+   "circle": [
+    0,
+    -56,
+    44
+   ],
+   "c": "stroem"
+  },
+  {
+   "poly": [
+    26.0,
+    -124.0,
+    16.4,
+    -98.8,
+    24.8,
+    -98.8,
+    20.0,
+    -79.6,
+    35.6,
+    -104.8,
+    27.2,
+    -104.8,
+    33.2,
+    -124.0
+   ],
+   "c": "data2"
+  },
+  {
+   "ansigt": [
+    0,
+    -54,
+    1.35
+   ],
+   "oejne": 13
+  }
+ ]
+}

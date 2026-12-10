@@ -3,6 +3,7 @@
   "kategori": "mennesker",
   "rig": "menneske",
   "beskrivelse": "Landmand med stråhat, skjorte og overalls. Seriens hovedperson.",
+  "description_en": "Farmer with a straw hat, shirt and overalls. The main character of the series.",
   "hoejde": 146,
   "ankre": { "mund": [2, -104], "top": [0, -146], "haand": [17, -84] },
   "dele": [

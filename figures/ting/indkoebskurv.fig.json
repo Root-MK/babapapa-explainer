@@ -1,0 +1,121 @@
+{
+ "navn": "indkoebskurv",
+ "kategori": "ting",
+ "rig": "ingen",
+ "beskrivelse": "Indkøbskurv: webshop, ordrer og e-handel. God til eksempler på et system (kurv, ordre, betaling, lager).",
+ "description_en": "Shopping cart: web shop, orders and e-commerce. Good for example systems (cart, order, payment, stock).",
+ "hoejde": 112,
+ "ankre": {
+  "top": [
+   0,
+   -112
+  ],
+  "venstre": [
+   -70.0,
+   -56.0
+  ],
+  "hoejre": [
+   70.0,
+   -56.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "line": [
+    -70,
+    -100,
+    -52,
+    -100
+   ],
+   "w": 6,
+   "c": "metal2"
+  },
+  {
+   "poly": [
+    -52,
+    -100,
+    64,
+    -84,
+    54,
+    -36,
+    -40,
+    -36
+   ],
+   "c": "kemi"
+  },
+  {
+   "poly": [
+    -44,
+    -88,
+    56,
+    -76,
+    50,
+    -46,
+    -38,
+    -46
+   ],
+   "c": "kulde",
+   "ns": true
+  },
+  {
+   "line": [
+    -52,
+    -100,
+    -40,
+    -36
+   ],
+   "w": 6,
+   "c": "metal2"
+  },
+  {
+   "line": [
+    -40,
+    -36,
+    56,
+    -22
+   ],
+   "w": 5,
+   "c": "metal2"
+  },
+  {
+   "circle": [
+    -26,
+    -12,
+    10
+   ],
+   "c": "skaerm"
+  },
+  {
+   "circle": [
+    44,
+    -10,
+    10
+   ],
+   "c": "skaerm"
+  },
+  {
+   "rect": [
+    -20,
+    -98,
+    26,
+    24,
+    4
+   ],
+   "c": "data2"
+  },
+  {
+   "rect": [
+    10,
+    -92,
+    22,
+    18,
+    4
+   ],
+   "c": "data4"
+  }
+ ]
+}

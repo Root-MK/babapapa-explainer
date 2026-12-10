@@ -3,6 +3,7 @@
  "kategori": "ting",
  "rig": "ingen",
  "beskrivelse": "Hjerte (organ, forenklet) med ansigt. Pulserer med positur slag hvis rig plante bruges; ellers brug svaev/skala.",
+ "description_en": "Heart (organ, simplified) with a face. Use float or scale to make it beat.",
  "hoejde": 110,
  "ankre": {
   "top": [

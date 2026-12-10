@@ -1,0 +1,148 @@
+{
+ "navn": "frontdoor",
+ "kategori": "netvaerk",
+ "rig": "ingen",
+ "beskrivelse": "Global indgang ved kanten af nettet, fx Azure Front Door eller CloudFront: port i en bue med en globus over. Fordeler trafik til den nærmeste region.",
+ "description_en": "Global entry point at the edge of the network such as Azure Front Door or CloudFront: a gate in an arch with a globe above it. Routes traffic to the nearest region.",
+ "hoejde": 176,
+ "ankre": {
+  "top": [
+   0,
+   -176
+  ],
+  "venstre": [
+   -80.0,
+   -88.0
+  ],
+  "hoejre": [
+   80.0,
+   -88.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "globus": [
+   0,
+   -150
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -78,
+    -112,
+    30,
+    112,
+    6
+   ],
+   "c": "mur"
+  },
+  {
+   "rect": [
+    48,
+    -112,
+    30,
+    112,
+    6
+   ],
+   "c": "mur"
+  },
+  {
+   "path": "M-78,-104 A78,64 0 0 1 78,-104 L48,-104 A48,40 0 0 0 -48,-104 Z",
+   "c": "jakke"
+  },
+  {
+   "rect": [
+    -46,
+    -104,
+    92,
+    104,
+    4
+   ],
+   "c": "kemi"
+  },
+  {
+   "rect": [
+    -40,
+    -96,
+    38,
+    94,
+    3
+   ],
+   "c": "kulde",
+   "ns": true
+  },
+  {
+   "rect": [
+    2,
+    -96,
+    38,
+    94,
+    3
+   ],
+   "c": "kulde",
+   "ns": true
+  },
+  {
+   "circle": [
+    -8,
+    -48,
+    3.5
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "circle": [
+    8,
+    -48,
+    3.5
+   ],
+   "c": "metal2",
+   "ns": true
+  },
+  {
+   "circle": [
+    0,
+    -150,
+    26
+   ],
+   "c": "kulde"
+  },
+  {
+   "ellipse": [
+    0,
+    -150,
+    11,
+    26
+   ],
+   "c": "vand2",
+   "kontur": 3,
+   "ns": true
+  },
+  {
+   "line": [
+    -26,
+    -150,
+    26,
+    -150
+   ],
+   "w": 3,
+   "c": "vand2",
+   "ns": true
+  },
+  {
+   "path": "M-22,-162 Q0,-156 22,-162",
+   "c": "vand2",
+   "kontur": 3,
+   "ns": true
+  },
+  {
+   "path": "M-22,-138 Q0,-144 22,-138",
+   "c": "vand2",
+   "kontur": 3,
+   "ns": true
+  }
+ ]
+}

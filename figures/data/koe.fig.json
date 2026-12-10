@@ -1,0 +1,147 @@
+{
+ "navn": "koe",
+ "kategori": "data",
+ "rig": "ingen",
+ "beskrivelse": "Beskedkø, fx Azure Service Bus, Storage Queue, RabbitMQ eller SQS: gennemsigtigt rør med kuverter i rækkefølge. Ankre: venstre (ind) og hoejre (ud).",
+ "description_en": "Message queue such as Azure Service Bus, Storage Queue, RabbitMQ or SQS: a see-through tube with envelopes in order. Anchors: venstre (in) and hoejre (out).",
+ "hoejde": 92,
+ "ankre": {
+  "top": [
+   0,
+   -92
+  ],
+  "venstre": [
+   -105,
+   -51
+  ],
+  "hoejre": [
+   105,
+   -51
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -80,
+    -20,
+    10,
+    20,
+    2
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    70,
+    -20,
+    10,
+    20,
+    2
+   ],
+   "c": "metal2"
+  },
+  {
+   "rect": [
+    -105,
+    -84,
+    210,
+    66,
+    33
+   ],
+   "c": "kulde",
+   "o": 0.45
+  },
+  {
+   "rect": [
+    -84,
+    -66,
+    36,
+    26,
+    3
+   ],
+   "c": "hvid"
+  },
+  {
+   "path": "M-82,-64 L-66.0,-51.7 L-50,-64",
+   "c": "metal2",
+   "kontur": 2.5,
+   "ns": true
+  },
+  {
+   "rect": [
+    -40,
+    -66,
+    36,
+    26,
+    3
+   ],
+   "c": "hvid"
+  },
+  {
+   "path": "M-38,-64 L-22.0,-51.7 L-6,-64",
+   "c": "metal2",
+   "kontur": 2.5,
+   "ns": true
+  },
+  {
+   "rect": [
+    4,
+    -66,
+    36,
+    26,
+    3
+   ],
+   "c": "hvid"
+  },
+  {
+   "path": "M6,-64 L22.0,-51.7 L38,-64",
+   "c": "metal2",
+   "kontur": 2.5,
+   "ns": true
+  },
+  {
+   "rect": [
+    48,
+    -66,
+    36,
+    26,
+    3
+   ],
+   "c": "hvid"
+  },
+  {
+   "path": "M50,-64 L66.0,-51.7 L82,-64",
+   "c": "metal2",
+   "kontur": 2.5,
+   "ns": true
+  },
+  {
+   "rect": [
+    -105,
+    -84,
+    210,
+    66,
+    33
+   ],
+   "c": "vand2",
+   "kontur": 5,
+   "ns": true
+  },
+  {
+   "poly": [
+    96,
+    -60,
+    110,
+    -51,
+    96,
+    -42
+   ],
+   "c": "vand2",
+   "ns": true
+  }
+ ]
+}

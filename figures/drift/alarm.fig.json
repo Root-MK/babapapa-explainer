@@ -1,0 +1,76 @@
+{
+ "navn": "alarm",
+ "kategori": "drift",
+ "rig": "ingen",
+ "beskrivelse": "Alarm eller notifikation: klokke med rødt mærke. Giv den effekt ryst, når noget går galt.",
+ "description_en": "Alarm or notification: a bell with a red badge. Give it effect shake when something goes wrong.",
+ "hoejde": 116,
+ "ankre": {
+  "top": [
+   0,
+   -116
+  ],
+  "venstre": [
+   -55.0,
+   -58.0
+  ],
+  "hoejre": [
+   55.0,
+   -58.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "circle": [
+    0,
+    -12,
+    10
+   ],
+   "c": "data2"
+  },
+  {
+   "path": "M-46,-24 Q-40,-36 -38,-60 Q-36,-100 0,-102 Q36,-100 38,-60 Q40,-36 46,-24 Z",
+   "c": "data3"
+  },
+  {
+   "rect": [
+    -50,
+    -30,
+    100,
+    12,
+    6
+   ],
+   "c": "data2"
+  },
+  {
+   "circle": [
+    0,
+    -104,
+    6
+   ],
+   "c": "data2"
+  },
+  {
+   "circle": [
+    34,
+    -94,
+    18
+   ],
+   "c": "data1"
+  },
+  {
+   "text": [
+    34,
+    -87,
+    22
+   ],
+   "t": "!",
+   "c": "hvid",
+   "ns": true
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "navn": "bug",
+ "kategori": "drift",
+ "rig": "ingen",
+ "beskrivelse": "Fejl i koden (en bug): rød bille med prikker og ansigt. Giv den udtryk sur eller overrasket, og fang den med en test.",
+ "description_en": "A bug in the code: a red beetle with spots and a face. Give it expression angry or surprised, and catch it with a test.",
+ "hoejde": 92,
+ "ankre": {
+  "top": [
+   0,
+   -92
+  ],
+  "venstre": [
+   -60.0,
+   -46.0
+  ],
+  "hoejre": [
+   60.0,
+   -46.0
+  ],
+  "bund": [
+   0,
+   0
+  ],
+  "mund": [
+   0,
+   -44
+  ]
+ },
+ "dele": [
+  {
+   "line": [
+    -30,
+    -40,
+    -56,
+    -24
+   ],
+   "w": 4,
+   "c": "skaerm"
+  },
+  {
+   "line": [
+    -30,
+    -56,
+    -58,
+    -56
+   ],
+   "w": 4,
+   "c": "skaerm"
+  },
+  {
+   "line": [
+    -28,
+    -70,
+    -52,
+    -86
+   ],
+   "w": 4,
+   "c": "skaerm"
+  },
+  {
+   "line": [
+    30,
+    -40,
+    56,
+    -24
+   ],
+   "w": 4,
+   "c": "skaerm"
+  },
+  {
+   "line": [
+    30,
+    -56,
+    58,
+    -56
+   ],
+   "w": 4,
+   "c": "skaerm"
+  },
+  {
+   "line": [
+    28,
+    -70,
+    52,
+    -86
+   ],
+   "w": 4,
+   "c": "skaerm"
+  },
+  {
+   "line": [
+    -8,
+    -90,
+    -18,
+    -108
+   ],
+   "w": 3,
+   "c": "skaerm"
+  },
+  {
+   "line": [
+    8,
+    -90,
+    18,
+    -108
+   ],
+   "w": 3,
+   "c": "skaerm"
+  },
+  {
+   "circle": [
+    0,
+    -84,
+    18
+   ],
+   "c": "skaerm"
+  },
+  {
+   "ellipse": [
+    0,
+    -46,
+    38,
+    42
+   ],
+   "c": "data1"
+  },
+  {
+   "line": [
+    0,
+    -86,
+    0,
+    -6
+   ],
+   "w": 3,
+   "c": "skaerm",
+   "ns": true,
+   "o": 0.6
+  },
+  {
+   "circle": [
+    -18,
+    -30,
+    6
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "circle": [
+    20,
+    -24,
+    5
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "circle": [
+    22,
+    -66,
+    5
+   ],
+   "c": "skaerm",
+   "ns": true,
+   "o": 0.7
+  },
+  {
+   "ansigt": [
+    0,
+    -54,
+    1.1
+   ],
+   "oejne": 11
+  }
+ ]
+}

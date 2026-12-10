@@ -1,0 +1,72 @@
+{
+ "navn": "vpn",
+ "kategori": "netvaerk",
+ "rig": "ingen",
+ "beskrivelse": "VPN eller privat forbindelse, fx Azure VPN Gateway eller ExpressRoute: tunnel med hængelås foran. Krypteret trafik mellem kontor og sky.",
+ "description_en": "VPN or private connection such as Azure VPN Gateway or ExpressRoute: a tunnel with a padlock in front. Encrypted traffic between office and cloud.",
+ "hoejde": 124,
+ "ankre": {
+  "top": [
+   0,
+   -124
+  ],
+  "venstre": [
+   -85.0,
+   -62.0
+  ],
+  "hoejre": [
+   85.0,
+   -62.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "path": "M-85,0 L-85,-50 A85,74 0 0 1 85,-50 L85,0 L55,0 L55,-46 A55,48 0 0 0 -55,-46 L-55,0 Z",
+   "c": "beton"
+  },
+  {
+   "path": "M-55,0 L-55,-46 A55,48 0 0 0 55,-46 L55,0 Z",
+   "c": "skaerm"
+  },
+  {
+   "path": "M-14,-56 L-14,-70 A14,14 0 0 1 14,-70 L14,-56",
+   "c": "metal2",
+   "kontur": 6,
+   "ns": true
+  },
+  {
+   "rect": [
+    -24,
+    -58,
+    48,
+    40,
+    7
+   ],
+   "c": "data3"
+  },
+  {
+   "circle": [
+    0,
+    -42,
+    5
+   ],
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "rect": [
+    -2,
+    -42,
+    4,
+    12,
+    2
+   ],
+   "c": "skaerm",
+   "ns": true
+  }
+ ]
+}

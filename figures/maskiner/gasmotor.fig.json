@@ -3,6 +3,7 @@
   "kategori": "maskiner",
   "rig": "maskine",
   "beskrivelse": "Gasmotor med generator (kraftvarmeenhed) i en container: skorsten på taget, svinghjul der snurrer (positur koer eller arbejd), lyn-skilt for strøm og et rødt varmerør. Brænder biogas eller naturgas og laver strøm og varme. Ankre: skorsten (røgen ud), gas (gasrøret ind til venstre), varme (varmerøret til højre).",
+  "description_en": "Gas engine with generator (combined heat and power unit) in a container: chimney on the roof, a flywheel that spins (pose drive or work), a lightning sign for power and a red heat pipe. Burns biogas or natural gas and makes power and heat. Anchors: skorsten (smoke out), gas (gas pipe in on the left), varme (heat pipe on the right).",
   "hoejde": 190,
   "ankre": {
     "top": [0, -190],

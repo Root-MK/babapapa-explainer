@@ -26,7 +26,7 @@ scener:
         mia: {positur: taenk, udtryk: taenksom}
         kamera: {x: 620, y: 500, zoom: 1.8}
       - tekst: Chippen har ingen hjerne og ingen fingre. Den har kun **strøm**. Lad os se, hvordan det kan blive til et svar.
-        chip: {alpha: 1, udtryk: begejstret, siger: "Det er mig!"}
+        chip: {ind: skala, blid: spring, udtryk: begejstret, effekt: pulser, siger: "Det er mig!"}
         mia: {positur: peg, udtryk: overrasket}
         kamera: {x: 900, y: 480, zoom: 1.2}
 
@@ -34,12 +34,12 @@ scener:
     titel: 2 · Strøm i en ledning
     baggrund: flad
     figurer:
-      - {id: kontakt, element: sti, punkter: [[700, 330], [760, 330]], stiplet: false, bredde: 14, farve: metal2}
-      - {id: led1, element: flow, punkter: [[380, 460], [380, 330], [700, 330]], flyd: 0, fart: 140, antal: 6}
-      - {id: led2, element: flow, punkter: [[760, 330], [1100, 330], [1100, 660], [1260, 660], [1260, 780], [380, 780], [380, 645]], flyd: 0, fart: 140, antal: 16}
+      - {id: led1, element: flow, punkter: [bat.plus, sw.venstre], rute: vinkel, flyd: 0, fart: 140, antal: 6}
+      - {id: led2, element: flow, punkter: [sw.hoejre, paere.top, paere.sokkel, {ved: paere.sokkel, dy: 140}, {ved: bat.minus, dy: 140}, bat.minus], rute: vandret, flyd: 0, fart: 140, antal: 16}
+      - {id: sw, element: kontakt, x: 730, y: 330, laengde: 60, taendt: 1}
+      - {id: lys, element: gloed, ved: paere.lys, r: 130, farve: lys, styrke: 0}
       - {id: bat, figur: batteri, x: 380, y: 640, skala: 1.5, detalje: "Batteriet skubber elektronerne ud fra minus og trækker dem ind ved plus. Det skub kaldes spænding."}
       - {id: paere, figur: paere, x: 1180, y: 640, skala: 1.5}
-      - {id: lys, element: ring, x: 1180, y: 514, r: 80, farve: sol, vis: 0}
       - {id: mia, figur: ung, x: 1440, y: 700, skala: 1.5, flip: true}
     trin:
       - tekst: Alt i chippen bygger på **elektrisk strøm**. Ledningen er fuld af små ladede partikler, **elektroner**.
@@ -48,13 +48,13 @@ scener:
       - tekst: Batteriet skubber elektronerne rundt i ledningen. Når kredsen er lukket, løber strømmen, og pæren lyser.
         led1: {flyd: 1}
         led2: {flyd: 1}
-        lys: {vis: 1}
+        lys: {styrke: 1}
         mia: {positur: juble, udtryk: begejstret}
       - tekst: Åbn kontakten, og strømmen stopper. **Strøm eller ingen strøm**, tændt eller slukket. Mere skal chippen faktisk ikke bruge.
-        kontakt: {punkter: [[700, 330], [745, 285]]}
+        sw: {taendt: 0}
         led1: {flyd: 0}
         led2: {flyd: 0}
-        lys: {vis: 0}
+        lys: {styrke: 0}
         mia: {positur: taenk, udtryk: taenksom}
 
   - id: transistor

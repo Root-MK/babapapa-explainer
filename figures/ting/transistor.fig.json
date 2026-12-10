@@ -3,6 +3,7 @@
   "kategori": "ting",
   "rig": "ingen",
   "beskrivelse": "Transistor (elektronisk kontakt) med ansigt: sort krop, ben til venstre (ind) og højre (ud) og et styreben (gate) på toppen. Tænd/sluk vises med flow gennem benene og udtryk. Ankre: venstre, hoejre og gate til flow-ledninger.",
+  "description_en": "Transistor (electronic switch) with a face: black body, a pin on the left (in) and right (out) and a control pin (gate) on top. On/off is shown with flow through the pins and expressions. Anchors: venstre, hoejre and gate for flow wires.",
   "hoejde": 104,
   "ankre": {
     "top": [0, -112],

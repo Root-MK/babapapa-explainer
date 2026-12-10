@@ -1,0 +1,107 @@
+{
+ "navn": "token",
+ "kategori": "sikkerhed",
+ "rig": "ingen",
+ "beskrivelse": "Adgangstoken, fx en JWT: billet i tre farvede dele (header, payload, signatur), der sendes med hvert kald.",
+ "description_en": "Access token such as a JWT: a ticket in three coloured parts (header, payload, signature) sent with every call.",
+ "hoejde": 64,
+ "ankre": {
+  "top": [
+   0,
+   -64
+  ],
+  "venstre": [
+   -85.0,
+   -32.0
+  ],
+  "hoejre": [
+   85.0,
+   -32.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "rect": [
+    -85,
+    -62,
+    170,
+    58,
+    10
+   ],
+   "c": "panel"
+  },
+  {
+   "rect": [
+    -75,
+    -52,
+    40,
+    38,
+    5
+   ],
+   "c": "data1",
+   "ns": true
+  },
+  {
+   "rect": [
+    -29,
+    -52,
+    62,
+    38,
+    5
+   ],
+   "c": "atomNa",
+   "ns": true
+  },
+  {
+   "rect": [
+    39,
+    -52,
+    36,
+    38,
+    5
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "circle": [
+    -32,
+    -33,
+    2.5
+   ],
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "circle": [
+    36,
+    -33,
+    2.5
+   ],
+   "c": "skaerm",
+   "ns": true
+  },
+  {
+   "circle": [
+    -85,
+    -33,
+    9
+   ],
+   "c": "panel2",
+   "ns": true
+  },
+  {
+   "circle": [
+    85,
+    -33,
+    9
+   ],
+   "c": "panel2",
+   "ns": true
+  }
+ ]
+}

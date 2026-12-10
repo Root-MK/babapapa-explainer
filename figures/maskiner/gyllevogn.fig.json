@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "maskine",
  "beskrivelse": "Gyllevogn med rund tank. Stil den bag traktoren.",
+ "description_en": "Slurry tanker with a round tank. Put it behind the tractor.",
  "hoejde": 110,
  "ankre": {
   "top": [

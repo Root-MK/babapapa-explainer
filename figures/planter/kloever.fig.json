@@ -3,6 +3,7 @@
  "kategori": "planter",
  "rig": "plante",
  "beskrivelse": "Kløver med tre blade og lyserød blomst. Binder kvælstof.",
+ "description_en": "Clover with three leaves and a pink flower. Fixes nitrogen.",
  "hoejde": 52,
  "ankre": {
   "top": [

@@ -3,6 +3,7 @@
  "kategori": "maskiner",
  "rig": "flyver",
  "beskrivelse": "Jordobservations-satellit med solpaneler og kamera, der peger nedad. Positur kredse.",
+ "description_en": "Earth observation satellite with solar panels and a camera pointing down. Pose orbit.",
  "hoejde": 120,
  "ankre": {
   "top": [

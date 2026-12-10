@@ -1,0 +1,103 @@
+{
+ "navn": "datavarehus",
+ "kategori": "data",
+ "rig": "ingen",
+ "beskrivelse": "Datavarehus og analyse, fx Synapse, Fabric, Databricks eller BigQuery: lagerhal med søjlediagram på facaden.",
+ "description_en": "Data warehouse and analytics such as Synapse, Fabric, Databricks or BigQuery: a warehouse with a bar chart on its front.",
+ "hoejde": 150,
+ "ankre": {
+  "top": [
+   0,
+   -150
+  ],
+  "venstre": [
+   -95.0,
+   -75.0
+  ],
+  "hoejre": [
+   95.0,
+   -75.0
+  ],
+  "bund": [
+   0,
+   0
+  ]
+ },
+ "dele": [
+  {
+   "poly": [
+    -95,
+    -96,
+    0,
+    -150,
+    95,
+    -96
+   ],
+   "c": "tag"
+  },
+  {
+   "rect": [
+    -88,
+    -100,
+    176,
+    100,
+    4
+   ],
+   "c": "bygning2"
+  },
+  {
+   "rect": [
+    -70,
+    -78,
+    140,
+    70,
+    6
+   ],
+   "c": "panel"
+  },
+  {
+   "rect": [
+    -56,
+    -40,
+    22,
+    30,
+    3
+   ],
+   "c": "data4",
+   "ns": true
+  },
+  {
+   "rect": [
+    -26,
+    -58,
+    22,
+    48,
+    3
+   ],
+   "c": "data2",
+   "ns": true
+  },
+  {
+   "rect": [
+    4,
+    -48,
+    22,
+    38,
+    3
+   ],
+   "c": "kemi",
+   "ns": true
+  },
+  {
+   "rect": [
+    34,
+    -70,
+    22,
+    60,
+    3
+   ],
+   "c": "data5",
+   "ns": true
+  }
+ ]
+}
